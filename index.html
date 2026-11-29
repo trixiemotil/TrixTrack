@@ -1534,7 +1534,6 @@ async function loadUserData(){
   if(cashoutsMigrated) saveKey('transactions',state.transactions);
   if(goalsMigrated) saveKey('goals',state.goals);
   reconcileCreditPurchaseLoans();
-  processRecurringGoals();
 }
 function saveKey(key, value){
   if(!state.user || !authToken) return;
@@ -1627,23 +1626,6 @@ function performLogout(){
 }
 window.logout = logout;
 window.performLogout = performLogout;
-
-/* ---------------- Recurring goals with day-of-week support ---------------- */
-function processRecurringGoals(){
-  const today = todayStr();
-  let changed = false;
-  state.goals.forEach(g => {
-    if(g.type !== 'periodic') return;
-    if(!g.lastContribution) g.lastContribution = g.startDate || today;
-    if(!g.startDate) g.startDate = today;
-    if(goalUsesWeeklyDeposits(g)&&!Number(g.monthlyDeposit)){
-      const months=Math.max(1,countGoalDepositCycles(g.startDate,g.targetDate,'month',1,[]));
-      g.monthlyDeposit=g.splitWeekly?(Number(g.deposit)||0):Math.ceil((Number(g.target)/months)*100)/100;
-      changed=true;
-    }
-  });
-  if(changed) saveKey('goals', state.goals);
-}
 
 /* ---------------- Goal reset ---------------- */
 function resetGoal(goalId){
