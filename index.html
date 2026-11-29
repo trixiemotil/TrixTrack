@@ -1782,6 +1782,18 @@ function setDarkMode(enabled){
   document.body.classList.toggle('dark-mode',state.darkMode);
 }
 window.setDarkMode=setDarkMode;
+function applyEveningDarkMode(){
+  const now=new Date();
+  if(now.getHours()<18) return;
+  const dayKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  if(localStorage.getItem('ledger_auto_dark_mode_date')===dayKey) return;
+  localStorage.setItem('ledger_auto_dark_mode_date',dayKey);
+  setDarkMode(true);
+  document.querySelectorAll('input[onchange="setDarkMode(this.checked)"]').forEach(input=>{input.checked=true;});
+}
+applyEveningDarkMode();
+setInterval(applyEveningDarkMode,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) applyEveningDarkMode();});
 function setRememberPreference(enabled){
   localStorage.setItem('ledger_remember_me',String(Boolean(enabled)));
   if(!enabled)localStorage.removeItem('ledger_remember_username');
