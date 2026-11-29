@@ -464,7 +464,10 @@ a{color:inherit;}
 .wallet-overview-kicker{display:block;margin-bottom:5px;color:rgba(255,255,255,.68);font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;}
 .wallet-overview-title{font-size:17px;font-weight:600;color:#fff;}
 .wallet-overview-total{font:600 clamp(23px,6vw,30px) system-ui,sans-serif;letter-spacing:-.05em;line-height:1.1;text-align:right;overflow-wrap:anywhere;color:#fff;}
-.wallet-overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px;}
+.wallet-overview-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px;margin-top:17px;}
+.wallet-overview-stat.lent{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;}
+.wallet-overview-stat.lent .wallet-overview-stat-label{font-size:11px;}
+.wallet-overview-stat.lent strong{margin-top:0;font-size:14px;}
 .wallet-overview-stat{min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.09);backdrop-filter:blur(4px);}
 .wallet-overview-stat-label{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.75);font-size:11px;font-weight:600;}
 .wallet-overview-dot{width:8px;height:8px;border-radius:50%;background:#86D3A5;box-shadow:0 0 0 3px rgba(134,211,165,.12);}
@@ -528,12 +531,14 @@ a{color:inherit;}
 .receipt-actions{display:flex; gap:2px; opacity:0; transition:opacity .12s;}
 .receipt-row:hover .receipt-actions{opacity:1;}
 .lent-paid-action{white-space:nowrap;font-size:11px!important;font-weight:700!important;color:var(--income)!important;}
-.lent-record-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";align-items:center;gap:4px 10px;padding:12px 4px;border-bottom:1px solid var(--border);}
+.lent-record-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";align-items:center;gap:7px 10px;padding:13px 12px;margin:7px 0;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--gold-tint) 36%,var(--surface));}
 .lent-record-row .receipt-icon{grid-area:icon;background:var(--gold-tint);color:var(--gold);}
 .lent-record-row .receipt-mid{grid-area:details;}
 .lent-record-row .receipt-amt{grid-area:amount;color:var(--expense);}
-.lent-record-row .receipt-actions{grid-area:actions;justify-self:end;display:flex;align-items:center;gap:7px;opacity:1;}
-.lent-record-row .lent-paid-action{min-height:29px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--income) 25%,var(--border));border-radius:9px;background:var(--income-tint);color:var(--income)!important;font-size:10px!important;font-weight:700!important;white-space:nowrap;}
+.lent-record-row .receipt-actions{grid-area:actions;justify-self:end;display:flex;align-items:center;gap:6px;min-width:0;opacity:1;}
+.lent-record-row .receipt-actions .btn.ghost{width:30px;height:30px;display:inline-grid;place-items:center;padding:6px;border:1px solid var(--border);border-radius:9px;background:var(--surface);}
+.lent-record-row .receipt-actions svg{width:15px;height:15px;}
+.lent-record-row .lent-paid-action{min-height:30px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--income) 25%,var(--border));border-radius:9px;background:var(--income-tint);color:var(--income)!important;font-size:11px!important;font-weight:700!important;white-space:nowrap;}
 .lent-record-status{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:var(--expense-tint);color:var(--expense);font-size:9px;font-weight:700;vertical-align:middle;}
 .lent-record-row.is-paid .lent-record-status{background:var(--income-tint);color:var(--income);}
 .records-page{max-width:1080px;margin:0 auto;}
@@ -581,7 +586,7 @@ a{color:inherit;}
 .records-page .receipt-actions .btn.ghost{width:30px;height:30px;display:inline-grid;place-items:center;padding:5px;border-radius:9px;}
 .records-page .receipt-actions svg{width:15px;height:15px;}
 .records-page .receipt-row:last-child{border-bottom:0;}
-.records-page .lent-record-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";gap:6px 9px;padding:12px 0;border:0;border-bottom:1px solid var(--border);border-radius:0;margin:0;background:transparent;}
+.records-page .lent-record-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";gap:7px 9px;padding:12px;margin:8px 0;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--gold-tint) 30%,var(--surface));}
 .records-page .lent-record-row .receipt-icon{grid-area:icon;}
 
 .goals-grid{align-items:start;}
@@ -1204,7 +1209,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .records-page .receipt-amt{font-size:12.5px;}
   .records-page .receipt-actions{opacity:1;}
   .records-page .receipt-actions .btn.ghost{width:28px;height:28px;}
-  .records-page .lent-record-row{grid-template-columns:35px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";gap:6px 8px;padding:12px 0;}
+  .records-page .lent-record-row{grid-template-columns:35px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";gap:7px 8px;padding:11px 9px;}
   .records-page .lent-record-row .receipt-icon{width:35px;height:35px;}
   .goal-summary{grid-template-columns:minmax(0,1fr);}
   .goal-summary-item{display:block;}
