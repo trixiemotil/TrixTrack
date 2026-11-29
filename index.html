@@ -525,6 +525,8 @@ a{color:inherit;}
 .receipt-amt.expense{color:var(--expense);}
 .receipt-actions{display:flex; gap:2px; opacity:0; transition:opacity .12s;}
 .receipt-row:hover .receipt-actions{opacity:1;}
+.lent-paid-action{white-space:nowrap;font-size:11px!important;font-weight:700!important;color:var(--income)!important;}
+.lent-paid-label{align-self:center;padding:4px 7px;border-radius:999px;background:var(--income-tint);color:var(--income);font-size:10px;font-weight:700;white-space:nowrap;}
 .records-page{max-width:1080px;margin:0 auto;}
 .records-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;}
 .records-header h1{font-size:34px;line-height:1.1;}
@@ -2063,14 +2065,15 @@ function receiptRowHTML(t){
   const loan=atomePurchase?state.atomeLoans.find(item=>item.id===t.atomeLoanId):null;
   const editableCreditDraw=Boolean(loan&&loan.transactionId===t.id&&!t.atomeRepayment&&!t.atomeInstallmentFee);
   const provider=loan?creditWalletName(walletById(loan.walletId)):'Credit';
-  const categoryName=t.walletSavedCashout?'Savings cash out':t.atomeLoanDraw?`${provider} cash loan`:t.type==='transfer'?`${provider} repayment`:(c?c.name:'Uncategorized');
+  const categoryName=t.walletSavedCashout?'Savings cash out':t.isLent?'Money lent':t.lentRepayment?'Loan repayment':t.atomeLoanDraw?`${provider} cash loan`:t.type==='transfer'?`${provider} repayment`:(c?c.name:'Uncategorized');
   const positive=t.type==='income'||(t.type==='transfer'&&t.transferDirection==='in');
+  const detailNote=t.isLent?`To ${t.lentTo} · ${t.lentPaid?'Paid':'Not paid'}${note?' · '+note:''}`:note;
   return `<div class="receipt-row">
     <span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span>
-    <div class="receipt-mid"><div class="receipt-cat">${esc(categoryName)}</div><div class="receipt-meta">${w?esc(w.name):''} · ${t.date}${note?' · '+esc(note):''}</div></div>
+    <div class="receipt-mid"><div class="receipt-cat">${esc(categoryName)}</div><div class="receipt-meta">${w?esc(w.name):''} · ${t.date}${detailNote?' · '+esc(detailNote):''}</div></div>
     <div class="receipt-leader"></div>
     <div class="receipt-amt ${positive?'income':'expense'}">${positive?'+':'-'}${fmt(t.amount)}</div>
-    ${t.walletSavedCashout?'<div class="receipt-actions"></div>':editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
+    ${t.walletSavedCashout?'<div class="receipt-actions"></div>':editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.lentRepayment?`<div class="receipt-actions"><button class="btn ghost" aria-label="Delete repayment" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.isLent?`<div class="receipt-actions">${t.lentPaid?'<span class="lent-paid-label">Paid</span>':`<button type="button" class="btn ghost lent-paid-action" onclick="markLentPaid('${t.id}')">Mark paid</button>`}<button class="btn ghost" aria-label="Edit lent amount" title="Edit" onclick="openTxModal('${t.id}')" ${t.lentPaid?'disabled':''}>${ICONS.edit}</button><button class="btn ghost" aria-label="Delete lent amount" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
   </div>`;
 }
 
@@ -2434,7 +2437,7 @@ function renderRecords(){
   if(f.wallet!=='all') list = list.filter(t=>t.walletId===f.wallet);
   if(f.category!=='all') list = list.filter(t=>t.categoryId===f.category);
   if(f.type!=='all') list = list.filter(t=>t.type===f.type);
-  if(f.q) list = list.filter(t=> (t.note||'').toLowerCase().includes(f.q.toLowerCase()) || (catById(t.categoryId)?.name||'').toLowerCase().includes(f.q.toLowerCase()));
+  if(f.q) list = list.filter(t=> (t.note||'').toLowerCase().includes(f.q.toLowerCase()) || (t.lentTo||'').toLowerCase().includes(f.q.toLowerCase()) || (catById(t.categoryId)?.name||'').toLowerCase().includes(f.q.toLowerCase()));
   list.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   const groups = {};
   list.forEach(t=>{ (groups[t.date] ??= []).push(t); });
@@ -2460,6 +2463,13 @@ function renderRecords(){
 function deleteTx(id){
   if(!confirm('Delete this transaction?')) return;
   const transaction=state.transactions.find(item=>item.id===id);
+  if(transaction?.isLent&&transaction.lentPaid){
+    state.transactions=state.transactions.filter(item=>item.lentRepaymentFor!==id);
+  }
+  if(transaction?.lentRepaymentFor){
+    const lent=state.transactions.find(item=>item.id===transaction.lentRepaymentFor);
+    if(lent){lent.lentPaid=false;delete lent.lentPaidDate;}
+  }
   if(transaction?.atomeLoanId){
     const loan=state.atomeLoans.find(item=>item.id===transaction.atomeLoanId);
     if(loan&&atomeLoanPaid(loan)>0){alert('This credit loan already has payments. Keep its history and review it from its wallet.');return;}
@@ -2471,6 +2481,24 @@ function deleteTx(id){
   render();
 }
 window.deleteTx = deleteTx;
+function markLentPaid(id){
+  const lent=state.transactions.find(item=>item.id===id&&item.isLent);
+  if(!lent||lent.lentPaid) return;
+  const existing=state.transactions.find(item=>item.lentRepaymentFor===id);
+  if(existing){lent.lentPaid=true;lent.lentPaidDate=existing.date||todayStr();saveKey('transactions',state.transactions);render();return;}
+  const category=state.categories.find(item=>item.type==='income'&&item.id==='c-other-inc')||state.categories.find(item=>item.type==='income');
+  const repaymentDate=todayStr();
+  state.transactions.push({
+    id:uid(),amount:Number(lent.amount)||0,walletId:lent.walletId,categoryId:category?.id||null,date:repaymentDate,
+    note:`Repayment from ${lent.lentTo||'borrower'}`,type:'income',lentRepayment:true,lentRepaymentFor:id
+  });
+  lent.lentPaid=true;
+  lent.lentPaidDate=repaymentDate;
+  saveKey('transactions',state.transactions);
+  render();
+  refreshWalletDetailsIfOpen(lent.walletId);
+}
+window.markLentPaid=markLentPaid;
 
 /* ---------- WALLETS ---------- */
 let walletReordering=false;
@@ -3058,17 +3086,19 @@ function transactionWalletPickerHTML(wallets, selectedId='', controlId='tx-walle
 }
 function openTxModal(txId, walletId=''){
   const editing = txId ? state.transactions.find(t=>t.id===txId) : null;
+  if(editing?.isLent&&editing.lentPaid){alert('Undo the repayment before editing this lent record.');return;}
   if(!editing&&isAtomeWallet(walletById(walletId))) return openAtomeUseModal(walletId);
-  let type = editing? editing.type : 'expense';
+  let type = editing?.isLent?'lent':editing?editing.type:'expense';
   const renderBody = () => {
-    const cats = state.categories.filter(c=>c.type===type);
+    const cats = state.categories.filter(c=>c.type===(type==='income'?'income':'expense'));
     return `
     <div class="modal-head"><h3>${editing?'Edit':'Add'} transaction</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
-    <div class="type-toggle" role="group" aria-label="Transaction type"><button type="button" class="${type==='expense'?'active exp':''}" aria-pressed="${type==='expense'}" onclick="txSwitchType('expense')">Expense</button><button type="button" class="${type==='income'?'active inc':''}" aria-pressed="${type==='income'}" onclick="txSwitchType('income')">Income</button></div>
+    <div class="type-toggle" role="group" aria-label="Transaction type"><button type="button" class="${type==='expense'?'active exp':''}" aria-pressed="${type==='expense'}" onclick="txSwitchType('expense')">Expense</button><button type="button" class="${type==='lent'?'active exp':''}" aria-pressed="${type==='lent'}" onclick="txSwitchType('lent')">Lent</button><button type="button" class="${type==='income'?'active inc':''}" aria-pressed="${type==='income'}" onclick="txSwitchType('income')">Income</button></div>
     <form id="tx-form">
       <div class="field transaction-amount-field"><label>Amount (₱)</label><input type="number" step="0.01" min="0.01" id="tx-amount" required value="${editing?editing.amount:''}" placeholder="0.00"></div>
       <div class="field-row"><div class="field transaction-wallet-field"><label>Wallet</label>${transactionWalletPickerHTML(state.wallets,editing?editing.walletId:walletId)}</div><div class="field"><label>Date</label><input type="date" id="tx-date" value="${editing?editing.date:todayStr()}"></div></div>
       <div class="field transaction-category-field"><label id="tx-category-label">Category</label>${transactionCategoryPickerHTML(cats,editing?.categoryId||'')}<button type="button" class="transaction-category-manage" onclick="closeModal();setTab('categories')">＋ Manage categories</button></div>
+      <div class="field" id="tx-lent-fields" style="${type==='lent'?'':'display:none;'}"><label for="tx-lent-to">Lent to</label><input type="text" id="tx-lent-to" maxlength="60" value="${editing?.isLent?esc(editing.lentTo||''):''}" placeholder="Person you lent money to" ${type==='lent'?'required':''}></div>
       <div class="field"><label>Note</label><input type="text" id="tx-note" maxlength="80" value="${editing?esc(editing.note||''):''}" placeholder="e.g. Lunch"></div>
       <div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${editing?'Save':'Add'}</button></div>
     </form>`;
@@ -3086,23 +3116,31 @@ function openTxModal(txId, walletId=''){
     const date = txModal.querySelector('#tx-date').value || todayStr();
     const note = txModal.querySelector('#tx-note').value.trim();
     const currentType=window._txState.type;
+    const isLent=currentType==='lent';
+    const lentTo=txModal.querySelector('#tx-lent-to').value.trim();
     if(!amount || amount<=0){ alert('Enter a valid amount.'); return; }
-    if(editing){ Object.assign(editing, {amount, walletId, categoryId, date, note, type:currentType}); }
-    else { state.transactions.push({id:uid(), amount, walletId, categoryId, date, note, type:currentType}); }
+    if(isLent&&!lentTo){alert('Enter who you lent the money to.');return;}
+    const transactionData={amount,walletId,categoryId,date,note,type:currentType==='income'?'income':'expense',isLent,lentTo:isLent?lentTo:'',lentPaid:isLent?Boolean(editing?.lentPaid):false};
+    if(editing){ Object.assign(editing, transactionData); }
+    else { state.transactions.push({id:uid(), ...transactionData}); }
     saveKey('transactions', state.transactions);
     closeModal(); render(); refreshWalletDetailsIfOpen(walletId);
   };
 }
 function txSwitchType(t){
-  if(!['expense','income'].includes(t)||!window._txState) return;
+  if(!['expense','lent','income'].includes(t)||!window._txState) return;
   const txModal=[...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.transaction-modal');
   if(!txModal) return;
   window._txState.type = t;
-  const cats = state.categories.filter(c=>c.type===t);
+  const cats = state.categories.filter(c=>c.type===(t==='income'?'income':'expense'));
+  const lentFields=txModal.querySelector('#tx-lent-fields');
+  const lentTo=txModal.querySelector('#tx-lent-to');
+  if(lentFields) lentFields.style.display=t==='lent'?'':'none';
+  if(lentTo) lentTo.required=t==='lent';
   txModal.querySelectorAll('.type-toggle button').forEach(button=>{
     const active=button.getAttribute('onclick')?.includes(`'${t}'`);
     button.classList.toggle('active',active);
-    button.classList.toggle('exp',active&&t==='expense');
+    button.classList.toggle('exp',active&&(t==='expense'||t==='lent'));
     button.classList.toggle('inc',active&&t==='income');
     button.setAttribute('aria-pressed',String(active));
   });
