@@ -247,7 +247,7 @@ a{color:inherit;}
 .dashboard-recent-list .receipt-amt{grid-area:amount;font-size:12px;}
 .dashboard-recent-list .receipt-actions{grid-area:actions;justify-self:end;opacity:1;}
 .dashboard-recent-list .receipt-actions .btn.ghost{width:25px;height:25px;padding:5px;}
-.dashboard-recent-list .lent-record-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";}
+.dashboard-recent-list .lent-record-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon details side";}
 .dashboard-recent-empty{padding:24px 12px;border:1px dashed var(--border);border-radius:15px;color:var(--ink-faint);font-size:13px;text-align:center;}
 
 .stat-card{padding:18px 20px;}
@@ -531,14 +531,16 @@ a{color:inherit;}
 .receipt-actions{display:flex; gap:2px; opacity:0; transition:opacity .12s;}
 .receipt-row:hover .receipt-actions{opacity:1;}
 .lent-paid-action{white-space:nowrap;font-size:11px!important;font-weight:700!important;color:var(--income)!important;}
-.lent-record-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";align-items:center;gap:7px 10px;padding:13px 12px;margin:7px 0;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--gold-tint) 36%,var(--surface));}
-.lent-record-row .receipt-icon{grid-area:icon;background:var(--gold-tint);color:var(--gold);}
+.lent-record-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"icon details side";align-items:center;gap:4px 10px;padding:8px 4px;border-bottom:1px solid var(--border);}
+.lent-record-row .receipt-icon{grid-area:icon;}
 .lent-record-row .receipt-mid{grid-area:details;}
-.lent-record-row .receipt-amt{grid-area:amount;color:var(--expense);}
-.lent-record-row .receipt-actions{grid-area:actions;justify-self:end;display:flex;align-items:center;gap:6px;min-width:0;opacity:1;}
-.lent-record-row .receipt-actions .btn.ghost{width:30px;height:30px;display:inline-grid;place-items:center;padding:6px;border:1px solid var(--border);border-radius:9px;background:var(--surface);}
+.lent-record-row .lent-record-side{grid-area:side;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.lent-record-row .receipt-amt{color:var(--expense);}
+.lent-record-row .lent-record-controls{display:flex;align-items:center;gap:8px;margin-top:3px;}
+.lent-record-row .receipt-actions{display:flex;align-items:center;gap:2px;min-width:0;opacity:1;}
+.lent-record-row .receipt-actions .btn.ghost{width:27px;height:27px;display:inline-grid;place-items:center;padding:5px;border:0;border-radius:8px;background:transparent;}
 .lent-record-row .receipt-actions svg{width:15px;height:15px;}
-.lent-record-row .lent-paid-action{min-height:30px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--income) 25%,var(--border));border-radius:9px;background:var(--income-tint);color:var(--income)!important;font-size:11px!important;font-weight:700!important;white-space:nowrap;}
+.lent-record-row .lent-paid-action{min-height:23px;padding:3px 7px;border:0;border-radius:7px;background:var(--income-tint);color:var(--income)!important;font-size:10px!important;font-weight:700!important;white-space:nowrap;}
 .lent-record-status{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:var(--expense-tint);color:var(--expense);font-size:9px;font-weight:700;vertical-align:middle;}
 .lent-record-row.is-paid .lent-record-status{background:var(--income-tint);color:var(--income);}
 .records-page{max-width:1080px;margin:0 auto;}
@@ -586,7 +588,7 @@ a{color:inherit;}
 .records-page .receipt-actions .btn.ghost{width:30px;height:30px;display:inline-grid;place-items:center;padding:5px;border-radius:9px;}
 .records-page .receipt-actions svg{width:15px;height:15px;}
 .records-page .receipt-row:last-child{border-bottom:0;}
-.records-page .lent-record-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";gap:7px 9px;padding:12px;margin:8px 0;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--gold-tint) 30%,var(--surface));}
+.records-page .lent-record-row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon details side";gap:4px 9px;padding:9px 1px;border:0;border-bottom:1px dashed var(--border);border-radius:0;margin:0;background:transparent;}
 .records-page .lent-record-row .receipt-icon{grid-area:icon;}
 
 .goals-grid{align-items:start;}
@@ -711,7 +713,7 @@ a{color:inherit;}
   background:var(--surface); border-radius:var(--radius); width:100%; max-width:520px;
   max-height:90vh; overflow-y:auto; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,0.25);
 }
-.modal-head{position:sticky;top:0;z-index:15;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;background:var(--surface);}
+.modal-head{position:sticky;top:-20px;z-index:15;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-top:0;background:var(--surface);}
 .modal-head h3{font-size:18px;}
 .modal-close{width:34px;height:34px;flex:0 0 34px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:11px;background:var(--bg);color:var(--ink-faint);font-size:18px;line-height:1;cursor:pointer;transition:background .15s ease,color .15s ease;}
 .modal-close:hover{background:var(--primary-tint);color:var(--primary);}
@@ -756,6 +758,14 @@ a{color:inherit;}
 .signout-confirm-actions .btn{flex:1;justify-content:center;min-height:43px;border-radius:12px;}
 .signout-confirm-actions .btn.danger{background:var(--expense);color:#fff;}
 .signout-confirm-actions .btn.danger:hover{background:color-mix(in srgb,var(--expense) 82%,black);}
+.lent-paid-confirm-modal{width:min(100%,390px);padding:24px;border:1px solid color-mix(in srgb,var(--income) 20%,var(--border));border-radius:23px;box-shadow:0 24px 72px rgba(53,24,24,.24);}
+.lent-paid-confirm{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 2px 2px;}
+.lent-paid-confirm-mark{width:48px;height:48px;display:grid;place-items:center;margin-bottom:12px;border-radius:15px;background:var(--income-tint);color:var(--income);font-size:23px;font-weight:700;}
+.lent-paid-confirm h3{font:600 22px 'Fraunces',serif;color:var(--ink);}
+.lent-paid-confirm p{max-width:32ch;margin:7px 0 19px;color:var(--ink-soft);font-size:13px;line-height:1.5;}
+.lent-paid-confirm-actions{display:flex;width:100%;gap:9px;padding-top:13px;border-top:1px solid var(--border);}
+.lent-paid-confirm-actions .btn{flex:1;justify-content:center;min-height:43px;border-radius:12px;}
+.lent-paid-confirm-actions .btn.confirm{background:var(--income);color:#fff;}
 body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
 .empty{padding:34px 10px; text-align:center; color:var(--ink-faint); font-size:13.5px;}
 
@@ -1209,7 +1219,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .records-page .receipt-amt{font-size:12.5px;}
   .records-page .receipt-actions{opacity:1;}
   .records-page .receipt-actions .btn.ghost{width:28px;height:28px;}
-  .records-page .lent-record-row{grid-template-columns:35px minmax(0,1fr) auto;grid-template-areas:"icon details amount" "icon actions actions";gap:7px 8px;padding:11px 9px;}
+  .records-page .lent-record-row{grid-template-columns:35px minmax(0,1fr) auto;grid-template-areas:"icon details side";gap:4px 8px;padding:9px 0;}
   .records-page .lent-record-row .receipt-icon{width:35px;height:35px;}
   .goal-summary{grid-template-columns:minmax(0,1fr);}
   .goal-summary-item{display:block;}
@@ -1513,6 +1523,18 @@ let state = {
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 const fmt = (n) => (n<0?'-':'') + '₱' + Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2});
 const todayStr = () => new Date().toISOString().slice(0,10);
+function sortTransactionsLatestFirst(transactions){
+  return transactions.map((transaction,index)=>({transaction,index})).sort((a,b)=>{
+    const dateOrder=String(b.transaction.date||'').localeCompare(String(a.transaction.date||''));
+    if(dateOrder)return dateOrder;
+    const aTime=Date.parse(a.transaction.createdAt||''),bTime=Date.parse(b.transaction.createdAt||'');
+    if(Number.isFinite(aTime)&&Number.isFinite(bTime)&&aTime!==bTime)return bTime-aTime;
+    return b.index-a.index;
+  }).map(item=>item.transaction);
+}
+function pushTransaction(transaction){
+  state.transactions.push({...transaction,createdAt:transaction.createdAt||new Date().toISOString()});
+}
 const monthLabel = (d) => new Date(d+'-01').toLocaleDateString(undefined,{month:'short', year:'2-digit'});
 
 /* ---------------- MongoDB API ---------------- */
@@ -1541,7 +1563,13 @@ async function loadUserData(){
   state.goals = data.goals ?? [];
   state.transactions = data.transactions ?? [];
   state.atomeLoans = Array.isArray(data.atomeLoans) ? data.atomeLoans : [];
-  let cashoutsMigrated=false,goalsMigrated=false,categoriesMigrated=false;
+  let cashoutsMigrated=false,goalsMigrated=false,categoriesMigrated=false,timestampsMigrated=false;
+  state.transactions.forEach((tx,index)=>{
+    if(tx.createdAt)return;
+    const midnight=Date.parse(`${tx.date||'1970-01-01'}T00:00:00Z`);
+    tx.createdAt=new Date((Number.isFinite(midnight)?midnight:0)+index).toISOString();
+    timestampsMigrated=true;
+  });
   let lentCategory=state.categories.find(category=>category.type==='expense'&&category.name.trim().toLowerCase()==='lent');
   if(!lentCategory){lentCategory={id:'c-lent',name:'Lent',type:'expense',color:'#B5833A',isLent:true};state.categories.push(lentCategory);categoriesMigrated=true;}
   else if(!lentCategory.isLent){lentCategory.isLent=true;categoriesMigrated=true;}
@@ -1556,9 +1584,9 @@ async function loadUserData(){
     tx.walletCashoutDetached=true;
     cashoutsMigrated=true;
   });
-  if(cashoutsMigrated) saveKey('transactions',state.transactions);
+  if(cashoutsMigrated||timestampsMigrated||categoriesMigrated) saveKey('transactions',state.transactions);
   if(goalsMigrated) saveKey('goals',state.goals);
-  if(categoriesMigrated){saveKey('categories',state.categories);saveKey('transactions',state.transactions);}
+  if(categoriesMigrated) saveKey('categories',state.categories);
   reconcileCreditPurchaseLoans();
 }
 function saveKey(key, value){
@@ -2006,7 +2034,7 @@ function renderDashboard(){
   const ym = currentYM();
   const inc = monthSum('income', ym);
   const exp = monthSum('expense', ym);
-  const recent = [...state.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,6);
+  const recent = sortTransactionsLatestFirst(state.transactions).slice(0,6);
   return `
     <div class="topbar">
       <div><h1>Dashboard</h1><div class="sub">Your financial picture at a glance</div></div>
@@ -2094,13 +2122,12 @@ function receiptRowHTML(t){
   const lentTransaction=isLentTransaction(t);
   const categoryName=t.walletSavedCashout?'Savings cash out':lentTransaction?'Lent':t.lentRepayment?'Loan repayment':t.atomeLoanDraw?`${provider} cash loan`:t.type==='transfer'?`${provider} repayment`:(c?c.name:'Uncategorized');
   const positive=t.type==='income'||(t.type==='transfer'&&t.transferDirection==='in');
-  const detailNote=lentTransaction?`To ${t.lentTo||'Unknown'} · ${t.lentPaid?'Paid':'Unpaid'}${note?' · '+note:''}`:note;
   if(lentTransaction){
-    return `<div class="receipt-row lent-record-row ${t.lentPaid?'is-paid':''}"><span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span><div class="receipt-mid"><div class="receipt-cat">Lent to ${esc(t.lentTo||'Unknown')}<span class="lent-record-status">${t.lentPaid?'Paid':'Unpaid'}</span></div><div class="receipt-meta">${w?esc(w.name)+' · ':''}${esc(t.date)}${note?' · '+esc(note):''}</div></div><div class="receipt-amt">−${fmt(t.amount)}</div><div class="receipt-actions">${t.lentPaid?'':`<button type="button" class="btn ghost lent-paid-action" onclick="markLentPaid('${t.id}')">Mark paid</button>`}<button class="btn ghost" aria-label="Edit lent record" title="Edit" onclick="openTxModal('${t.id}')" ${t.lentPaid?'disabled':''}>${ICONS.edit}</button><button class="btn ghost" aria-label="Delete lent record" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div></div>`;
+    return `<div class="receipt-row lent-record-row ${t.lentPaid?'is-paid':''}"><span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span><div class="receipt-mid"><div class="receipt-cat">Lent to ${esc(t.lentTo||'Unknown')} <span class="lent-record-status">${t.lentPaid?'Paid':'Unpaid'}</span></div><div class="receipt-meta">${w?esc(w.name)+' · ':''}${esc(t.date)}${note?' · '+esc(note):''}</div>${t.lentPaid?'':`<div class="lent-record-controls"><button type="button" class="btn ghost lent-paid-action" onclick="markLentPaid('${t.id}')">Mark as paid</button></div>`}</div><div class="lent-record-side"><div class="receipt-amt expense">−${fmt(t.amount)}</div><div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent record" title="Edit" onclick="openTxModal('${t.id}')" ${t.lentPaid?'disabled':''}>${ICONS.edit}</button><button class="btn ghost" aria-label="Delete lent record" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div></div></div>`;
   }
   return `<div class="receipt-row">
     <span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span>
-    <div class="receipt-mid"><div class="receipt-cat">${esc(categoryName)}</div><div class="receipt-meta">${w?esc(w.name):''} · ${t.date}${detailNote?' · '+esc(detailNote):''}</div></div>
+    <div class="receipt-mid"><div class="receipt-cat">${esc(categoryName)}</div><div class="receipt-meta">${w?esc(w.name):''} · ${t.date}${note?' · '+esc(note):''}</div></div>
     <div class="receipt-leader"></div>
     <div class="receipt-amt ${positive?'income':'expense'}">${positive?'+':'-'}${fmt(t.amount)}</div>
     ${t.walletSavedCashout?'<div class="receipt-actions"></div>':editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.lentRepayment?`<div class="receipt-actions"><button class="btn ghost" aria-label="Delete repayment" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
@@ -2468,7 +2495,7 @@ function renderRecords(){
   if(f.category!=='all') list = list.filter(t=>t.categoryId===f.category);
   if(f.type!=='all') list = list.filter(t=>t.type===f.type);
   if(f.q) list = list.filter(t=> (t.note||'').toLowerCase().includes(f.q.toLowerCase()) || (t.lentTo||'').toLowerCase().includes(f.q.toLowerCase()) || (catById(t.categoryId)?.name||'').toLowerCase().includes(f.q.toLowerCase()));
-  list.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  list = sortTransactionsLatestFirst(list);
   const groups = {};
   list.forEach(t=>{ (groups[t.date] ??= []).push(t); });
   const dates = Object.keys(groups).sort().reverse();
@@ -2514,12 +2541,20 @@ window.deleteTx = deleteTx;
 function markLentPaid(id){
   const lent=state.transactions.find(item=>item.id===id&&isLentTransaction(item));
   if(!lent||lent.lentPaid) return;
+  const wallet=walletById(lent.walletId);
+  openModal(`<div class="lent-paid-confirm" role="alertdialog" aria-labelledby="lent-paid-confirm-title" aria-describedby="lent-paid-confirm-description"><div class="lent-paid-confirm-mark" aria-hidden="true">✓</div><h3 id="lent-paid-confirm-title">Mark as paid?</h3><p id="lent-paid-confirm-description">Confirm that ${esc(lent.lentTo||'the borrower')} repaid ${fmt(Number(lent.amount)||0)}${wallet?` to ${esc(wallet.name)}`:''}.</p><div class="lent-paid-confirm-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="button" class="btn confirm" onclick="completeLentPaid('${esc(id)}')">Confirm payment</button></div></div>`);
+  [...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal')?.classList.add('lent-paid-confirm-modal');
+}
+function completeLentPaid(id){
+  closeModal();
+  const lent=state.transactions.find(item=>item.id===id&&isLentTransaction(item));
+  if(!lent||lent.lentPaid) return;
   const existing=state.transactions.find(item=>item.lentRepaymentFor===id);
   if(existing){lent.lentPaid=true;lent.lentPaidDate=existing.date||todayStr();saveKey('transactions',state.transactions);render();return;}
   const category=state.categories.find(item=>item.type==='income'&&item.id==='c-other-inc')||state.categories.find(item=>item.type==='income');
   const repaymentDate=todayStr();
-  state.transactions.push({
-    id:uid(),amount:Number(lent.amount)||0,walletId:lent.walletId,categoryId:category?.id||null,date:repaymentDate,
+  pushTransaction({
+    id:uid(),amount:Number(lent.amount)||0,walletId:lent.walletId,categoryId:category?.id||null,date:repaymentDate,createdAt:new Date().toISOString(),
     note:`Repayment from ${lent.lentTo||'borrower'}`,type:'income',lentRepayment:true,lentRepaymentFor:id
   });
   lent.lentPaid=true;
@@ -2529,6 +2564,7 @@ function markLentPaid(id){
   refreshWalletDetailsIfOpen(lent.walletId);
 }
 window.markLentPaid=markLentPaid;
+window.completeLentPaid=completeLentPaid;
 
 /* ---------- WALLETS ---------- */
 let walletReordering=false;
@@ -2674,11 +2710,11 @@ function openAtomeUseModal(walletId,source='card'){
     if(!dueDate||dueDate<date){alert('Choose a due date on or after the purchase date.');return;}
     const id=uid(),transactionId=uid();
     state.atomeLoans.push({id,walletId,source,amount,dueDate,transactionId,payments:[]});
-    state.transactions.push({id:transactionId,amount,walletId,categoryId,date,note,type:source==='cash'?'transfer':'expense',transferDirection:source==='cash'?'out':undefined,atomeLoanId:id,atomeLoanDraw:source==='cash'});
+    pushTransaction({id:transactionId,amount,walletId,categoryId,date,note,type:source==='cash'?'transfer':'expense',transferDirection:source==='cash'?'out':undefined,atomeLoanId:id,atomeLoanDraw:source==='cash'});
     if(source==='cash'){
       const destinationId=modal.querySelector('#atome-cash-destination').value;
       if(!destinationId||isAtomeWallet(walletById(destinationId))){state.atomeLoans=state.atomeLoans.filter(loan=>loan.id!==id);state.transactions=state.transactions.filter(tx=>tx.id!==transactionId);alert('Choose a cash or bank wallet to receive the loan.');return;}
-      state.transactions.push({id:uid(),amount,walletId:destinationId,categoryId:'c-transfer',date,note:`${provider} cash loan received${note?` · ${note}`:''}`,type:'transfer',transferDirection:'in',atomeLoanId:id,atomeLoanDraw:true});
+      pushTransaction({id:uid(),amount,walletId:destinationId,categoryId:'c-transfer',date,note:`${provider} cash loan received${note?` · ${note}`:''}`,type:'transfer',transferDirection:'in',atomeLoanId:id,atomeLoanDraw:true});
     }
     saveKey('atomeLoans',state.atomeLoans);saveKey('transactions',state.transactions);
     closeModal();render();
@@ -2709,10 +2745,10 @@ function openAtomePaymentModal(walletId,loanId){
     loan.payments=Array.isArray(loan.payments)?loan.payments:[];
     const paymentId=uid();
     loan.payments.push({id:paymentId,amount,fee,fromWalletId,date});
-    state.transactions.push({id:uid(),paymentId,amount,walletId:fromWalletId,categoryId:'c-transfer',date,note:`${provider} ${loan.source==='cash'?'cash loan':'PayLater'} repayment`,type:'transfer',transferDirection:'out',atomeRepayment:true,atomeLoanId:loan.id});
+    pushTransaction({id:uid(),paymentId,amount,walletId:fromWalletId,categoryId:'c-transfer',date,note:`${provider} ${loan.source==='cash'?'cash loan':'PayLater'} repayment`,type:'transfer',transferDirection:'out',atomeRepayment:true,atomeLoanId:loan.id});
     if(fee>0){
       const feeCategory=state.categories.find(category=>category.type==='expense'&&category.name.toLowerCase()==='other');
-      state.transactions.push({id:uid(),paymentId,amount:fee,walletId:fromWalletId,categoryId:feeCategory?.id||null,date,note:`${provider} installment fee · ${loan.source==='cash'?'cash loan':'PayLater'}`,type:'expense',atomeInstallmentFee:true,atomeLoanId:loan.id});
+      pushTransaction({id:uid(),paymentId,amount:fee,walletId:fromWalletId,categoryId:feeCategory?.id||null,date,note:`${provider} installment fee · ${loan.source==='cash'?'cash loan':'PayLater'}`,type:'expense',atomeInstallmentFee:true,atomeLoanId:loan.id});
     }
     saveKey('atomeLoans',state.atomeLoans);saveKey('transactions',state.transactions);
     closeModal();render();
@@ -2766,7 +2802,7 @@ function submitWalletCashout(event,walletId){
   if(!wallet||!input) return;
   const amount=Math.round(Number(input.value)*100)/100,saved=walletSavedBalance(walletId);
   if(!Number.isFinite(amount)||amount<=0||amount>saved){alert(`Enter an amount from ₱0.01 to ${fmt(saved)}.`);return;}
-  state.transactions.push({id:uid(),amount,walletId,categoryId:null,date:todayStr(),note:'Cash out from saved balance',type:'expense',walletSavedCashout:true,walletCashoutDetached:true});
+  pushTransaction({id:uid(),amount,walletId,categoryId:null,date:todayStr(),note:'Cash out from saved balance',type:'expense',walletSavedCashout:true,walletCashoutDetached:true});
   saveKey('transactions',state.transactions);
   closeModal();
   refreshWalletDetailsIfOpen(walletId);
@@ -2776,7 +2812,7 @@ function openWalletDetails(id){
   const wallet=walletById(id);
   if(!wallet) return;
   const total=walletBalance(id),available=walletAvailableBalance(id),saved=walletSavedBalance(id);
-  const history=state.transactions.filter(tx=>tx.walletId===id).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const history=sortTransactionsLatestFirst(state.transactions.filter(tx=>tx.walletId===id));
   const historyHTML=history.length?history.map(tx=>{
     const category=catById(tx.categoryId);
     const income=tx.type==='income'||(tx.type==='transfer'&&tx.transferDirection==='in');
@@ -3091,8 +3127,8 @@ function openTransferModal(){
     const date = todayStr();
     const noteFrom = note ? `Transfer to ${walletById(toId)?.name}: ${note}` : `Transfer to ${walletById(toId)?.name}`;
     const noteTo = note ? `Transfer from ${walletById(fromId)?.name}: ${note}` : `Transfer from ${walletById(fromId)?.name}`;
-    state.transactions.push({id:uid(), amount, walletId:fromId, categoryId:'c-transfer', date, note:noteFrom, type:'expense'});
-    state.transactions.push({id:uid(), amount, walletId:toId, categoryId:'c-transfer', date, note:noteTo, type:'income'});
+    pushTransaction({id:uid(), amount, walletId:fromId, categoryId:'c-transfer', date, note:noteFrom, type:'expense'});
+    pushTransaction({id:uid(), amount, walletId:toId, categoryId:'c-transfer', date, note:noteTo, type:'income'});
     saveKey('transactions', state.transactions);
     closeModal(); render();
   };
@@ -3154,9 +3190,9 @@ function openTxModal(txId, walletId=''){
     const lentTo=txModal.querySelector('#tx-lent-to').value.trim();
     if(!amount || amount<=0){ alert('Enter a valid amount.'); return; }
     if(isLent&&!lentTo){alert('Enter who you lent the money to.');return;}
-    const transactionData={amount,walletId,categoryId,date,note,type:currentType==='income'?'income':'expense',isLent,lentTo:isLent?lentTo:'',lentPaid:isLent?Boolean(editing?.lentPaid):false};
+    const transactionData={amount,walletId,categoryId,date,note,type:currentType==='income'?'income':'expense',isLent,lentTo:isLent?lentTo:'',lentPaid:isLent?Boolean(editing?.lentPaid):false,createdAt:editing?.createdAt||new Date().toISOString()};
     if(editing){ Object.assign(editing, transactionData); }
-    else { state.transactions.push({id:uid(), ...transactionData}); }
+    else { pushTransaction({id:uid(), ...transactionData}); }
     saveKey('transactions', state.transactions);
     closeModal(); render(); refreshWalletDetailsIfOpen(walletId);
   };
@@ -3827,7 +3863,7 @@ function openContributeModal(goalId,scheduledDateOverride='',scheduledAmountOver
     if(!goalCat){ goalCat = {id:'c-savings', name:'Savings Goal', type:'expense', color:'#C9A227'}; state.categories.push(goalCat); saveKey('categories', state.categories); }
     const contributionDate=weeklySelected?plannedDate:todayStr();
     const contributionTx={id:uid(), amount, walletId, categoryId:goalCat.id, date:todayStr(), note:`Contribution to: ${g.name} [goal:${g.id}]${weeklySelected?` (scheduled ${plannedDate})`:''}`, type:'expense'};
-    state.transactions.push(contributionTx);
+    pushTransaction(contributionTx);
     g.current = Math.round((g.current + amount) * 100) / 100;
     if(weeklySelected) addGoalMonthSaved(g,contributionDate.slice(0,7),amount);
     g.lastContribution = contributionDate;
