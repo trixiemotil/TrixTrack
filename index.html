@@ -142,6 +142,47 @@ a{color:inherit;}
 }
 .brand-mark svg{width:22px;height:22px;display:block;}
 .brand-name{font-family:'Fraunces',serif; font-weight:600; font-size:18px;}
+.app-switcher{position:relative;flex:none;}
+.app-switcher-trigger{border:0;padding:0;cursor:pointer;}
+.app-switcher-menu{position:absolute;z-index:100;top:calc(100% + 9px);left:0;width:230px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);}
+.app-switcher-menu[hidden]{display:none;}
+.app-switcher-menu button{display:flex;flex-direction:column;gap:3px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;}
+.app-switcher-menu button:hover,.app-switcher-menu button[aria-current="page"]{background:var(--primary-tint);}
+.app-switcher-menu strong{font-size:13px;font-weight:600;}
+.app-switcher-menu small{font-size:11px;color:var(--ink-faint);}
+.things-app{min-height:100dvh;width:100%;background:var(--bg);color:var(--ink);}
+.things-app-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 920px)/2));background:var(--surface);border-bottom:1px solid var(--border);}
+.things-brand{display:flex;align-items:center;gap:10px;}
+.things-brand .brand-name{font-size:17px;}
+.things-settings{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary);}
+.things-settings svg{width:19px;height:19px;}
+.things-main{width:min(720px,calc(100% - 36px));margin:0 auto;padding:38px 0 64px;}
+.things-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:25px;}
+.things-heading h1{font-size:36px;}
+.things-heading p{margin:5px 0 0;color:var(--ink-soft);font-size:13px;}
+.things-summary{display:flex;gap:8px;margin-bottom:22px;color:var(--ink-soft);font-size:12px;}
+.things-summary span{padding:7px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);}
+.things-group{margin:0 0 23px;}
+.things-group h2{display:flex;align-items:center;gap:8px;margin:0 0 9px;font:600 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);}
+.things-group h2:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);}
+.things-group[data-priority="high"] h2:before{background:var(--expense);}
+.things-group[data-priority="low"] h2:before{background:var(--income);}
+.thing-list{overflow:hidden;border:1px solid var(--border);border-radius:15px;background:var(--surface);}
+.thing-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--border);}
+.thing-row:last-child{border-bottom:0;}
+.thing-check{width:19px;height:19px;margin:0;accent-color:var(--primary);cursor:pointer;}
+.thing-name{overflow-wrap:anywhere;font-size:13px;font-weight:500;}
+.thing-row.is-done .thing-name{color:var(--ink-faint);text-decoration:line-through;}
+.thing-priority{padding:4px 8px;border-radius:999px;background:var(--primary-tint);color:var(--primary);font-size:10px;font-weight:600;text-transform:capitalize;}
+.thing-row[data-priority="high"] .thing-priority{background:var(--expense-tint);color:var(--expense);}
+.thing-row[data-priority="low"] .thing-priority{background:var(--income-tint);color:var(--income);}
+.thing-actions{display:flex;gap:3px;}
+.thing-actions button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink-faint);}
+.thing-actions button:hover{background:var(--primary-tint);color:var(--primary);}
+.thing-actions svg{width:15px;height:15px;}
+.things-empty{padding:25px;text-align:center;color:var(--ink-faint);font-size:13px;}
+.things-done{opacity:.83;}
+@media(max-width:600px){.things-app-header{height:60px;padding:0 16px;}.things-main{width:calc(100% - 28px);padding:28px 0 48px;}.things-heading{align-items:flex-start;}.things-heading h1{font-size:31px;}.things-heading .btn{padding:9px 11px;font-size:12px;}.thing-row{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:12px 10px;}.thing-actions{grid-column:2 / 4;justify-self:end;margin-top:-4px;}.thing-priority{grid-column:3;grid-row:1;}.thing-name{grid-column:2;grid-row:1;}}
 
 .nav-item{
   display:flex; align-items:center; gap:11px;
@@ -635,6 +676,8 @@ a{color:inherit;}
 .transaction-modal .type-toggle button{min-height:42px;border-radius:10px;background:transparent;transition:background .16s ease,color .16s ease,box-shadow .16s ease;}
 .transaction-modal .type-toggle button.active.exp{background:var(--expense);color:#fff;box-shadow:0 3px 8px color-mix(in srgb,var(--expense) 24%,transparent);}
 .transaction-modal .type-toggle button.active.inc{background:var(--income);color:#fff;box-shadow:0 3px 8px color-mix(in srgb,var(--income) 24%,transparent);}
+.transaction-modal .type-toggle button.transfer-choice{color:var(--primary);}
+.transaction-modal .type-toggle button.transfer-choice:hover{background:var(--primary-tint);}
 .transaction-modal .transaction-amount-field input{min-height:58px;padding:13px 15px;font:600 23px system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(135deg,var(--bg),var(--surface));}
 .transaction-modal{border:1px solid color-mix(in srgb,var(--primary) 10%,var(--border));box-shadow:0 24px 72px rgba(53,24,24,.22);}
 .transaction-modal .modal-head{margin-bottom:16px;}
@@ -1512,8 +1555,9 @@ function categoryIconMarkup(key, className='category-icon'){
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 let state = {
-  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [],
+  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [],
   tab: 'dashboard', activeWallet: 'all', loaded: false,
+  appPage: localStorage.getItem('ledger_app_page') === 'things' ? 'things' : 'money',
   filters: { wallet:'all', category:'all', type:'all', q:'' },
   theme: ['maroon-cream','pink','yellowbrown'].includes(localStorage.getItem('ledger_theme')) ? localStorage.getItem('ledger_theme') : 'maroon-cream',
   darkMode: localStorage.getItem('ledger_dark_mode') === 'true',
@@ -1563,6 +1607,7 @@ async function loadUserData(){
   state.goals = data.goals ?? [];
   state.transactions = data.transactions ?? [];
   state.atomeLoans = Array.isArray(data.atomeLoans) ? data.atomeLoans : [];
+  state.things = Array.isArray(data.things) ? data.things : [];
   let cashoutsMigrated=false,goalsMigrated=false,categoriesMigrated=false,timestampsMigrated=false;
   state.transactions.forEach((tx,index)=>{
     if(tx.createdAt)return;
@@ -1838,18 +1883,22 @@ function setDarkMode(enabled){
   document.body.classList.toggle('dark-mode',state.darkMode);
 }
 window.setDarkMode=setDarkMode;
-function applyEveningDarkMode(){
-  const now=new Date();
-  if(now.getHours()<18) return;
-  const dayKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-  if(localStorage.getItem('ledger_auto_dark_mode_date')===dayKey) return;
-  localStorage.setItem('ledger_auto_dark_mode_date',dayKey);
-  setDarkMode(true);
-  document.querySelectorAll('input[onchange="setDarkMode(this.checked)"]').forEach(input=>{input.checked=true;});
+function applyScheduledDarkMode(){
+  const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
+  const dayKey=`${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+  const hour=Number(dateParts.hour);
+  let enabled,marker;
+  if(hour>=18){enabled=true;marker='ledger_auto_dark_mode_evening_date';}
+  else if(hour>=6){enabled=false;marker='ledger_auto_dark_mode_morning_date';}
+  else return;
+  if(localStorage.getItem(marker)===dayKey) return;
+  localStorage.setItem(marker,dayKey);
+  setDarkMode(enabled);
+  document.querySelectorAll('input[onchange="setDarkMode(this.checked)"]').forEach(input=>{input.checked=enabled;});
 }
-applyEveningDarkMode();
-setInterval(applyEveningDarkMode,30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden) applyEveningDarkMode();});
+applyScheduledDarkMode();
+setInterval(applyScheduledDarkMode,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) applyScheduledDarkMode();});
 function setRememberPreference(enabled){
   localStorage.setItem('ledger_remember_me',String(Boolean(enabled)));
   if(!enabled)localStorage.removeItem('ledger_remember_username');
@@ -1879,6 +1928,33 @@ window.setReducedMotion = setReducedMotion;
 const appEl = document.getElementById('app');
 let categoriesEntering = false;
 let categoryExitTarget = null;
+
+function appLogoMarkup(){
+  return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 10.5c4-2 7.5-1.6 10.5.6v14c-3-2.2-6.5-2.6-10.5-.6zM16 11.1c3-2.2 6.5-2.6 10.5-.6v14c-4-2-7.5-1.6-10.5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14v6m3-5v6m8-6v6m3-7v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="23.5" cy="8" r="5.2" fill="#F5D79B" stroke="var(--primary)" stroke-width="1.4"/><path d="M24.7 6.4c-.4-.5-.9-.7-1.5-.7-1.3 0-2.1.9-2.1 2.2s.8 2.2 2.1 2.2c.6 0 1.1-.2 1.5-.7m-3.9-1.5h3.4m-3.4 1h3.4" fill="none" stroke="#5B0A0A" stroke-width=".8" stroke-linecap="round"/></svg>`;
+}
+function appSwitcherHTML(){
+  return `<div class="app-switcher"><button type="button" class="brand-mark app-switcher-trigger" aria-label="Switch app" aria-haspopup="menu" aria-expanded="false" onclick="toggleAppSwitcher(this)">${appLogoMarkup()}</button><div class="app-switcher-menu" role="menu" hidden><button type="button" role="menuitem" aria-current="${state.appPage==='money'?'page':'false'}" onclick="setAppPage('money')"><strong>Money Tracker</strong><small>Trix Track</small></button><button type="button" role="menuitem" aria-current="${state.appPage==='things'?'page':'false'}" onclick="setAppPage('things')"><strong>Things to buy</strong><small>Things Track</small></button></div></div>`;
+}
+function toggleAppSwitcher(trigger){
+  const menu=trigger?.closest('.app-switcher')?.querySelector('.app-switcher-menu');
+  const shouldOpen=Boolean(menu?.hidden);
+  document.querySelectorAll('.app-switcher-menu').forEach(item=>item.hidden=true);
+  document.querySelectorAll('.app-switcher-trigger').forEach(item=>item.setAttribute('aria-expanded','false'));
+  if(menu){menu.hidden=!shouldOpen;trigger.setAttribute('aria-expanded',String(shouldOpen));}
+}
+function setAppPage(page){
+  if(!['money','things'].includes(page))return;
+  state.appPage=page;
+  localStorage.setItem('ledger_app_page',page);
+  render();
+}
+window.toggleAppSwitcher=toggleAppSwitcher;
+window.setAppPage=setAppPage;
+document.addEventListener('click',event=>{
+  if(event.target.closest('.app-switcher'))return;
+  document.querySelectorAll('.app-switcher-menu').forEach(menu=>menu.hidden=true);
+  document.querySelectorAll('.app-switcher-trigger').forEach(button=>button.setAttribute('aria-expanded','false'));
+});
 
 function render(){
   appEl.classList.toggle('categories-mobile-view',Boolean(state.user&&state.tab==='categories'));
@@ -1946,9 +2022,14 @@ function render(){
     appEl.innerHTML = `<div class="loading-screen">Opening Trix Track…</div>`;
     return;
   }
+  if(state.appPage==='things'){
+    appEl.innerHTML=renderThingsApp();
+    categoriesEntering=false;
+    return;
+  }
   appEl.innerHTML = `
     <div class="sidebar">
-      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 10.5c4-2 7.5-1.6 10.5.6v14c-3-2.2-6.5-2.6-10.5-.6zM16 11.1c3-2.2 6.5-2.6 10.5-.6v14c-4-2-7.5-1.6-10.5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14v6m3-5v6m8-6v6m3-7v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="23.5" cy="8" r="5.2" fill="#F5D79B" stroke="var(--primary)" stroke-width="1.4"/><path d="M24.7 6.4c-.4-.5-.9-.7-1.5-.7-1.3 0-2.1.9-2.1 2.2s.8 2.2 2.1 2.2c.6 0 1.1-.2 1.5-.7m-3.9-1.5h3.4m-3.4 1h3.4" fill="none" stroke="#5B0A0A" stroke-width=".8" stroke-linecap="round"/></svg></div><div class="brand-name">Trix Track</div></div>
+      <div class="brand">${appSwitcherHTML()}<div class="brand-name">Trix Track</div></div>
       ${navItem('dashboard','Dashboard',ICONS.dashboard)}
       ${navItem('records','Records',ICONS.records)}
       ${navItem('wallets','Wallets',ICONS.wallets)}
@@ -1969,7 +2050,7 @@ function render(){
       </div>
     </div>
     <div class="main">
-      <div class="mobile-topbar"><div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 10.5c4-2 7.5-1.6 10.5.6v14c-3-2.2-6.5-2.6-10.5-.6zM16 11.1c3-2.2 6.5-2.6 10.5-.6v14c-4-2-7.5-1.6-10.5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14v6m3-5v6m8-6v6m3-7v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="23.5" cy="8" r="5.2" fill="#F5D79B" stroke="var(--primary)" stroke-width="1.4"/><path d="M24.7 6.4c-.4-.5-.9-.7-1.5-.7-1.3 0-2.1.9-2.1 2.2s.8 2.2 2.1 2.2c.6 0 1.1-.2 1.5-.7m-3.9-1.5h3.4m-3.4 1h3.4" fill="none" stroke="#5B0A0A" stroke-width=".8" stroke-linecap="round"/></svg></div><div class="mobile-brand-copy"><div class="brand-name">Trix Track</div><div class="mobile-username">${esc(state.user||'')}</div></div><button type="button" class="mobile-settings" aria-label="Open settings" title="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.72l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.43-1.15 1.7 1.7 0 0 0-1.22.36l-.07.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.72-1.76l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.43 1.7 1.7 0 0 0-.36-1.22l-.06-.07 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76-.72l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.43 1.15 1.7 1.7 0 0 0 1.22-.36l.07-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .72 1.76l.07.05v3.4l-.08.03a1.7 1.7 0 0 0-1.15 1.43z"/></svg></button></div>
+      <div class="mobile-topbar">${appSwitcherHTML()}<div class="mobile-brand-copy"><div class="brand-name">Trix Track</div><div class="mobile-username">${esc(state.user||'')}</div></div><button type="button" class="mobile-settings" aria-label="Open settings" title="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.72l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.43-1.15 1.7 1.7 0 0 0-1.22.36l-.07.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.72-1.76l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.43 1.7 1.7 0 0 0-.36-1.22l-.06-.07 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76-.72l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.43 1.15 1.7 1.7 0 0 0 1.22-.36l.07-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .72 1.76l.07.05v3.4l-.08.03a1.7 1.7 0 0 0-1.15 1.43z"/></svg></button></div>
       ${pageContent()}
     </div>
     <button class="desktop-fab" onclick="openTxModal()" title="Add transaction">${ICONS.plus}</button>
@@ -2017,6 +2098,43 @@ function setTab(tab){
   render();
 }
 window.setTab = setTab;
+
+function renderThingsApp(){
+  return `<div class="things-app"><header class="things-app-header"><div class="things-brand">${appSwitcherHTML()}<span class="brand-name">Things Track</span></div><button type="button" class="things-settings" aria-label="Open settings" title="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.72l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.43-1.15 1.7 1.7 0 0 0-1.22.36l-.07.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.72-1.76l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.43 1.7 1.7 0 0 0-.36-1.22l-.06-.07 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76-.72l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.43 1.15 1.7 1.7 0 0 0 1.22-.36l.07-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .72 1.76l.07.05v3.4l-.08.03a1.7 1.7 0 0 0-1.15 1.43z"/></svg></button></header><main class="things-main">${renderThingsTrack()}</main></div>`;
+}
+function renderThingsTrack(){
+  const open=state.things.filter(item=>!item.done).sort((a,b)=>({high:0,medium:1,low:2}[a.importance]??1)-({high:0,medium:1,low:2}[b.importance]??1)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+  const done=state.things.filter(item=>item.done);
+  const groups=[['high','Most important'],['medium','Important'],['low','Whenever']];
+  const editIcon=ICONS.edit||'';
+  const deleteIcon=ICONS.delete||ICONS.trash||'';
+  const rows=items=>`<div class="thing-list">${items.map(item=>`<div class="thing-row ${item.done?'is-done':''}" data-priority="${esc(item.importance||'medium')}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)"><span class="thing-name">${esc(item.name)}</span><span class="thing-priority">${esc(item.importance||'medium')}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span></div>`).join('')}</div>`;
+  const groupsHTML=groups.map(([priority,title])=>{const items=open.filter(item=>(item.importance||'medium')===priority);return items.length?`<section class="things-group" data-priority="${priority}"><h2>${title}<span>· ${items.length}</span></h2>${rows(items)}</section>`:''}).join('');
+  return `<div class="things-heading"><div><h1>Things to buy</h1><p>Keep your next purchases in order of importance.</p></div><button type="button" class="btn" onclick="openThingModal()">${ICONS.plus}<span>Add item</span></button></div><div class="things-summary"><span>${open.length} to buy</span><span>${done.length} bought</span></div>${groupsHTML||(!done.length?'<div class="things-empty">Your list is empty. Add something you want to buy.</div>':'')}${done.length?`<section class="things-group things-done"><h2>Bought <span>· ${done.length}</span></h2>${rows(done)}</section>`:''}`;
+}
+function openThingModal(id=''){
+  const item=state.things.find(row=>row.id===id);
+  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-importance">Importance</label><select id="thing-importance"><option value="high" ${item?.importance==='high'?'selected':''}>Most important</option><option value="medium" ${!item||item.importance==='medium'?'selected':''}>Important</option><option value="low" ${item?.importance==='low'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
+  setTimeout(()=>document.getElementById('thing-name')?.focus(),30);
+}
+function saveThing(event,id){
+  event.preventDefault();
+  const name=document.getElementById('thing-name')?.value.trim();
+  if(!name)return;
+  const importance=document.getElementById('thing-importance')?.value||'medium';
+  const existing=state.things.find(item=>item.id===id);
+  if(existing)Object.assign(existing,{name,importance});
+  else state.things.push({id:uid(),name,importance,done:false,createdAt:new Date().toISOString()});
+  saveKey('things',state.things);closeModal();render();
+}
+function toggleThing(id,done){
+  const item=state.things.find(row=>row.id===id);if(!item)return;
+  item.done=done;item.completedAt=done?new Date().toISOString():null;saveKey('things',state.things);render();
+}
+function deleteThing(id){
+  state.things=state.things.filter(item=>item.id!==id);saveKey('things',state.things);render();
+}
+window.openThingModal=openThingModal;window.saveThing=saveThing;window.toggleThing=toggleThing;window.deleteThing=deleteThing;
 
 function pageContent(){
   switch(state.tab){
@@ -3163,7 +3281,7 @@ function openTxModal(txId, walletId=''){
     const cats = state.categories.filter(c=>c.type===(type==='income'?'income':'expense'));
     return `
     <div class="modal-head"><h3>${editing?'Edit':'Add'} transaction</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
-    <div class="type-toggle" role="group" aria-label="Transaction type"><button type="button" class="${type==='expense'?'active exp':''}" aria-pressed="${type==='expense'}" onclick="txSwitchType('expense')">Expense</button><button type="button" class="${type==='income'?'active inc':''}" aria-pressed="${type==='income'}" onclick="txSwitchType('income')">Income</button></div>
+    <div class="type-toggle" role="group" aria-label="Transaction type"><button type="button" class="${type==='expense'?'active exp':''}" aria-pressed="${type==='expense'}" onclick="txSwitchType('expense')">Expense</button><button type="button" class="${type==='income'?'active inc':''}" aria-pressed="${type==='income'}" onclick="txSwitchType('income')">Income</button>${editing?'':`<button type="button" class="transfer-choice" aria-label="Transfer money between wallets" onclick="closeModal();openTransferModal()">Transfer</button>`}</div>
     <form id="tx-form">
       <div class="field transaction-amount-field"><label>Amount (₱)</label><input type="number" step="0.01" min="0.01" id="tx-amount" required value="${editing?editing.amount:''}" placeholder="0.00"></div>
       <div class="field-row"><div class="field transaction-wallet-field"><label>Wallet</label>${transactionWalletPickerHTML(state.wallets,editing?editing.walletId:walletId)}</div><div class="field"><label>Date</label><input type="date" id="tx-date" value="${editing?editing.date:todayStr()}"></div></div>
