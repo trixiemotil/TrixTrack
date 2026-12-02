@@ -94,7 +94,6 @@ body.theme-yellowbrown.dark-mode .goal-overview *{color:#3E2723;}
 body.theme-yellowbrown.dark-mode .wallet-add-icon{background:#FFEDA2;color:#3E2723;}
 body.theme-yellowbrown.dark-mode .wallet-overview,
 body.theme-yellowbrown.dark-mode .wallet-overview *{color:#3E2723 !important;}
-body.theme-yellowbrown.dark-mode .bottom-nav .fab{width:auto;height:auto;padding:4px 6px;border-radius:0;background:transparent;color:#FFEDA2;box-shadow:none;}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
@@ -182,6 +181,45 @@ a{color:inherit;}
 .thing-actions svg{width:15px;height:15px;}
 .things-empty{padding:25px;text-align:center;color:var(--ink-faint);font-size:13px;}
 .things-done{opacity:.83;}
+.budget-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-bottom:20px;padding:20px;border-radius:18px;background:var(--primary);color:#fff;}
+.budget-overview-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.76;}
+.budget-overview-amount{margin-top:6px;font:600 27px 'Fraunces',serif;}
+.budget-overview-side{text-align:right;font-size:11px;opacity:.82;}
+.budget-overview-side strong{display:block;margin-top:4px;font:600 15px Inter,sans-serif;color:#fff;}
+.budget-total-progress,.budget-progress{height:7px;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--primary) 14%,var(--surface));}
+.budget-total-progress{grid-column:1/-1;background:rgba(255,255,255,.23);}
+.budget-total-progress span,.budget-progress span{height:100%;display:block;border-radius:inherit;background:var(--gold);transition:width .25s ease;}
+.budget-total-progress span{background:#F5D79B;}
+.budget-heading-note{font-size:11px;color:var(--ink-faint);}
+.budget-list{display:grid;gap:10px;}
+.budget-row{padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--surface);}
+.budget-row[role="button"]{cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease;}
+.budget-row[role="button"]:hover,.budget-row[role="button"]:focus-visible{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 9%,transparent);outline:none;}
+.budget-row-head{display:flex;align-items:center;gap:10px;}
+.budget-row-copy{min-width:0;flex:1;}
+.budget-row-copy strong{display:block;overflow:hidden;font-size:13px;text-overflow:ellipsis;white-space:nowrap;}
+.budget-row-copy small{display:block;margin-top:4px;color:var(--ink-faint);font-size:11px;}
+.budget-row-amount{text-align:right;font-size:13px;font-weight:700;white-space:nowrap;}
+.budget-row-amount small{display:block;margin-top:3px;color:var(--ink-faint);font-size:10px;font-weight:500;}
+.budget-row .budget-progress{margin:12px 0 9px;height:6px;}
+.budget-row.over-budget .budget-progress span{background:var(--expense);}
+.budget-row-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink-faint);font-size:10.5px;}
+.budget-row-foot strong{color:var(--income);font-weight:600;}
+.budget-row.over-budget .budget-row-foot strong{color:var(--expense);}
+.budget-row-actions{display:flex;gap:2px;margin-left:2px;}
+.budget-row-actions button{width:29px;height:29px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink-faint);}
+.budget-row-actions button:hover{background:var(--primary-tint);color:var(--primary);}
+.budget-row-actions svg{width:14px;height:14px;}
+.budget-empty{padding:28px 18px;border:1px dashed var(--border);border-radius:16px;text-align:center;color:var(--ink-faint);font-size:13px;}
+.budget-detail-head{display:flex;align-items:center;gap:11px;padding:4px 0;}
+.budget-detail-head>div{display:grid;gap:4px;}
+.budget-detail-head strong{font-size:15px;}
+.budget-detail-head small{font-size:11px;color:var(--ink-faint);}
+.budget-detail-limit{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink-soft);font-size:12px;}
+.budget-detail-limit strong{color:var(--ink);font-size:13px;}
+.budget-detail-transactions-heading{margin:0 0 6px;font:600 12px Inter,sans-serif;color:var(--ink-soft);}
+.budget-details-modal .modal-actions{margin-top:18px;}
+.field-hint{display:block;margin-top:6px;color:var(--ink-faint);font-size:11px;line-height:1.4;}
 @media(max-width:600px){.things-app-header{height:60px;padding:0 16px;}.things-main{width:calc(100% - 28px);padding:28px 0 48px;}.things-heading{align-items:flex-start;}.things-heading h1{font-size:31px;}.things-heading .btn{padding:9px 11px;font-size:12px;}.thing-row{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:12px 10px;}.thing-actions{grid-column:2 / 4;justify-self:end;margin-top:-4px;}.thing-priority{grid-column:3;grid-row:1;}.thing-name{grid-column:2;grid-row:1;}}
 
 .nav-item{
@@ -267,6 +305,8 @@ a{color:inherit;}
 .dashboard-goal-card-head{display:flex;align-items:center;gap:8px;min-width:0;}
 .dashboard-goal-card .goal-icon-preview{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--goal-color,var(--primary)) 12%,var(--surface));color:var(--goal-color,var(--primary));}
 .dashboard-goal-card .goal-icon-preview svg{width:18px;height:18px;}
+.dashboard-budget-card .category-icon{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:color-mix(in srgb,var(--primary) 12%,var(--surface));color:var(--primary);}
+.dashboard-budget-card .category-icon svg{width:18px;height:18px;}
 .dashboard-goal-card-name{flex:1;min-width:0;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .dashboard-goal-card-pct{font:600 14px system-ui,sans-serif;color:var(--primary);}
 .dashboard-goal-progress{height:5px;border-radius:99px;background:color-mix(in srgb,var(--goal-color,var(--primary)) 13%,var(--surface));overflow:hidden;}
@@ -424,6 +464,22 @@ a{color:inherit;}
 .wallet-grid .wallet-balance-breakdown{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;}
 .wallet-grid .wallet-balance-breakdown>span{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:var(--bg);}
 .wallet-grid .wallet-balance-breakdown strong{font-size:12px;}
+.wallet-budget-preview{grid-column:1/-1;padding:10px 11px;border-radius:12px;background:var(--bg);}
+.wallet-budget-preview-head,.wallet-budget-funds-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink-faint);font-size:10px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;}
+.wallet-budget-preview-head strong,.wallet-budget-funds-head strong{color:var(--ink);font:600 12px system-ui,sans-serif;letter-spacing:0;white-space:nowrap;}
+.wallet-budget-preview-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.wallet-budget-chip{max-width:100%;padding:5px 7px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink-soft);font-size:10px;line-height:1.45;overflow-wrap:anywhere;}
+.wallet-budget-funds{margin:18px 0 0;padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--surface);}
+.wallet-budget-funds-head{margin-bottom:10px;font-size:11px;}
+.wallet-budget-funds-list{display:grid;gap:7px;}
+.wallet-budget-fund-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:11px;background:var(--bg);}
+.wallet-budget-fund-row .category-icon{width:30px;height:30px;flex:none;border-radius:9px;}
+.wallet-budget-fund-copy{min-width:0;flex:1;}
+.wallet-budget-fund-copy strong,.wallet-budget-fund-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wallet-budget-fund-copy strong{font-size:11px;color:var(--ink);}
+.wallet-budget-fund-copy small{margin-top:3px;color:var(--ink-faint);font-size:9.5px;}
+.wallet-budget-fund-copy small+small{margin-top:2px;}
+.wallet-budget-fund-row>strong{color:var(--primary);font:600 11px system-ui,sans-serif;white-space:nowrap;}
 .wallet-detail-hero{padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--bg);}
 .modal.wallet-details-modal{width:min(100%,480px);padding:20px;border-radius:24px;max-height:min(88dvh,780px);}
 .wallet-details-modal .modal-head{margin-bottom:15px;}
@@ -782,6 +838,8 @@ a{color:inherit;}
 .settings-modal .theme-btn:nth-child(3){--theme-swatch:#FFEDA2;}
 .settings-modal .settings-toggle{display:flex;align-items:center;gap:12px;min-height:58px;padding:11px 12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--ink);font-size:13px;cursor:pointer;}
 .settings-modal .settings-toggle input{accent-color:var(--primary);width:18px;height:18px;flex:0 0 18px;margin:0;}
+.settings-dashboard-toggles{display:grid;gap:7px;}
+.settings-dashboard-toggles .settings-toggle{min-height:50px;padding:9px 11px;}
 .settings-toggle-copy{display:grid;gap:3px;}
 .settings-toggle-copy strong{font-size:12px;}
 .settings-toggle-copy small{font-size:10.5px;color:var(--ink-faint);}
@@ -909,7 +967,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
 
 @media (max-width: 860px){
   .sidebar{display:none;}
-  .main{padding:16px 14px 96px 14px;}
+  .main{padding:16px 14px calc(88px + env(safe-area-inset-bottom)) 14px;}
   .dashboard-add{display:none;}
   .grid.cols-3{grid-template-columns:1fr 1fr;}
   .grid.cols-3.wallet-grid{grid-template-columns:minmax(0,1fr);}
@@ -925,17 +983,21 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{sc
   .mobile-settings{margin-left:auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--primary);}
   .mobile-settings svg{width:20px;height:20px;}
   .bottom-nav{
-    display:flex; position:fixed; bottom:0; left:0; right:0; z-index:50;
-    background:var(--surface); border-top:1px solid var(--border);
-    padding:8px 6px calc(8px + env(safe-area-inset-bottom)) 6px;
-    justify-content:space-around;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;bottom:0;left:0;right:0;z-index:50;
+    min-height:66px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--border);border-radius:0;
+    background:var(--surface);box-shadow:0 -5px 18px rgba(47,24,28,.08);
   }
   .bottom-nav button{
-    background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
-    color:var(--ink-faint); font-size:10.5px; font-weight:600; padding:4px 6px;
+    background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    color:var(--ink-faint);font-size:10px;line-height:1;font-weight:600;padding:5px 2px;width:100%;min-width:0;min-height:48px;border-radius:13px;
+    transition:background .16s ease,color .16s ease;
   }
-  .bottom-nav button.active{color:var(--primary);}
-  #app.categories-mobile-view .bottom-nav{display:none;}
+  .bottom-nav button:not(.mobile-fab) svg{width:19px;height:19px;}
+  .bottom-nav button:not(.mobile-fab):hover{background:var(--primary-tint);}
+  .bottom-nav button.active:not(.mobile-fab){color:var(--primary);background:var(--primary-tint);}
+  .fab.mobile-fab{position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:51;width:54px;height:54px;border-radius:50%;background:var(--primary);color:#fff;align-items:center;justify-content:center;border:none;box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 34%,transparent);font-size:26px;}
+  .fab.mobile-fab:hover{background:var(--primary-dark);}
+  #app.categories-mobile-view .bottom-nav,#app.categories-mobile-view .mobile-fab{display:none;}
   #app.categories-mobile-view .main{padding-bottom:24px;}
   #app.categories-mobile-view .mobile-topbar{display:none;}
   #app.categories-mobile-view .categories-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 17px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--ink-soft);font:600 13px Inter,sans-serif;}
@@ -1381,6 +1443,7 @@ const ICONS = {
   records: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>`,
   wallets: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 5H6a2 2 0 0 0-2 2"/><path d="M18 13.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="currentColor" stroke="none"/></svg>`,
   goals: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`,
+  budget: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3m5 3V8m5 7v-5"/></svg>`,
   categories: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20.59 13.41-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>`,
   transfer: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-4-4-4 4"/><path d="M7 17l4 4 4-4"/><path d="M3 12h18"/></svg>`,
   plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
@@ -1555,7 +1618,7 @@ function categoryIconMarkup(key, className='category-icon'){
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 let state = {
-  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [],
+  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [], budgets: [],
   tab: 'dashboard', activeWallet: 'all', loaded: false,
   appPage: localStorage.getItem('ledger_app_page') === 'things' ? 'things' : 'money',
   filters: { wallet:'all', category:'all', type:'all', q:'' },
@@ -1608,6 +1671,7 @@ async function loadUserData(){
   state.transactions = data.transactions ?? [];
   state.atomeLoans = Array.isArray(data.atomeLoans) ? data.atomeLoans : [];
   state.things = Array.isArray(data.things) ? data.things : [];
+  state.budgets = Array.isArray(data.budgets) ? data.budgets : [];
   let cashoutsMigrated=false,goalsMigrated=false,categoriesMigrated=false,timestampsMigrated=false;
   state.transactions.forEach((tx,index)=>{
     if(tx.createdAt)return;
@@ -1642,6 +1706,10 @@ function saveKey(key, value){
     .catch(error=>console.error('Save failed:', error))
     .finally(()=>{pendingSaves=Math.max(0,pendingSaves-1);if(!pendingSaves&&remoteSyncPending) syncRemoteData();});
 }
+function canSyncWithOpenWalletDetails(){
+  const overlays=[...document.querySelectorAll('.overlay')];
+  return overlays.length===0||(overlays.length===1&&Boolean(overlays[0].querySelector('.wallet-details-modal')));
+}
 
 async function checkForRemoteUpdates(){
   if(!state.user||!authToken) return;
@@ -1649,20 +1717,25 @@ async function checkForRemoteUpdates(){
     const result=await api('/version');
     if(Number(result.version)>serverDataVersion){
       remoteSyncPending=true;
-      if(!pendingSaves&&!document.querySelector('.overlay')) await syncRemoteData();
+      if(!pendingSaves&&canSyncWithOpenWalletDetails()) await syncRemoteData();
     }
   }catch(error){console.debug('Live sync check skipped:',error.message);}
 }
 async function syncRemoteData(){
-  if(!remoteSyncPending||realtimeSyncInFlight||pendingSaves||!state.user||!authToken||document.querySelector('.overlay')) return;
+  if(!remoteSyncPending||realtimeSyncInFlight||pendingSaves||!state.user||!authToken||!canSyncWithOpenWalletDetails()) return;
   remoteSyncPending=false;
   realtimeSyncInFlight=true;
   try{
     await loadUserData();
     state.loaded=true;
     render();
+    const walletDetailOverlay=[...document.querySelectorAll('.overlay')].find(overlay=>overlay.querySelector('.wallet-details-modal'));
+    if(walletDetailOverlay&&document.querySelectorAll('.overlay').length===1){
+      const walletId=walletDetailOverlay.querySelector('.wallet-details-modal')?.dataset.walletId;
+      if(walletId)refreshWalletDetailsIfOpen(walletId);
+    }
   }catch(error){remoteSyncPending=true;console.debug('Live sync refresh skipped:',error.message);}
-  finally{realtimeSyncInFlight=false;if(remoteSyncPending&&!document.querySelector('.overlay')) syncRemoteData();}
+  finally{realtimeSyncInFlight=false;if(remoteSyncPending&&canSyncWithOpenWalletDetails()) syncRemoteData();}
 }
 function startRealtimeSync(){
   if(realtimeSyncTimer) clearInterval(realtimeSyncTimer);
@@ -2032,6 +2105,7 @@ function render(){
       <div class="brand">${appSwitcherHTML()}<div class="brand-name">Trix Track</div></div>
       ${navItem('dashboard','Dashboard',ICONS.dashboard)}
       ${navItem('records','Records',ICONS.records)}
+      ${navItem('budget','Budget',ICONS.budget)}
       ${navItem('wallets','Wallets',ICONS.wallets)}
       ${navItem('goals','Savings Goals',ICONS.goals)}
       ${navItem('categories','Categories',ICONS.categories)}
@@ -2054,10 +2128,11 @@ function render(){
       ${pageContent()}
     </div>
     <button class="desktop-fab" onclick="openTxModal()" title="Add transaction">${ICONS.plus}</button>
+    <button class="fab mobile-fab" type="button" aria-label="Add transaction" title="Add transaction" onclick="openTxModal()">${ICONS.plus}</button>
     <div class="bottom-nav">
       ${mobileNavItem('dashboard','Home',ICONS.dashboard)}
       ${mobileNavItem('records','Records',ICONS.records)}
-      <button class="fab" style="position:static;box-shadow:none;transform:translateY(-14px)" onclick="openTxModal()">${ICONS.plus}</button>
+      ${mobileNavItem('budget','Budget',ICONS.budget)}
       ${mobileNavItem('goals','Goals',ICONS.goals)}
       ${mobileNavItem('wallets','Wallets',ICONS.wallets)}
     </div>
@@ -2140,6 +2215,7 @@ function pageContent(){
   switch(state.tab){
     case 'dashboard': return renderDashboard();
     case 'records': return renderRecords();
+    case 'budget': return renderBudgets();
     case 'wallets': return renderWallets();
     case 'goals': return renderGoals();
     case 'categories': return renderCategories();
@@ -2149,6 +2225,7 @@ function pageContent(){
 
 /* ---------- DASHBOARD ---------- */
 function renderDashboard(){
+  const widgets=getDashboardWidgets();
   const ym = currentYM();
   const inc = monthSum('income', ym);
   const exp = monthSum('expense', ym);
@@ -2156,26 +2233,44 @@ function renderDashboard(){
   return `
     <div class="topbar">
       <div><h1>Dashboard</h1><div class="sub">Your financial picture at a glance</div></div>
-      <button class="btn dashboard-add" onclick="openTxModal()">${ICONS.plus} Add transaction</button>
+      ${widgets.quickAdd?`<button class="btn dashboard-add" onclick="openTxModal()">${ICONS.plus} Add transaction</button>`:''}
     </div>
-    <div class="hero">
+    ${widgets.summary?`<div class="hero">
       <div><div class="label">Total balance · all wallets</div><div class="amount mono">${fmt(totalBalance())}</div></div>
       <div class="hero-stats">
         <div class="hero-stat">This month in<span class="v mono">+${fmt(inc)}</span></div>
         <div class="hero-stat">This month out<span class="v mono">-${fmt(exp)}</span></div>
         <div class="hero-stat">Net<span class="v mono">${inc-exp>=0?'+':''}${fmt(inc-exp)}</span></div>
       </div>
-    </div>
-    <section class="dashboard-goals" aria-label="Savings goals">
+    </div>`:''}
+    ${widgets.goals?`<section class="dashboard-goals" aria-label="Savings goals">
       <div class="section-head"><h3>My Goals</h3><button class="link" onclick="setTab('goals')">See all →</button></div>
       ${state.goals.length?`<div class="dashboard-goal-track" aria-label="Swipe to browse savings goals">${state.goals.map(dashboardGoalCardHTML).join('')}</div>`:`<div class="dashboard-goal-empty"><span>No savings goals yet.</span><button type="button" onclick="setTab('goals')">Create a goal →</button></div>`}
-    </section>
-    <section class="section dashboard-recent" aria-label="Recent records">
+    </section>`:''}
+    ${widgets.budgets?`<section class="dashboard-goals dashboard-budgets" aria-label="Budgets">
+      <div class="section-head"><h3>My Budgets</h3><button class="link" onclick="setTab('budget')">See all →</button></div>
+      ${state.budgets.length?`<div class="dashboard-goal-track" aria-label="Swipe to browse budgets">${state.budgets.map(dashboardBudgetCardHTML).join('')}</div>`:`<div class="dashboard-goal-empty"><span>No budgets yet.</span><button type="button" onclick="setTab('budget')">Create a budget →</button></div>`}
+    </section>`:''}
+    ${widgets.recent?`<section class="section dashboard-recent" aria-label="Recent records">
       <div class="section-head"><h3>Recent records</h3><button class="link" onclick="setTab('records')">See all →</button></div>
       ${recent.length?`<div class="dashboard-recent-list">${recent.map(t=>receiptRowHTML(t)).join('')}</div>`:`<div class="dashboard-recent-empty">No transactions yet. Add a record to see it here.</div>`}
-    </section>
+    </section>`:''}
   `;
 }
+
+const DEFAULT_DASHBOARD_WIDGETS={quickAdd:true,summary:true,goals:true,budgets:true,recent:true};
+function dashboardWidgetStorageKey(){return `ledger_dashboard_widgets:${state.user||'guest'}`;}
+function getDashboardWidgets(){
+  try{return {...DEFAULT_DASHBOARD_WIDGETS,...JSON.parse(localStorage.getItem(dashboardWidgetStorageKey())||'{}')};}
+  catch{return {...DEFAULT_DASHBOARD_WIDGETS};}
+}
+function setDashboardWidget(key,enabled){
+  if(!Object.prototype.hasOwnProperty.call(DEFAULT_DASHBOARD_WIDGETS,key))return;
+  const widgets=getDashboardWidgets();widgets[key]=Boolean(enabled);
+  localStorage.setItem(dashboardWidgetStorageKey(),JSON.stringify(widgets));
+  render();
+}
+window.setDashboardWidget=setDashboardWidget;
 
 function dashboardGoalCardHTML(goal){
   const current=Number(goal.current)||0;
@@ -2183,6 +2278,17 @@ function dashboardGoalCardHTML(goal){
   const pct=target?Math.min(100,Math.round(current/target*100)):0;
   const color=goal.color||'var(--primary)';
   return `<button type="button" class="dashboard-goal-card" style="--goal-color:${esc(color)}" aria-label="${esc(goal.name)}, ${pct}% complete. View goal details" onclick="openGoalDetails('${esc(goal.id)}')"><span class="dashboard-goal-card-head">${goalIconMarkup(goal.icon)}<span class="dashboard-goal-card-name">${esc(goal.name)}</span><span class="dashboard-goal-card-pct">${pct}%</span></span><span class="dashboard-goal-progress" role="progressbar" aria-label="${esc(goal.name)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></span><span class="dashboard-goal-card-foot"><span>${fmt(current)} saved</span><strong>of ${fmt(target)}</strong></span></button>`;
+}
+
+function dashboardBudgetCardHTML(budget){
+  const category=catById(budget.categoryId);
+  const label=budget.customName||category?.name||'Deleted category';
+  const limit=Number(budget.amount)||0;
+  const spent=budgetSpent(budget.categoryId,budget.walletId||'');
+  const percent=limit?Math.max(0,Math.round(spent/limit*100)):0;
+  const progress=Math.min(100,percent);
+  const walletName=walletById(budget.walletId)?.name||'All wallets';
+  return `<button type="button" class="dashboard-goal-card dashboard-budget-card" aria-label="${esc(label)} budget, ${fmt(spent)} spent of ${fmt(limit)}, ${percent}% used. View budget details" onclick="openBudgetDetails('${esc(budget.id)}')"><span class="dashboard-goal-card-head">${categoryIconMarkup(categoryIconKey(category))}<span class="dashboard-goal-card-name">${esc(label)}</span><span class="dashboard-goal-card-pct">${percent}%</span></span><span class="dashboard-goal-progress" role="progressbar" aria-label="${esc(label)} budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></span><span class="dashboard-goal-card-foot"><span>${fmt(spent)} spent · ${esc(walletName)}</span><strong>of ${fmt(limit)}</strong></span></button>`;
 }
 
 function walletIconType(wallet){
@@ -2216,6 +2322,22 @@ function walletIconMarkup(wallet, extraClass=''){
   if(type==='atome') icon = '<img class="wallet-logo atome" src="/assets/atome-ph-app-icon.jpg" alt="">';
   return `<span class="wallet-icon ${type} ${extraClass}" role="img" aria-label="${esc(def.name)}">${icon}</span>`;
 }
+function walletBudgetEntries(walletId){
+  return state.budgets.filter(budget=>budget.walletId===walletId).map(budget=>{
+    const fundedAmount=Number(budget.fundedAmount)||0;
+    const spent=budgetSpent(budget.categoryId,walletId);
+    return {...budget,category:catById(budget.categoryId),fundedAmount,spent,remaining:Math.max(0,Math.round((fundedAmount-spent)*100)/100),overFunded:Math.max(0,Math.round((spent-fundedAmount)*100)/100)};
+  });
+}
+function walletBudgetFundsHTML(walletId,compact=false){
+  const entries=walletBudgetEntries(walletId);
+  if(!entries.length)return '';
+  const total=entries.reduce((sum,item)=>sum+item.fundedAmount,0);
+  if(compact){
+    return `<div class="wallet-budget-preview"><div class="wallet-budget-preview-head"><span>Budget allocations</span><strong>${fmt(total)}</strong></div><div class="wallet-budget-preview-items">${entries.map(item=>`<span class="wallet-budget-chip">${esc(item.customName||item.category?.name||'Deleted category')} · ${fmt(item.fundedAmount)} funded<br>${fmt(item.spent)} spent · ${item.overFunded?`${fmt(item.overFunded)} over funded`:`${fmt(item.remaining)} left`}</span>`).join('')}</div></div>`;
+  }
+  return `<section class="wallet-budget-funds"><div class="wallet-budget-funds-head"><span>Budget allocations</span><strong>${fmt(total)} earmarked</strong></div><div class="wallet-budget-funds-list">${entries.map(item=>`<div class="wallet-budget-fund-row">${categoryIconMarkup(categoryIconKey(item.category))}<div class="wallet-budget-fund-copy"><strong>${esc(item.customName||item.category?.name||'Deleted category')}</strong><small>${esc(item.category?.name||'Category')} · Monthly limit ${fmt(item.amount)}</small><small>${fmt(item.spent)} spent · ${item.overFunded?`${fmt(item.overFunded)} over funded`:`${fmt(item.remaining)} left`}</small></div><strong>${fmt(item.fundedAmount)}</strong></div>`).join('')}</div></section>`;
+}
 function walletCardHTML(w){
   const bal = walletBalance(w.id);
   const available=walletAvailableBalance(w.id);
@@ -2224,6 +2346,7 @@ function walletCardHTML(w){
     <div class="top">${walletIconMarkup(w)}<span class="name">${esc(w.name)}</span></div>
     <div class="wallet-total"><div class="wallet-total-label">Total balance</div><div class="bal mono" style="color:${bal<0?'var(--expense)':'var(--ink)'}">${fmt(bal)}</div></div>
     <div class="wallet-balance-breakdown"><span><span>Available</span><strong>${fmt(available)}</strong></span><span><span>Saved</span><strong>${fmt(saved)}</strong></span></div>
+    ${walletBudgetFundsHTML(w.id,true)}
   </div>`;
 }
 function viewWalletRecords(id){ state.filters.wallet = id; state.tab='records'; render(); }
@@ -2952,18 +3075,24 @@ function openWalletDetails(id){
     }).join(''):`<div class="atome-empty">No ${esc(provider)} loans yet.${supportsCash?' Choose card or cash to record a new loan.':' Use this wallet to record a purchase.'}</div>`;
     const totalDebt=atomeOutstanding(id);
     openModal(`<div class="modal-head"><h3>${esc(wallet.name)} · Credit &amp; loans</h3><button class="modal-close" aria-label="Close ${esc(provider)} wallet details" onclick="closeModal()">&times;</button></div><section class="atome-summary"><div class="atome-summary-head"><span>Outstanding debt</span><button type="button" class="wallet-icon-action" aria-label="Edit ${esc(provider)} limits" title="Edit limits" onclick="openWalletModal('${id}')">${ICONS.edit}</button></div><strong class="atome-summary-total">${fmt(totalDebt)}</strong><div class="atome-limit-breakdown"><span><small>${supportsCash?'Card available':'Available limit'}</small><strong>${fmt(atomeAvailableLimit(wallet,'card'))} / ${fmt(wallet.cardLimit||0)}</strong></span>${supportsCash?`<span><small>Cash available</small><strong>${fmt(atomeAvailableLimit(wallet,'cash'))} / ${fmt(wallet.cashLimit||0)}</strong></span>`:''}</div></section><div class="atome-actions" style="grid-template-columns:repeat(${supportsCash?2:1},minmax(0,1fr))"><button type="button" class="btn" ${atomeAvailableLimit(wallet,'card')<=0?'disabled':''} onclick="openAtomeUseModal('${id}','card')">${supportsCash?'Use card':`Use ${esc(provider)}`}</button>${supportsCash?`<button type="button" class="btn secondary" ${atomeAvailableLimit(wallet,'cash')<=0?'disabled':''} onclick="openAtomeUseModal('${id}','cash')">Borrow cash</button>`:''}</div><section class="atome-loans"><div class="wallet-list-heading" style="margin:8px 1px 2px;"><h2>Loans &amp; due dates</h2><span class="wallet-count">${loans.filter(loan=>atomeLoanRemaining(loan)>0).length} active</span></div>${loanRows}</section><section class="wallet-history"><h4>Wallet activity</h4><div class="wallet-history-list">${historyHTML}</div></section>`);
-    document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal')?.classList.add('wallet-details-modal');
+    const modal=document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal');
+    if(modal){modal.classList.add('wallet-details-modal');modal.dataset.walletId=id;}
     return;
   }
-  openModal(`<div class="modal-head"><h3>Wallet details</h3><button class="modal-close" aria-label="Close wallet details" onclick="closeModal()">&times;</button></div><div class="wallet-detail-hero"><div class="wallet-detail-name">${walletIconMarkup(wallet)}<span>${esc(wallet.name)}</span><div class="wallet-modal-tools"><button type="button" class="wallet-icon-action" aria-label="Edit ${esc(wallet.name)} wallet" title="Edit wallet" onclick="openWalletModal('${wallet.id}')">${ICONS.edit}</button></div></div><div class="wallet-total-label" style="margin-top:20px;">Total balance</div><div class="wallet-detail-total" style="color:${total<0?'var(--expense)':'var(--ink)'}">${fmt(total)}</div><div class="wallet-detail-breakdown"><div><span>Available</span><strong>${fmt(available)}</strong></div><button type="button" class="wallet-saved-trigger" aria-label="View savings by goal for ${esc(wallet.name)}" title="View savings by goal" onclick="openWalletSavings('${wallet.id}')"><span>Saved</span><strong>${fmt(saved)}</strong></button></div></div><button type="button" class="btn secondary wallet-add-transaction" ${saved<=0?'disabled':''} onclick="openWalletCashoutModal('${wallet.id}')">Cash out saved balance</button><button type="button" class="btn wallet-add-transaction" onclick="openTxModal('', '${wallet.id}')">${ICONS.plus} Add transaction</button><section class="wallet-history"><h4>Income &amp; expenses <span style="font:400 11px Inter,sans-serif;color:var(--ink-faint);">${history.length} record${history.length===1?'':'s'}</span></h4><div class="wallet-history-list">${historyHTML}</div></section>`);
-  document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal')?.classList.add('wallet-details-modal');
+  openModal(`<div class="modal-head"><h3>Wallet details</h3><button class="modal-close" aria-label="Close wallet details" onclick="closeModal()">&times;</button></div><div class="wallet-detail-hero"><div class="wallet-detail-name">${walletIconMarkup(wallet)}<span>${esc(wallet.name)}</span><div class="wallet-modal-tools"><button type="button" class="wallet-icon-action" aria-label="Edit ${esc(wallet.name)} wallet" title="Edit wallet" onclick="openWalletModal('${wallet.id}')">${ICONS.edit}</button></div></div><div class="wallet-total-label" style="margin-top:20px;">Total balance</div><div class="wallet-detail-total" style="color:${total<0?'var(--expense)':'var(--ink)'}">${fmt(total)}</div><div class="wallet-detail-breakdown"><div><span>Available</span><strong>${fmt(available)}</strong></div><button type="button" class="wallet-saved-trigger" aria-label="View savings by goal for ${esc(wallet.name)}" title="View savings by goal" onclick="openWalletSavings('${wallet.id}')"><span>Saved</span><strong>${fmt(saved)}</strong></button></div></div><button type="button" class="btn secondary wallet-add-transaction" ${saved<=0?'disabled':''} onclick="openWalletCashoutModal('${wallet.id}')">Cash out saved balance</button><button type="button" class="btn wallet-add-transaction" onclick="openTxModal('', '${wallet.id}')">${ICONS.plus} Add transaction</button>${walletBudgetFundsHTML(wallet.id)}<section class="wallet-history"><h4>Income &amp; expenses <span style="font:400 11px Inter,sans-serif;color:var(--ink-faint);">${history.length} record${history.length===1?'':'s'}</span></h4><div class="wallet-history-list">${historyHTML}</div></section>`);
+  const modal=document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal');
+  if(modal){modal.classList.add('wallet-details-modal');modal.dataset.walletId=id;}
 }
 window.openWalletDetails = openWalletDetails;
 function refreshWalletDetailsIfOpen(id){
   const detail=[...document.querySelectorAll('.overlay')].find(overlay=>overlay.querySelector('.wallet-details-modal'));
   if(!detail) return false;
+  const oldModal=detail.querySelector('.wallet-details-modal');
+  const scrollTop=oldModal?.scrollTop||0;
   detail.remove();
   openWalletDetails(id);
+  const refreshed=[...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.wallet-details-modal');
+  if(refreshed)refreshed.scrollTop=scrollTop;
   return true;
 }
 
@@ -3043,6 +3172,92 @@ function deleteGoal(id){
   render();
 }
 window.deleteGoal = deleteGoal;
+
+/* ---------- MONTHLY BUDGETS ---------- */
+function budgetTransactions(budget){
+  const ym=currentYM();
+  const category=catById(budget.categoryId);
+  if(category?.name?.trim().toLowerCase()==='transfer')return [];
+  return sortTransactionsLatestFirst(state.transactions.filter(transaction=>transaction.type==='expense'&&transaction.categoryId===budget.categoryId&&String(transaction.date||'').startsWith(ym)&&(!budget.walletId||transaction.walletId===budget.walletId)&&!transaction.walletSavedCashout&&!transaction.lentRepayment));
+}
+function budgetSpent(categoryId,walletId=''){
+  return Math.round(budgetTransactions({categoryId,walletId}).reduce((sum,transaction)=>sum+(Number(transaction.amount)||0),0)*100)/100;
+}
+function renderBudgets(){
+  const monthLabel=new Date(`${currentYM()}-01T12:00:00`).toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const entries=state.budgets.map(budget=>({...budget,category:catById(budget.categoryId),spent:budgetSpent(budget.categoryId,budget.walletId||'')})).sort((a,b)=>(a.category?.name||'').localeCompare(b.category?.name||'')||String(a.walletId||'').localeCompare(String(b.walletId||'')));
+  const planned=entries.reduce((sum,item)=>sum+(Number(item.amount)||0),0);
+  const spent=entries.reduce((sum,item)=>sum+item.spent,0);
+  const remaining=planned-spent;
+  const pct=planned?Math.min(100,Math.round(spent/planned*100)):0;
+  return `<div class="topbar"><div><h1>Budget</h1><div class="sub">Set monthly spending limits by category and wallet.</div></div><button type="button" class="btn" onclick="openBudgetModal()">${ICONS.plus} Add budget</button></div>
+    <section class="budget-overview" aria-label="Monthly budget overview"><div><div class="budget-overview-label">${esc(monthLabel)} · spent of budget</div><div class="budget-overview-amount">${fmt(spent)} <span style="font:500 14px Inter,sans-serif;opacity:.7">/ ${fmt(planned)}</span></div></div><div class="budget-overview-side">${remaining>=0?'Remaining':'Over budget'}<strong>${fmt(Math.abs(remaining))}</strong></div><div class="budget-total-progress" role="progressbar" aria-label="Monthly budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div></section>
+    <div class="section-head" style="margin-bottom:10px"><h3>Category budgets</h3><span class="budget-heading-note">${entries.length} ${entries.length===1?'budget':'budgets'}</span></div>
+    ${entries.length?`<div class="budget-list">${entries.map(item=>{const limit=Number(item.amount)||0;const percent=limit?Math.round(item.spent/limit*100):0;const over=item.spent>limit;const left=Math.abs(limit-item.spent);const label=item.customName||item.category?.name||'Deleted category';const walletName=walletById(item.walletId)?.name||'All wallets';return `<article class="budget-row ${over?'over-budget':''}" role="button" tabindex="0" aria-label="View ${esc(label)} budget details" onclick="openBudgetDetails('${esc(item.id)}')" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openBudgetDetails('${esc(item.id)}')}"><div class="budget-row-head">${categoryIconMarkup(categoryIconKey(item.category))}<div class="budget-row-copy"><strong>${esc(label)}</strong><small>${esc(walletName)} · ${fmt(item.fundedAmount||0)} funded · ${percent}% used</small></div><div class="budget-row-amount">${fmt(item.spent)}<small>of ${fmt(limit)}</small></div><div class="budget-row-actions"><button type="button" aria-label="Edit ${esc(label)} budget" title="Edit budget" onclick="event.stopPropagation();openBudgetModal('${esc(item.id)}')">${ICONS.edit}</button><button type="button" aria-label="Delete ${esc(label)} budget" title="Delete budget" onclick="event.stopPropagation();deleteBudget('${esc(item.id)}')">${ICONS.trash}</button></div></div><div class="budget-progress" role="progressbar" aria-label="${esc(label)} budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,percent)}"><span style="width:${Math.min(100,percent)}%"></span></div><div class="budget-row-foot"><span>${over?'Over by':'Available'} ${fmt(left)}</span><strong>${over?'Over limit':'On track'}</strong></div></article>`;}).join('')}</div>`:`<div class="budget-empty">No budgets yet. Add a category budget to track your monthly spending.</div>`}`;
+}
+function openBudgetModal(id=''){
+  const editing=state.budgets.find(item=>item.id===id);
+  const categories=state.categories.filter(category=>category.type==='expense'&&category.name.trim().toLowerCase()!=='transfer');
+  if(!categories.length&&!editing){alert('All expense categories already have a budget.');return;}
+  const categoryOptions=categories.map(category=>`<option value="${esc(category.id)}" ${category.id===(editing?.categoryId||categories[0]?.id)?'selected':''}>${esc(category.name)}</option>`).join('');
+  const walletOptions=[`<option value="" ${!editing?.walletId?'selected':''}>All wallets</option>`,...state.wallets.map(wallet=>`<option value="${esc(wallet.id)}" ${wallet.id===editing?.walletId?'selected':''}>${esc(wallet.name)}</option>`)].join('');
+  const otherSelected=categories.find(category=>category.id===(editing?.categoryId||categories[0]?.id))?.name.trim().toLowerCase()==='other';
+  openModal(`<div class="modal-head"><h3>${editing?'Edit':'Add'} monthly budget</h3><button type="button" class="modal-close" aria-label="Close budget form" onclick="closeModal()">&times;</button></div><form onsubmit="saveBudget(event,'${esc(id)}')"><div class="field"><label for="budget-category">Expense category</label><select id="budget-category" required onchange="toggleOtherBudgetName(this)">${categoryOptions}</select></div><div class="field" id="other-budget-name-field" style="${otherSelected?'':'display:none;'}"><label for="other-budget-name">Budget name</label><input id="other-budget-name" type="text" maxlength="50" value="${esc(editing?.customName||'')}" placeholder="e.g. Gifts or subscriptions"><small class="field-hint">Give your Other budget a clear name.</small></div><div class="field"><label for="budget-wallet">Wallet <span style="font-weight:400;color:var(--ink-faint)">(optional)</span></label><select id="budget-wallet">${walletOptions}</select><small class="field-hint">Choose a wallet to track spending and earmark funds, or leave on All wallets.</small></div><div class="field"><label for="budget-fund">Funds for this budget (₱) <span style="font-weight:400;color:var(--ink-faint)">(optional)</span></label><input id="budget-fund" type="number" min="0" step="0.01" value="${editing&&Number(editing.fundedAmount)?Number(editing.fundedAmount).toFixed(2):''}" placeholder="0.00"><small class="field-hint">Earmark part of the selected wallet for this category.</small></div><div class="field"><label for="budget-limit">Monthly limit (₱)</label><input id="budget-limit" type="number" min="0.01" step="0.01" required value="${editing?Number(editing.amount).toFixed(2):''}" placeholder="e.g. 5000"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${editing?'Save changes':'Add budget'}</button></div></form>`);
+}
+function toggleOtherBudgetName(select){
+  const category=state.categories.find(item=>item.id===select.value);
+  const field=document.getElementById('other-budget-name-field');
+  const input=document.getElementById('other-budget-name');
+  if(!field)return;
+  const show=category?.name.trim().toLowerCase()==='other';
+  field.style.display=show?'':'none';
+  if(input)input.required=show;
+}
+function saveBudget(event,id){
+  event.preventDefault();
+  const categoryId=document.getElementById('budget-category')?.value;
+  const walletId=document.getElementById('budget-wallet')?.value||'';
+  const amount=Number(document.getElementById('budget-limit')?.value);
+  const fundedAmount=Math.round((Number(document.getElementById('budget-fund')?.value)||0)*100)/100;
+  const category=state.categories.find(item=>item.id===categoryId);
+  const customName=category?.name.trim().toLowerCase()==='other'?document.getElementById('other-budget-name')?.value.trim():'';
+  if(!categoryId||!Number.isFinite(amount)||amount<=0)return;
+  if(!Number.isFinite(fundedAmount)||fundedAmount<0){alert('Enter a valid funding amount.');return;}
+  if(category?.name.trim().toLowerCase()==='other'&&!customName){alert('Enter a name for this Other budget.');return;}
+  if(fundedAmount>0&&!walletId){alert('Choose a wallet before earmarking funds for this budget.');return;}
+  if(fundedAmount>0&&isAtomeWallet(walletById(walletId))){alert('Choose a cash or bank wallet to fund this budget.');return;}
+  const existing=state.budgets.find(item=>item.id===id);
+  const conflict=state.budgets.find(item=>item.id!==id&&item.categoryId===categoryId&&(!walletId||!item.walletId||item.walletId===walletId));
+  if(conflict){alert('This category already has a budget for that wallet. Edit the existing budget or choose a different wallet.');return;}
+  if(fundedAmount>(Number(existing?.walletId===walletId?existing.fundedAmount:0)||0)){
+    const allocatedElsewhere=state.budgets.filter(item=>item.id!==id&&item.walletId===walletId).reduce((sum,item)=>sum+(Number(item.fundedAmount)||0),0);
+    const availableToAllocate=walletAvailableBalance(walletId)-allocatedElsewhere;
+    if(fundedAmount>availableToAllocate){alert(`Only ${fmt(Math.max(0,availableToAllocate))} is currently unallocated in this wallet.`);return;}
+  }
+  if(existing)Object.assign(existing,{categoryId,walletId,amount,fundedAmount,customName});
+  else state.budgets.push({id:uid(),categoryId,walletId,amount,fundedAmount,customName});
+  saveKey('budgets',state.budgets);closeModal();render();
+}
+function openBudgetDetails(id){
+  const budget=state.budgets.find(item=>item.id===id);if(!budget)return;
+  const category=catById(budget.categoryId);
+  const label=budget.customName||category?.name||'Deleted category';
+  const limit=Number(budget.amount)||0;
+  const spent=budgetSpent(budget.categoryId,budget.walletId||'');
+  const remaining=limit-spent;
+  const percent=limit?Math.round(spent/limit*100):0;
+  const fundedAmount=Number(budget.fundedAmount)||0;
+  const walletName=walletById(budget.walletId)?.name||'All wallets';
+  const transactions=budgetTransactions(budget).slice(0,8);
+  const transactionRows=transactions.length?`<div class="budget-list">${transactions.map(transaction=>`<div class="budget-row-head" style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="budget-row-copy"><strong>${esc(transaction.note||label)}</strong><small>${esc(walletById(transaction.walletId)?.name||'Wallet')} · ${esc(transaction.date||'')}</small></div><div class="budget-row-amount" style="color:var(--expense)">−${fmt(transaction.amount)}</div></div>`).join('')}</div>`:'<div class="budget-empty">No spending in this budget yet this month.</div>';
+  openModal(`<div class="modal-head"><h3>Budget details</h3><button type="button" class="modal-close" aria-label="Close budget details" onclick="closeModal()">&times;</button></div><div class="budget-detail-head">${categoryIconMarkup(categoryIconKey(category))}<div><strong>${esc(label)}</strong><small>${esc(category?.name||'Category')} · ${esc(walletName)}</small></div></div><div class="budget-overview" style="margin:16px 0"><div><div class="budget-overview-label">Spent this month</div><div class="budget-overview-amount">${fmt(spent)}</div></div><div class="budget-overview-side">${remaining>=0?'Remaining':'Over budget'}<strong>${fmt(Math.abs(remaining))}</strong></div><div class="budget-total-progress" role="progressbar" aria-label="Budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,percent)}"><span style="width:${Math.min(100,percent)}%"></span></div></div><div class="budget-detail-limit"><span>Monthly limit</span><strong>${fmt(limit)}</strong></div><div class="budget-detail-limit"><span>Funded from wallet</span><strong>${fmt(fundedAmount)}</strong></div><h4 class="budget-detail-transactions-heading">Recent spending</h4>${transactionRows}<div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Close</button><button type="button" class="btn" onclick="closeModal();openBudgetModal('${esc(id)}')">${ICONS.edit} Edit budget</button></div>`);
+  [...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal')?.classList.add('budget-details-modal');
+}
+function deleteBudget(id){
+  if(!confirm('Delete this category budget?'))return;
+  state.budgets=state.budgets.filter(item=>item.id!==id);saveKey('budgets',state.budgets);render();
+}
+window.openBudgetModal=openBudgetModal;window.openBudgetDetails=openBudgetDetails;window.saveBudget=saveBudget;window.deleteBudget=deleteBudget;window.toggleOtherBudgetName=toggleOtherBudgetName;
 
 /* ---------- CATEGORIES ---------- */
 function renderCategories(){
@@ -3188,6 +3403,7 @@ function closeAllModals(){ document.querySelectorAll('.overlay').forEach(overlay
 window.closeModal = closeModal;
 function openSettings(){
   const reduceMotion = localStorage.getItem('ledger_reduce_motion') === 'true';
+  const dashboardWidgets=getDashboardWidgets();
   openModal(`
     <div class="modal-head"><h3>Settings</h3><button class="modal-close" aria-label="Close settings" onclick="closeModal()">&times;</button></div>
     <div class="settings-section">
@@ -3205,6 +3421,16 @@ function openSettings(){
     <div class="settings-section">
       <div class="settings-label">Accessibility</div>
       <label class="settings-toggle"><input type="checkbox" ${reduceMotion?'checked':''} onchange="setReducedMotion(this.checked)"><span class="settings-toggle-copy"><strong>Reduce interface motion</strong><small>Limit animations and transitions</small></span></label>
+    </div>
+    <div class="settings-section">
+      <div class="settings-label">Dashboard</div>
+      <div class="settings-dashboard-toggles">
+        <label class="settings-toggle"><input type="checkbox" ${dashboardWidgets.quickAdd?'checked':''} onchange="setDashboardWidget('quickAdd',this.checked)"><span class="settings-toggle-copy"><strong>Add transaction button</strong><small>Show the quick add shortcut</small></span></label>
+        <label class="settings-toggle"><input type="checkbox" ${dashboardWidgets.summary?'checked':''} onchange="setDashboardWidget('summary',this.checked)"><span class="settings-toggle-copy"><strong>Balance summary</strong><small>Show total balance and monthly totals</small></span></label>
+        <label class="settings-toggle"><input type="checkbox" ${dashboardWidgets.goals?'checked':''} onchange="setDashboardWidget('goals',this.checked)"><span class="settings-toggle-copy"><strong>Savings goals</strong><small>Show your goal progress</small></span></label>
+        <label class="settings-toggle"><input type="checkbox" ${dashboardWidgets.budgets?'checked':''} onchange="setDashboardWidget('budgets',this.checked)"><span class="settings-toggle-copy"><strong>Budgets</strong><small>Show category budget progress</small></span></label>
+        <label class="settings-toggle"><input type="checkbox" ${dashboardWidgets.recent?'checked':''} onchange="setDashboardWidget('recent',this.checked)"><span class="settings-toggle-copy"><strong>Recent records</strong><small>Show your latest transactions</small></span></label>
+      </div>
     </div>
     <div class="settings-section">
       <div class="settings-label">Account</div>
