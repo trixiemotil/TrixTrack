@@ -1839,6 +1839,33 @@ function creditWalletName(wallet){
 }
 function atomeLoanPaid(loan){ return (loan.payments||[]).reduce((sum,payment)=>sum+(Number(payment.amount)||0),0); }
 function atomeLoanRemaining(loan){ return Math.max(0,Math.round(((Number(loan.amount)||0)-atomeLoanPaid(loan))*100)/100); }
+function atomePlannedPayment(loan){
+  const remaining=atomeLoanRemaining(loan),months=Math.max(0,Math.floor(Number(loan.installmentMonths)||0));
+  if(!months)return remaining;
+  return (loan.payments||[]).length+1>=months?remaining:Math.min(remaining,Number(loan.monthlyPayment)||atomeInstallmentAmount(loan.amount,months));
+}
+function atomeInstallmentAmount(amount,months){
+  const count=Math.max(1,Math.floor(Number(months)||1));
+  return Math.round((Number(amount)||0)/count*100)/100;
+}
+function installmentDate(date,months){
+  if(!date)return '';
+  const [year,month,day]=String(date).split('-').map(Number);
+  if(!year||!month||!day)return '';
+  const next=new Date(year,month-1,1,12);
+  next.setMonth(next.getMonth()+Math.max(0,Number(months)||0));
+  const lastDay=new Date(next.getFullYear(),next.getMonth()+1,0,12).getDate();
+  next.setDate(Math.min(day,lastDay));
+  return `${next.getFullYear()}-${String(next.getMonth()+1).padStart(2,'0')}-${String(next.getDate()).padStart(2,'0')}`;
+}
+function atomeNextInstallmentDate(loan){return installmentDate(loan.dueDate,Array.isArray(loan.payments)?loan.payments.length:0);}
+function updateAtomeInstallmentPreview(amountId='atome-use-amount',monthsId='atome-use-months',previewId='atome-use-monthly'){
+  const amount=Number(document.getElementById(amountId)?.value)||0;
+  const months=Math.max(1,Math.floor(Number(document.getElementById(monthsId)?.value)||1));
+  const preview=document.getElementById(previewId);
+  if(preview)preview.textContent=`${fmt(atomeInstallmentAmount(amount,months))} per month${months>1?' · final payment may differ by a few centavos':''}`;
+}
+window.updateAtomeInstallmentPreview=updateAtomeInstallmentPreview;
 function reconcileCreditPurchaseLoans(){
   let loansChanged=false,transactionsChanged=false;
   const loansById=new Map(state.atomeLoans.map(loan=>[loan.id,loan]));
@@ -2358,20 +2385,22 @@ function receiptRowHTML(t){
   const note=String(t.note||'').replace(/\[(?:goal|goal-cashout):[^\]]+\]/g,'').replace(/\s*\(scheduled \d{4}-\d{2}-\d{2}\)/g,'').trim();
   const atomePurchase=Boolean(t.atomeLoanId);
   const loan=atomePurchase?state.atomeLoans.find(item=>item.id===t.atomeLoanId):null;
-  const editableCreditDraw=Boolean(loan&&loan.transactionId===t.id&&!t.atomeRepayment&&!t.atomeInstallmentFee);
+  const editableCreditDraw=Boolean(loan&&(loan.transactionId===t.id||(loan.source==='cash'&&t.atomeLoanDraw))&&!t.atomeRepayment&&!t.atomeInstallmentFee);
+  const transferCounterpart=findWalletTransferCounterpart(t);
   const provider=loan?creditWalletName(walletById(loan.walletId)):'Credit';
   const lentTransaction=isLentTransaction(t);
+  const goalContributionId=t.note?.match(/\[goal:([^\]]+)\]/)?.[1];
   const categoryName=t.walletSavedCashout?'Savings cash out':lentTransaction?'Lent':t.lentRepayment?'Loan repayment':t.atomeLoanDraw?`${provider} cash loan`:t.type==='transfer'?`${provider} repayment`:(c?c.name:'Uncategorized');
   const positive=t.type==='income'||(t.type==='transfer'&&t.transferDirection==='in');
   if(lentTransaction){
-    return `<div class="receipt-row lent-record-row ${t.lentPaid?'is-paid':''}"><span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span><div class="receipt-mid"><div class="receipt-cat">Lent to ${esc(t.lentTo||'Unknown')} <span class="lent-record-status">${t.lentPaid?'Paid':'Unpaid'}</span></div><div class="receipt-meta">${w?esc(w.name)+' · ':''}${esc(t.date)}${note?' · '+esc(note):''}</div>${t.lentPaid?'':`<div class="lent-record-controls"><button type="button" class="btn ghost lent-paid-action" onclick="markLentPaid('${t.id}')">Mark as paid</button></div>`}</div><div class="lent-record-side"><div class="receipt-amt expense">−${fmt(t.amount)}</div><div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent record" title="Edit" onclick="openTxModal('${t.id}')" ${t.lentPaid?'disabled':''}>${ICONS.edit}</button><button class="btn ghost" aria-label="Delete lent record" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div></div></div>`;
+    return `<div class="receipt-row lent-record-row ${t.lentPaid?'is-paid':''}"><span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span><div class="receipt-mid"><div class="receipt-cat">Lent to ${esc(t.lentTo||'Unknown')} <span class="lent-record-status">${t.lentPaid?'Paid':'Unpaid'}</span></div><div class="receipt-meta">${w?esc(w.name)+' · ':''}${esc(t.date)}${note?' · '+esc(note):''}</div>${t.lentPaid?'':`<div class="lent-record-controls"><button type="button" class="btn ghost lent-paid-action" onclick="markLentPaid('${t.id}')">Mark as paid</button></div>`}</div><div class="lent-record-side"><div class="receipt-amt expense">−${fmt(t.amount)}</div><div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent record" title="Edit" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete lent record" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div></div></div>`;
   }
   return `<div class="receipt-row">
     <span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span>
     <div class="receipt-mid"><div class="receipt-cat">${esc(categoryName)}</div><div class="receipt-meta">${w?esc(w.name):''} · ${t.date}${note?' · '+esc(note):''}</div></div>
     <div class="receipt-leader"></div>
     <div class="receipt-amt ${positive?'income':'expense'}">${positive?'+':'-'}${fmt(t.amount)}</div>
-    ${t.walletSavedCashout?'<div class="receipt-actions"></div>':editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.lentRepayment?`<div class="receipt-actions"><button class="btn ghost" aria-label="Delete repayment" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
+    ${t.walletSavedCashout?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit saved cash out" title="Edit" onclick="openSavedCashoutEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete saved cash out" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.atomeRepayment||t.atomeInstallmentFee?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit loan payment" title="Edit payment" onclick="openAtomePaymentEditModal('${t.atomeLoanId}','${t.paymentId}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete loan payment" title="Delete payment" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.lentRepayment?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent repayment" title="Edit repayment" onclick="openLentRepaymentEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete repayment" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:goalContributionId?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit saved goal contribution" title="Edit saved funds" onclick="openFreeGoalContributionModal('${goalContributionId}','${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete saved goal contribution" title="Delete saved funds" onclick="undoFreeGoalContribution('${goalContributionId}','${t.id}')">${ICONS.trash}</button></div>`:transferCounterpart?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit wallet transfer" title="Edit transfer" onclick="openWalletTransferEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete wallet transfer" title="Delete transfer" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${loan.transactionId}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit transaction" title="Edit" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete transaction" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
   </div>`;
 }
 
@@ -2759,14 +2788,26 @@ function renderRecords(){
   `;
 }
 function deleteTx(id){
-  if(!confirm('Delete this transaction?')) return;
   const transaction=state.transactions.find(item=>item.id===id);
+  const transferCounterpart=findWalletTransferCounterpart(transaction);
+  const confirmation=transaction?.atomeRepayment||transaction?.atomeInstallmentFee?'Delete this loan payment and its linked fee record?':transferCounterpart?'Delete both sides of this wallet transfer?':'Delete this transaction?';
+  if(!confirm(confirmation)) return;
   if(isLentTransaction(transaction)&&transaction.lentPaid){
     state.transactions=state.transactions.filter(item=>item.lentRepaymentFor!==id);
   }
   if(transaction?.lentRepaymentFor){
     const lent=state.transactions.find(item=>item.id===transaction.lentRepaymentFor);
     if(lent){lent.lentPaid=false;delete lent.lentPaidDate;}
+  }
+  if(transaction?.atomeRepayment||transaction?.atomeInstallmentFee){
+    const loan=state.atomeLoans.find(item=>item.id===transaction.atomeLoanId);
+    if(loan&&transaction.paymentId)loan.payments=(loan.payments||[]).filter(payment=>payment.id!==transaction.paymentId);
+    state.transactions=transaction.paymentId?state.transactions.filter(item=>item.paymentId!==transaction.paymentId):state.transactions.filter(item=>item.id!==id);
+    saveKey('atomeLoans',state.atomeLoans);saveKey('transactions',state.transactions);render();return;
+  }
+  if(transferCounterpart){
+    state.transactions=state.transactions.filter(item=>item.id!==transaction.id&&item.id!==transferCounterpart.id);
+    saveKey('transactions',state.transactions);render();return;
   }
   if(transaction?.atomeLoanId){
     const loan=state.atomeLoans.find(item=>item.id===transaction.atomeLoanId);
@@ -2804,8 +2845,25 @@ function completeLentPaid(id){
   render();
   refreshWalletDetailsIfOpen(lent.walletId);
 }
+function openLentRepaymentEditModal(transactionId){
+  const repayment=state.transactions.find(item=>item.id===transactionId&&item.lentRepaymentFor);
+  const lent=repayment&&state.transactions.find(item=>item.id===repayment.lentRepaymentFor&&isLentTransaction(item));
+  if(!repayment||!lent)return;
+  openModal(`<div class="modal-head"><h3>Edit lent repayment</h3><button type="button" class="modal-close" aria-label="Close repayment editor" onclick="closeModal()">&times;</button></div><form id="lent-repayment-edit-form"><div class="field"><label for="lent-repayment-amount">Repaid amount (₱)</label><input id="lent-repayment-amount" type="number" min="0.01" step="0.01" value="${Number(repayment.amount||lent.amount).toFixed(2)}" required></div><div class="field"><label for="lent-repayment-wallet">Received in</label>${transactionWalletPickerHTML(state.wallets,repayment.walletId,'lent-repayment-wallet')}</div><div class="field"><label for="lent-repayment-date">Payment date</label><input id="lent-repayment-date" type="date" value="${esc(repayment.date||todayStr())}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
+  document.getElementById('lent-repayment-edit-form').onsubmit=event=>{
+    event.preventDefault();
+    const amount=Number(document.getElementById('lent-repayment-amount').value);
+    const walletId=document.getElementById('lent-repayment-wallet').value;
+    const date=document.getElementById('lent-repayment-date').value||todayStr();
+    if(!Number.isFinite(amount)||amount<=0||!walletId)return;
+    repayment.amount=amount;repayment.walletId=walletId;repayment.date=date;repayment.note=`Repayment from ${lent.lentTo||'borrower'}`;
+    lent.amount=amount;lent.walletId=walletId;lent.lentPaidDate=date;
+    saveKey('transactions',state.transactions);closeModal();render();refreshWalletDetailsIfOpen(walletId);
+  };
+}
 window.markLentPaid=markLentPaid;
 window.completeLentPaid=completeLentPaid;
+window.openLentRepaymentEditModal=openLentRepaymentEditModal;
 
 /* ---------- WALLETS ---------- */
 let walletReordering=false;
@@ -2937,7 +2995,7 @@ function openAtomeUseModal(walletId,source='card'){
   const dueDateDefault='';
   const cashWallets=state.wallets.filter(item=>!isAtomeWallet(item));
   window._txState={type:'expense',editing:null,walletId};
-  openModal(`<div class="modal-head"><h3>${source==='cash'?`Use ${provider} cash loan`:`Use ${provider}`}</h3><button type="button" class="modal-close" aria-label="Close ${esc(provider)} loan form" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>Available ${source==='cash'?'cash':'spending'} limit</span><small>This amount will be recorded as debt.</small></div><strong>${fmt(atomeAvailableLimit(wallet,source))}</strong></div><form id="atome-use-form"><div class="field transaction-amount-field"><label for="atome-use-amount">Amount (₱)</label><input id="atome-use-amount" type="number" min="0.01" max="${atomeAvailableLimit(wallet,source)}" step="0.01" required placeholder="0.00"></div>${source==='cash'?`<div class="field"><label for="atome-cash-destination">Deposit loan to</label>${transactionWalletPickerHTML(cashWallets,cashWallets[0]?.id,'atome-cash-destination')}</div>`:''}<div class="field transaction-category-field"><label id="tx-category-label">Category</label>${transactionCategoryPickerHTML(categories,categories[0]?.id||'')}<button type="button" class="transaction-category-manage" onclick="closeModal();setTab('categories')">＋ Manage categories</button></div><div class="field"><label for="atome-use-date">${source==='cash'?'Loan date':'Purchase date'}</label><input id="atome-use-date" type="date" value="${todayStr()}" required></div><div class="field"><label for="atome-use-due">Loan due date</label><input id="atome-use-due" type="date" value="${dueDateDefault}" min="${todayStr()}" required></div><div class="field"><label for="atome-use-note">Note (optional)</label><input id="atome-use-note" type="text" maxlength="80" placeholder="${source==='cash'?'What is this loan for?':'What was this for?'}"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Record loan</button></div></form>`);
+  openModal(`<div class="modal-head"><h3>${source==='cash'?`Use ${provider} cash loan`:`Use ${provider}`}</h3><button type="button" class="modal-close" aria-label="Close ${esc(provider)} loan form" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>Available ${source==='cash'?'cash':'spending'} limit</span><small>This amount will be recorded as debt.</small></div><strong>${fmt(atomeAvailableLimit(wallet,source))}</strong></div><form id="atome-use-form"><div class="field transaction-amount-field"><label for="atome-use-amount">Amount (₱)</label><input id="atome-use-amount" type="number" min="0.01" max="${atomeAvailableLimit(wallet,source)}" step="0.01" required placeholder="0.00" ${source==='card'?'oninput="updateAtomeInstallmentPreview()"':''}></div>${source==='card'?`<div class="field"><label for="atome-use-months">Months to pay</label><input id="atome-use-months" type="number" min="1" max="60" step="1" value="1" required oninput="updateAtomeInstallmentPreview()"><small class="field-hint">Estimated payment: <strong id="atome-use-monthly">${fmt(0)} per month</strong></small></div>`:''}${source==='cash'?`<div class="field"><label for="atome-cash-destination">Deposit loan to</label>${transactionWalletPickerHTML(cashWallets,cashWallets[0]?.id,'atome-cash-destination')}</div>`:''}<div class="field transaction-category-field"><label id="tx-category-label">Category</label>${transactionCategoryPickerHTML(categories,categories[0]?.id||'')}<button type="button" class="transaction-category-manage" onclick="closeModal();setTab('categories')">＋ Manage categories</button></div><div class="field"><label for="atome-use-date">${source==='cash'?'Loan date':'Purchase date'}</label><input id="atome-use-date" type="date" value="${todayStr()}" required></div><div class="field"><label for="atome-use-due">${source==='card'?'First payment due date':'Loan due date'}</label><input id="atome-use-due" type="date" value="${dueDateDefault}" min="${todayStr()}" required></div><div class="field"><label for="atome-use-note">Note (optional)</label><input id="atome-use-note" type="text" maxlength="80" placeholder="${source==='cash'?'What is this loan for?':'What was this for?'}"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Record loan</button></div></form>`);
   const modal=[...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal');
   modal?.classList.add('transaction-modal','atome-form-modal');
   modal?.querySelector('#atome-use-form')?.addEventListener('submit',event=>{
@@ -2946,11 +3004,13 @@ function openAtomeUseModal(walletId,source='card'){
     const categoryId=modal.querySelector('#tx-category').value;
     const date=modal.querySelector('#atome-use-date').value||todayStr();
     const dueDate=modal.querySelector('#atome-use-due').value;
+    const installmentMonths=source==='card'?Math.floor(Number(modal.querySelector('#atome-use-months')?.value)||1):0;
     const note=modal.querySelector('#atome-use-note').value.trim();
     if(!Number.isFinite(amount)||amount<=0||amount>atomeAvailableLimit(wallet,source)){alert(`The amount must fit within the available ${provider} limit.`);return;}
     if(!dueDate||dueDate<date){alert('Choose a due date on or after the purchase date.');return;}
+    if(source==='card'&&(!Number.isInteger(installmentMonths)||installmentMonths<1||installmentMonths>60)){alert('Choose an installment term from 1 to 60 months.');return;}
     const id=uid(),transactionId=uid();
-    state.atomeLoans.push({id,walletId,source,amount,dueDate,transactionId,payments:[]});
+    state.atomeLoans.push({id,walletId,source,amount,dueDate,transactionId,payments:[],...(source==='card'?{installmentMonths,monthlyPayment:atomeInstallmentAmount(amount,installmentMonths)}:{})});
     pushTransaction({id:transactionId,amount,walletId,categoryId,date,note,type:source==='cash'?'transfer':'expense',transferDirection:source==='cash'?'out':undefined,atomeLoanId:id,atomeLoanDraw:source==='cash'});
     if(source==='cash'){
       const destinationId=modal.querySelector('#atome-cash-destination').value;
@@ -2969,8 +3029,10 @@ function openAtomePaymentModal(walletId,loanId){
   const remaining=atomeLoanRemaining(loan);
   if(remaining<=0) return;
   const fundingWallets=state.wallets.filter(item=>item.id!==walletId&&!isAtomeWallet(item));
-  const due=loan.dueDate?new Date(`${loan.dueDate}T00:00:00`).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Not set';
-  openModal(`<div class="modal-head"><h3>Pay ${esc(provider)} balance</h3><button type="button" class="modal-close" aria-label="Close repayment form" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>${loan.source==='cash'?'Cash loan':`${provider} purchase`} · Due ${due}</span><small>Remaining balance to repay</small></div><strong>${fmt(remaining)}</strong></div><form id="atome-payment-form"><div class="field"><label for="atome-payment-wallet">Pay from wallet</label>${transactionWalletPickerHTML(fundingWallets,fundingWallets[0]?.id,'atome-payment-wallet')}</div><div class="field transaction-amount-field"><label for="atome-payment-amount">Amount to repay (₱)</label><input id="atome-payment-amount" type="number" min="0.01" max="${remaining}" step="0.01" value="${remaining.toFixed(2)}" required></div><div class="field"><label for="atome-payment-fee">Installment fee (optional, ₱)</label><input id="atome-payment-fee" type="number" min="0" step="0.01" value="0" placeholder="0.00"></div><div class="field"><label for="atome-payment-date">Payment date</label><input id="atome-payment-date" type="date" value="${todayStr()}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Pay ${fmt(remaining)}</button></div></form>`);
+  const nextDate=loan.source==='card'?atomeNextInstallmentDate(loan):todayStr();
+  const due=nextDate?new Date(`${nextDate}T00:00:00`).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Not set';
+  const plannedPayment=loan.source==='card'&&Number(loan.installmentMonths)>0?atomePlannedPayment(loan):remaining;
+  openModal(`<div class="modal-head"><h3>Pay ${esc(provider)} balance</h3><button type="button" class="modal-close" aria-label="Close repayment form" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>${loan.source==='cash'?'Cash loan':`${provider} purchase`} · Due ${due}</span><small>${loan.source==='card'&&loan.installmentMonths?`${loan.installmentMonths}-month plan · ${fmt(loan.monthlyPayment||plannedPayment)} per month`:'Remaining balance to repay'}</small></div><strong>${fmt(remaining)}</strong></div><form id="atome-payment-form"><div class="field"><label for="atome-payment-wallet">Pay from wallet</label>${transactionWalletPickerHTML(fundingWallets,fundingWallets[0]?.id,'atome-payment-wallet')}</div><div class="field transaction-amount-field"><label for="atome-payment-amount">Amount to repay (₱)</label><input id="atome-payment-amount" type="number" min="0.01" max="${remaining}" step="0.01" value="${plannedPayment.toFixed(2)}" required></div><div class="field"><label for="atome-payment-fee">Installment fee (optional, ₱)</label><input id="atome-payment-fee" type="number" min="0" step="0.01" value="0" placeholder="0.00"></div><div class="field"><label for="atome-payment-date">Payment date</label><input id="atome-payment-date" type="date" value="${nextDate||todayStr()}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Pay ${fmt(plannedPayment)}</button></div></form>`);
   const modal=[...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal');
   modal?.classList.add('transaction-modal','atome-form-modal');
   modal?.querySelector('#atome-payment-form')?.addEventListener('submit',event=>{
@@ -2996,6 +3058,43 @@ function openAtomePaymentModal(walletId,loanId){
   });
 }
 window.openAtomePaymentModal=openAtomePaymentModal;
+function openAtomePaymentEditModal(loanId,paymentId){
+  const loan=state.atomeLoans.find(item=>item.id===loanId);
+  const payment=loan?.payments?.find(item=>item.id===paymentId);
+  if(!loan||!payment)return;
+  const wallet=walletById(loan.walletId),provider=creditWalletName(wallet);
+  const repayment=state.transactions.find(item=>item.paymentId===paymentId&&item.atomeRepayment);
+  const feeTransaction=state.transactions.find(item=>item.paymentId===paymentId&&item.atomeInstallmentFee);
+  const fundingWallets=state.wallets.filter(item=>!isAtomeWallet(item));
+  const paidOther=atomeLoanPaid(loan)-(Number(payment.amount)||0);
+  const maxAmount=Math.max(0,Math.round(((Number(loan.amount)||0)-paidOther)*100)/100);
+  openModal(`<div class="modal-head"><h3>Edit loan payment</h3><button type="button" class="modal-close" aria-label="Close payment editor" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>${esc(provider)} · ${loan.source==='cash'?'Cash loan':'PayLater'}</span><small>Changes update the loan balance and wallet record.</small></div><strong>${fmt(maxAmount)}</strong></div><form id="atome-payment-edit-form"><div class="field"><label for="atome-edit-payment-wallet">Paid from wallet</label>${transactionWalletPickerHTML(fundingWallets,payment.fromWalletId,'atome-edit-payment-wallet')}</div><div class="field"><label for="atome-edit-payment-amount">Payment amount (₱)</label><input id="atome-edit-payment-amount" type="number" min="0.01" max="${maxAmount}" step="0.01" value="${Number(payment.amount).toFixed(2)}" required></div><div class="field"><label for="atome-edit-payment-fee">Installment fee (₱)</label><input id="atome-edit-payment-fee" type="number" min="0" step="0.01" value="${Number(payment.fee||0).toFixed(2)}" required></div><div class="field"><label for="atome-edit-payment-date">Payment date</label><input id="atome-edit-payment-date" type="date" value="${esc(payment.date||todayStr())}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
+  const modal=[...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal');
+  modal?.classList.add('transaction-modal','atome-form-modal');
+  modal?.querySelector('#atome-payment-edit-form')?.addEventListener('submit',event=>{
+    event.preventDefault();
+    const fromWalletId=modal.querySelector('#atome-edit-payment-wallet').value;
+    const amount=Number(modal.querySelector('#atome-edit-payment-amount').value);
+    const fee=Number(modal.querySelector('#atome-edit-payment-fee').value);
+    const date=modal.querySelector('#atome-edit-payment-date').value||todayStr();
+    const fromWallet=walletById(fromWalletId);
+    if(!fromWallet||isAtomeWallet(fromWallet)){alert('Choose a cash or bank wallet.');return;}
+    if(!Number.isFinite(amount)||amount<=0||amount>maxAmount){alert(`Enter a payment from ₱0.01 to ${fmt(maxAmount)}.`);return;}
+    if(!Number.isFinite(fee)||fee<0){alert('Enter a valid installment fee.');return;}
+    const restored=fromWalletId===payment.fromWalletId?(Number(payment.amount)||0)+(Number(payment.fee)||0):0;
+    if(amount+fee>walletAvailableBalance(fromWalletId)+restored){alert('That wallet does not have enough available funds for the updated payment and fee.');return;}
+    payment.amount=amount;payment.fee=fee;payment.fromWalletId=fromWalletId;payment.date=date;
+    if(repayment){repayment.amount=amount;repayment.walletId=fromWalletId;repayment.date=date;repayment.note=`${provider} ${loan.source==='cash'?'cash loan':'PayLater'} repayment`;}
+    else pushTransaction({id:uid(),paymentId,amount,walletId:fromWalletId,categoryId:'c-transfer',date,note:`${provider} ${loan.source==='cash'?'cash loan':'PayLater'} repayment`,type:'transfer',transferDirection:'out',atomeRepayment:true,atomeLoanId:loan.id});
+    if(fee>0){
+      if(feeTransaction){feeTransaction.amount=fee;feeTransaction.walletId=fromWalletId;feeTransaction.date=date;feeTransaction.note=`${provider} installment fee · ${loan.source==='cash'?'cash loan':'PayLater'}`;}
+      else{const category=state.categories.find(item=>item.type==='expense'&&item.name.toLowerCase()==='other');pushTransaction({id:uid(),paymentId,amount:fee,walletId:fromWalletId,categoryId:category?.id||null,date,note:`${provider} installment fee · ${loan.source==='cash'?'cash loan':'PayLater'}`,type:'expense',atomeInstallmentFee:true,atomeLoanId:loan.id});}
+    }else if(feeTransaction)state.transactions=state.transactions.filter(item=>item.id!==feeTransaction.id);
+    saveKey('atomeLoans',state.atomeLoans);saveKey('transactions',state.transactions);
+    closeModal();render();refreshWalletDetailsIfOpen(fromWalletId);
+  });
+}
+window.openAtomePaymentEditModal=openAtomePaymentEditModal;
 function openAtomeLoanEditModal(transactionId){
   const transaction=state.transactions.find(item=>item.id===transactionId);
   const loan=transaction?.atomeLoanId&&state.atomeLoans.find(item=>item.id===transaction.atomeLoanId);
@@ -3004,7 +3103,7 @@ function openAtomeLoanEditModal(transactionId){
   const provider=creditWalletName(wallet),categories=state.categories.filter(category=>category.type==='expense');
   const date=transaction.date||todayStr(),amount=Number(transaction.amount)||0;
   window._txState={type:'expense',editing:transaction,walletId:wallet.id};
-  openModal(`<div class="modal-head"><h3>Edit ${esc(provider)} purchase</h3><button type="button" class="modal-close" aria-label="Close edit purchase" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>Credit wallet</span><small>Changes update both the purchase and outstanding debt.</small></div><strong>${esc(wallet.name)}</strong></div><form id="atome-edit-form"><div class="field transaction-amount-field"><label for="atome-edit-amount">Amount (₱)</label><input id="atome-edit-amount" type="number" min="${Math.max(0.01,atomeLoanPaid(loan)).toFixed(2)}" step="0.01" value="${amount.toFixed(2)}" required></div><div class="field transaction-category-field"><label id="tx-category-label">Category</label>${transactionCategoryPickerHTML(categories,transaction.categoryId||'')}</div><div class="field"><label for="atome-edit-date">${loan.source==='cash'?'Loan date':'Purchase date'}</label><input id="atome-edit-date" type="date" value="${esc(date)}" required></div><div class="field"><label for="atome-edit-due">Loan due date (optional)</label><input id="atome-edit-due" type="date" value="${esc(loan.dueDate||'')}" min="${esc(date)}"></div><div class="field"><label for="atome-edit-note">Note (optional)</label><input id="atome-edit-note" type="text" maxlength="80" value="${esc(transaction.note||'')}" placeholder="What was this for?"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
+  openModal(`<div class="modal-head"><h3>Edit ${esc(provider)} purchase</h3><button type="button" class="modal-close" aria-label="Close edit purchase" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>Credit wallet</span><small>Changes update both the purchase and outstanding debt.</small></div><strong>${esc(wallet.name)}</strong></div><form id="atome-edit-form"><div class="field transaction-amount-field"><label for="atome-edit-amount">Amount (₱)</label><input id="atome-edit-amount" type="number" min="${Math.max(0.01,atomeLoanPaid(loan)).toFixed(2)}" step="0.01" value="${amount.toFixed(2)}" required ${loan.source==='card'?'oninput="updateAtomeInstallmentPreview(\'atome-edit-amount\',\'atome-edit-months\',\'atome-edit-monthly\')"':''}></div>${loan.source==='card'?`<div class="field"><label for="atome-edit-months">Months to pay</label><input id="atome-edit-months" type="number" min="1" max="60" step="1" value="${Math.max(1,Number(loan.installmentMonths)||1)}" required oninput="updateAtomeInstallmentPreview('atome-edit-amount','atome-edit-months','atome-edit-monthly')"><small class="field-hint">Estimated payment: <strong id="atome-edit-monthly">${fmt(loan.monthlyPayment||atomeInstallmentAmount(amount,loan.installmentMonths||1))} per month</strong></small></div>`:''}<div class="field transaction-category-field"><label id="tx-category-label">Category</label>${transactionCategoryPickerHTML(categories,transaction.categoryId||'')}</div><div class="field"><label for="atome-edit-date">${loan.source==='cash'?'Loan date':'Purchase date'}</label><input id="atome-edit-date" type="date" value="${esc(date)}" required></div><div class="field"><label for="atome-edit-due">${loan.source==='card'?'First payment due date':'Loan due date (optional)'}</label><input id="atome-edit-due" type="date" value="${esc(loan.dueDate||'')}" min="${esc(date)}" ${loan.source==='card'?'required':''}></div><div class="field"><label for="atome-edit-note">Note (optional)</label><input id="atome-edit-note" type="text" maxlength="80" value="${esc(transaction.note||'')}" placeholder="What was this for?"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
   const modal=[...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal');
   modal?.classList.add('transaction-modal','atome-form-modal');
   modal?.querySelector('#atome-edit-form')?.addEventListener('submit',event=>{
@@ -3013,12 +3112,15 @@ function openAtomeLoanEditModal(transactionId){
     const categoryId=modal.querySelector('#tx-category').value;
     const nextDate=modal.querySelector('#atome-edit-date').value||todayStr();
     const dueDate=modal.querySelector('#atome-edit-due').value;
+    const installmentMonths=loan.source==='card'?Math.floor(Number(modal.querySelector('#atome-edit-months')?.value)||1):0;
     const note=modal.querySelector('#atome-edit-note').value.trim();
     const paid=atomeLoanPaid(loan),maxAmount=atomeAvailableLimit(wallet,loan.source)+(Number(loan.amount)||0);
     if(!Number.isFinite(nextAmount)||nextAmount<paid||nextAmount<=0||nextAmount>maxAmount){alert(`Enter an amount from ${fmt(paid)} up to the available credit limit of ${fmt(maxAmount)}.`);return;}
     if(dueDate&&dueDate<nextDate){alert('The due date must be on or after the purchase date.');return;}
+    if(loan.source==='card'&&(!Number.isInteger(installmentMonths)||installmentMonths<1||installmentMonths>60)){alert('Choose an installment term from 1 to 60 months.');return;}
     loan.amount=nextAmount;
     loan.dueDate=dueDate;
+    if(loan.source==='card'){loan.installmentMonths=installmentMonths;loan.monthlyPayment=atomeInstallmentAmount(nextAmount,installmentMonths);}
     transaction.amount=nextAmount;
     transaction.categoryId=categoryId;
     transaction.date=nextDate;
@@ -3048,6 +3150,25 @@ function submitWalletCashout(event,walletId){
   closeModal();
   refreshWalletDetailsIfOpen(walletId);
 }
+function openSavedCashoutEditModal(transactionId){
+  const transaction=state.transactions.find(item=>item.id===transactionId&&item.walletSavedCashout);
+  if(!transaction)return;
+  const amount=Number(transaction.amount)||0;
+  const wallets=state.wallets.filter(wallet=>!isAtomeWallet(wallet));
+  openModal(`<div class="modal-head"><h3>Edit saved cash out</h3><button type="button" class="modal-close" aria-label="Close saved cash out editor" onclick="closeModal()">&times;</button></div><form id="saved-cashout-edit-form"><div class="field"><label for="saved-cashout-wallet">Wallet</label>${transactionWalletPickerHTML(wallets,transaction.walletId,'saved-cashout-wallet')}</div><div class="field"><label for="saved-cashout-amount">Amount (₱)</label><input id="saved-cashout-amount" type="number" min="0.01" step="0.01" value="${amount.toFixed(2)}" required></div><div class="field"><label for="saved-cashout-date">Date</label><input id="saved-cashout-date" type="date" value="${esc(transaction.date||todayStr())}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
+  document.getElementById('saved-cashout-edit-form').onsubmit=event=>{
+    event.preventDefault();
+    const walletId=document.getElementById('saved-cashout-wallet').value;
+    const nextAmount=Number(document.getElementById('saved-cashout-amount').value);
+    const date=document.getElementById('saved-cashout-date').value||todayStr();
+    if(!Number.isFinite(nextAmount)||nextAmount<=0||!walletId)return;
+    const availableSaved=walletSavedBalance(walletId)+(walletId===transaction.walletId?amount:0);
+    if(nextAmount>availableSaved){alert(`Only ${fmt(availableSaved)} is saved in that wallet.`);return;}
+    transaction.walletId=walletId;transaction.amount=nextAmount;transaction.date=date;
+    saveKey('transactions',state.transactions);closeModal();render();refreshWalletDetailsIfOpen(walletId);
+  };
+}
+window.openSavedCashoutEditModal=openSavedCashoutEditModal;
 function openWalletDetails(id){
   reconcileCreditPurchaseLoans();
   const wallet=walletById(id);
@@ -3067,11 +3188,15 @@ function openWalletDetails(id){
     const loans=state.atomeLoans.filter(loan=>loan.walletId===id).sort((a,b)=>String(a.dueDate||'').localeCompare(String(b.dueDate||'')));
     const loanRows=loans.length?loans.map(loan=>{
       const remaining=atomeLoanRemaining(loan),paid=atomeLoanPaid(loan);
-      const dueDate=loan.dueDate?new Date(`${loan.dueDate}T00:00:00`):null;
+      const scheduledDueDate=loan.source==='card'&&loan.dueDate?atomeNextInstallmentDate(loan):loan.dueDate;
+      const dueDate=scheduledDueDate?new Date(`${scheduledDueDate}T00:00:00`):null;
       const dueLabel=dueDate&&!Number.isNaN(dueDate.getTime())?dueDate.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'No due date';
-      const overdue=remaining>0&&Boolean(loan.dueDate)&&loan.dueDate<todayStr();
+      const overdue=remaining>0&&Boolean(scheduledDueDate)&&scheduledDueDate<todayStr();
       const status=remaining<=0?'Paid':overdue?'Overdue':loan.dueDate?'Due':'No due date';
-      return `<article class="atome-loan"><div class="atome-loan-head"><div><div class="atome-loan-title">${loan.source==='cash'?'Cash loan':`${provider} purchase`}</div><div class="atome-loan-meta">Borrowed ${fmt(loan.amount)} · Paid ${fmt(paid)}</div></div><strong class="atome-loan-balance">${fmt(remaining)}</strong></div><div class="atome-loan-due ${overdue?'overdue':''}">${status} ${remaining>0?'· ':''}${remaining>0?esc(dueLabel):''}</div><button type="button" class="btn secondary" ${remaining<=0?'disabled':''} onclick="openAtomePaymentModal('${id}','${loan.id}')">${remaining>0?'Pay loan':'Fully paid'}</button></article>`;
+      const plan=loan.source==='card'&&Number(loan.installmentMonths)>0?`<div class="atome-loan-meta">${loan.installmentMonths} months · ${fmt(loan.monthlyPayment||atomeInstallmentAmount(loan.amount,loan.installmentMonths))}/month · ${Math.min(loan.installmentMonths,(loan.payments||[]).length)} of ${loan.installmentMonths} payments</div>`:'';
+      const nextDate=scheduledDueDate;
+      const nextLabel=nextDate?new Date(`${nextDate}T00:00:00`).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Not set';
+      return `<article class="atome-loan"><div class="atome-loan-head"><div><div class="atome-loan-title">${loan.source==='cash'?'Cash loan':`${provider} purchase`}</div><div class="atome-loan-meta">Borrowed ${fmt(loan.amount)} · Paid ${fmt(paid)}</div>${plan}</div><strong class="atome-loan-balance">${fmt(remaining)}</strong></div><div class="atome-loan-due ${overdue?'overdue':''}">${status} · ${loan.source==='card'?'Next payment':'Due'} ${esc(nextLabel)}</div><button type="button" class="btn secondary" ${remaining<=0?'disabled':''} onclick="openAtomePaymentModal('${id}','${loan.id}')">${remaining>0?'Pay loan':'Fully paid'}</button></article>`;
     }).join(''):`<div class="atome-empty">No ${esc(provider)} loans yet.${supportsCash?' Choose card or cash to record a new loan.':' Use this wallet to record a purchase.'}</div>`;
     const totalDebt=atomeOutstanding(id);
     openModal(`<div class="modal-head"><h3>${esc(wallet.name)} · Credit &amp; loans</h3><button class="modal-close" aria-label="Close ${esc(provider)} wallet details" onclick="closeModal()">&times;</button></div><section class="atome-summary"><div class="atome-summary-head"><span>Outstanding debt</span><button type="button" class="wallet-icon-action" aria-label="Edit ${esc(provider)} limits" title="Edit limits" onclick="openWalletModal('${id}')">${ICONS.edit}</button></div><strong class="atome-summary-total">${fmt(totalDebt)}</strong><div class="atome-limit-breakdown"><span><small>${supportsCash?'Card available':'Available limit'}</small><strong>${fmt(atomeAvailableLimit(wallet,'card'))} / ${fmt(wallet.cardLimit||0)}</strong></span>${supportsCash?`<span><small>Cash available</small><strong>${fmt(atomeAvailableLimit(wallet,'cash'))} / ${fmt(wallet.cashLimit||0)}</strong></span>`:''}</div></section><div class="atome-actions" style="grid-template-columns:repeat(${supportsCash?2:1},minmax(0,1fr))"><button type="button" class="btn" ${atomeAvailableLimit(wallet,'card')<=0?'disabled':''} onclick="openAtomeUseModal('${id}','card')">${supportsCash?'Use card':`Use ${esc(provider)}`}</button>${supportsCash?`<button type="button" class="btn secondary" ${atomeAvailableLimit(wallet,'cash')<=0?'disabled':''} onclick="openAtomeUseModal('${id}','cash')">Borrow cash</button>`:''}</div><section class="atome-loans"><div class="wallet-list-heading" style="margin:8px 1px 2px;"><h2>Loans &amp; due dates</h2><span class="wallet-count">${loans.filter(loan=>atomeLoanRemaining(loan)>0).length} active</span></div>${loanRows}</section><section class="wallet-history"><h4>Wallet activity</h4><div class="wallet-history-list">${historyHTML}</div></section>`);
@@ -3227,8 +3352,6 @@ function saveBudget(event,id){
   if(fundedAmount>0&&!walletId){alert('Choose a wallet before earmarking funds for this budget.');return;}
   if(fundedAmount>0&&isAtomeWallet(walletById(walletId))){alert('Choose a cash or bank wallet to fund this budget.');return;}
   const existing=state.budgets.find(item=>item.id===id);
-  const conflict=state.budgets.find(item=>item.id!==id&&item.categoryId===categoryId&&(!walletId||!item.walletId||item.walletId===walletId));
-  if(conflict){alert('This category already has a budget for that wallet. Edit the existing budget or choose a different wallet.');return;}
   if(fundedAmount>(Number(existing?.walletId===walletId?existing.fundedAmount:0)||0)){
     const allocatedElsewhere=state.budgets.filter(item=>item.id!==id&&item.walletId===walletId).reduce((sum,item)=>sum+(Number(item.fundedAmount)||0),0);
     const availableToAllocate=walletAvailableBalance(walletId)-allocatedElsewhere;
@@ -3471,13 +3594,49 @@ function openTransferModal(){
     const date = todayStr();
     const noteFrom = note ? `Transfer to ${walletById(toId)?.name}: ${note}` : `Transfer to ${walletById(toId)?.name}`;
     const noteTo = note ? `Transfer from ${walletById(fromId)?.name}: ${note}` : `Transfer from ${walletById(fromId)?.name}`;
-    pushTransaction({id:uid(), amount, walletId:fromId, categoryId:'c-transfer', date, note:noteFrom, type:'expense'});
-    pushTransaction({id:uid(), amount, walletId:toId, categoryId:'c-transfer', date, note:noteTo, type:'income'});
+    const transferPairId=uid();
+    pushTransaction({id:uid(),transferPairId,amount,walletId:fromId,categoryId:'c-transfer',date,note:noteFrom,type:'expense'});
+    pushTransaction({id:uid(),transferPairId,amount,walletId:toId,categoryId:'c-transfer',date,note:noteTo,type:'income'});
     saveKey('transactions', state.transactions);
     closeModal(); render();
   };
 }
 window.openTransferModal = openTransferModal;
+function findWalletTransferCounterpart(transaction){
+  if(!transaction||transaction.atomeLoanId||transaction.atomeRepayment||transaction.atomeInstallmentFee)return null;
+  if(transaction.transferPairId)return state.transactions.find(item=>item.id!==transaction.id&&item.transferPairId===transaction.transferPairId)||null;
+  if(transaction.categoryId!=='c-transfer'||!['income','expense'].includes(transaction.type))return null;
+  const outgoing=transaction.type==='expense',source=outgoing?transaction:state.wallets.find(wallet=>transaction.note?.startsWith(`Transfer from ${wallet.name}`));
+  const destination=outgoing?state.wallets.find(wallet=>transaction.note?.startsWith(`Transfer to ${wallet.name}`)):walletById(transaction.walletId);
+  if(!source||!destination)return null;
+  const expectedType=outgoing?'income':'expense',prefix=outgoing?`Transfer from ${source.name}`:`Transfer to ${destination.name}`;
+  return state.transactions.find(item=>item.id!==transaction.id&&!item.atomeLoanId&&item.categoryId==='c-transfer'&&item.type===expectedType&&item.walletId===(outgoing?destination.id:source.id)&&item.date===transaction.date&&Number(item.amount)===Number(transaction.amount)&&item.note?.startsWith(prefix))||null;
+}
+function openWalletTransferEditModal(transactionId){
+  const transaction=state.transactions.find(item=>item.id===transactionId);
+  const counterpart=findWalletTransferCounterpart(transaction);
+  if(!transaction||!counterpart)return;
+  const outgoing=transaction.type==='expense'?transaction:counterpart;
+  const incoming=transaction.type==='income'?transaction:counterpart;
+  const noteMatch=String(outgoing.note||'').match(/^Transfer to [^:]+(?::\s*(.*))?$/);
+  const note=noteMatch?.[1]||'';
+  const pairId=outgoing.transferPairId||incoming.transferPairId||uid();
+  openModal(`<div class="modal-head"><h3>Edit wallet transfer</h3><button type="button" class="modal-close" aria-label="Close transfer editor" onclick="closeModal()">&times;</button></div><form id="wallet-transfer-edit-form"><div class="field"><label>From wallet</label>${transactionWalletPickerHTML(state.wallets.filter(wallet=>!isAtomeWallet(wallet)),outgoing.walletId,'transfer-edit-from')}</div><div class="field"><label>To wallet</label>${transactionWalletPickerHTML(state.wallets.filter(wallet=>!isAtomeWallet(wallet)),incoming.walletId,'transfer-edit-to')}</div><div class="field"><label for="transfer-edit-amount">Amount (₱)</label><input id="transfer-edit-amount" type="number" min="0.01" step="0.01" value="${Number(outgoing.amount).toFixed(2)}" required></div><div class="field"><label for="transfer-edit-date">Date</label><input id="transfer-edit-date" type="date" value="${esc(outgoing.date||todayStr())}" required></div><div class="field"><label for="transfer-edit-note">Note (optional)</label><input id="transfer-edit-note" type="text" maxlength="80" value="${esc(note)}"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
+  document.getElementById('wallet-transfer-edit-form').onsubmit=event=>{
+    event.preventDefault();
+    const fromId=document.getElementById('transfer-edit-from').value,toId=document.getElementById('transfer-edit-to').value;
+    const amount=Number(document.getElementById('transfer-edit-amount').value),date=document.getElementById('transfer-edit-date').value||todayStr(),memo=document.getElementById('transfer-edit-note').value.trim();
+    if(!fromId||!toId||fromId===toId){alert('Choose two different wallets.');return;}
+    if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid transfer amount.');return;}
+    const available=walletAvailableBalance(fromId)+(fromId===outgoing.walletId?Number(outgoing.amount)||0:0);
+    if(amount>available){alert(`Insufficient balance in source wallet. Available: ${fmt(available)}`);return;}
+    const from=walletById(fromId),to=walletById(toId);
+    outgoing.walletId=fromId;outgoing.amount=amount;outgoing.date=date;outgoing.transferPairId=pairId;outgoing.note=`Transfer to ${to.name}${memo?`: ${memo}`:''}`;
+    incoming.walletId=toId;incoming.amount=amount;incoming.date=date;incoming.transferPairId=pairId;incoming.note=`Transfer from ${from.name}${memo?`: ${memo}`:''}`;
+    saveKey('transactions',state.transactions);closeModal();render();refreshWalletDetailsIfOpen(fromId);
+  };
+}
+window.openWalletTransferEditModal=openWalletTransferEditModal;
 
 /* --- Transaction modal --- */
 function transactionCategoryPickerHTML(categories, selectedId=''){
@@ -3497,7 +3656,6 @@ function transactionWalletPickerHTML(wallets, selectedId='', controlId='tx-walle
 }
 function openTxModal(txId, walletId=''){
   const editing = txId ? state.transactions.find(t=>t.id===txId) : null;
-  if(isLentTransaction(editing)&&editing.lentPaid){alert('Undo the repayment before editing this lent record.');return;}
   if(!editing&&isAtomeWallet(walletById(walletId))) return openAtomeUseModal(walletId);
   let type = editing?editing.type:'expense';
   if(type!=='income') type='expense';
@@ -3534,8 +3692,15 @@ function openTxModal(txId, walletId=''){
     const lentTo=txModal.querySelector('#tx-lent-to').value.trim();
     if(!amount || amount<=0){ alert('Enter a valid amount.'); return; }
     if(isLent&&!lentTo){alert('Enter who you lent the money to.');return;}
+    if(editing?.lentPaid&&!isLent){alert('Keep this record in the Lent category while it has a recorded repayment.');return;}
     const transactionData={amount,walletId,categoryId,date,note,type:currentType==='income'?'income':'expense',isLent,lentTo:isLent?lentTo:'',lentPaid:isLent?Boolean(editing?.lentPaid):false,createdAt:editing?.createdAt||new Date().toISOString()};
-    if(editing){ Object.assign(editing, transactionData); }
+    if(editing){
+      Object.assign(editing, transactionData);
+      if(editing.lentPaid){
+        const repayment=state.transactions.find(item=>item.lentRepaymentFor===editing.id);
+        if(repayment){repayment.amount=amount;repayment.walletId=walletId;repayment.date=editing.lentPaidDate||date;repayment.categoryId=state.categories.find(item=>item.type==='income'&&item.id==='c-other-inc')?.id||repayment.categoryId;repayment.note=`Repayment from ${lentTo}`;}
+      }
+    }
     else { pushTransaction({id:uid(), ...transactionData}); }
     saveKey('transactions', state.transactions);
     closeModal(); render(); refreshWalletDetailsIfOpen(walletId);
