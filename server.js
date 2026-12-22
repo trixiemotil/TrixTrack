@@ -49,6 +49,7 @@ const requireDatabase = asyncRoute(async (req, res, next) => {
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/manifest.webmanifest', (req, res) => res.sendFile(path.join(__dirname, 'manifest.webmanifest')));
+app.get('/service-worker.js', (req, res) => res.sendFile(path.join(__dirname, 'service-worker.js')));
 app.get('/assets/:name', (req, res, next) => {
   const assets = {
     'gotyme-bank-logo.svg': 'gotyme-bank-logo.svg',

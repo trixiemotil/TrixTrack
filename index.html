@@ -864,7 +864,13 @@ a{color:inherit;}
 .signout-confirm-actions .btn.danger{background:var(--expense);color:#fff;}
 .signout-confirm-actions .btn.danger:hover{background:color-mix(in srgb,var(--expense) 82%,black);}
 .lent-paid-confirm-modal{width:min(100%,390px);padding:24px;border:1px solid color-mix(in srgb,var(--income) 20%,var(--border));border-radius:23px;box-shadow:0 24px 72px rgba(53,24,24,.24);}
+.lent-paid-confirm-modal{max-height:min(88dvh,720px);overflow-y:auto;overscroll-behavior:contain;}
 .lent-paid-confirm{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 2px 2px;}
+.lent-paid-confirm>.field{align-self:stretch;width:100%;min-width:0;margin:0 0 16px;text-align:left;}
+.lent-paid-confirm .tx-wallet-picker,.lent-paid-confirm .tx-wallet-trigger{width:100%;min-width:0;max-width:100%;}
+.lent-paid-confirm .tx-wallet-options{position:static;width:100%;max-width:100%;max-height:min(32dvh,220px);margin-top:7px;box-sizing:border-box;}
+.lent-paid-confirm .tx-wallet-option{min-width:0;}
+.lent-paid-confirm .lent-paid-confirm-actions{margin-top:0;}
 .lent-paid-confirm-mark{width:48px;height:48px;display:grid;place-items:center;margin-bottom:12px;border-radius:15px;background:var(--income-tint);color:var(--income);font-size:23px;font-weight:700;}
 .lent-paid-confirm h3{font:600 22px 'Fraunces',serif;color:var(--ink);}
 .lent-paid-confirm p{max-width:32ch;margin:7px 0 19px;color:var(--ink-soft);font-size:13px;line-height:1.5;}
@@ -3588,6 +3594,10 @@ function openSettings(){
       <label class="settings-toggle"><input type="checkbox" ${state.darkMode?'checked':''} onchange="setDarkMode(this.checked)"><span class="settings-toggle-copy"><strong>Dark mode</strong><small>Keep your selected theme accents on a dark background</small></span></label>
     </div>
     <div class="settings-section">
+      <div class="settings-label">Weekly reminder</div>
+      <div class="settings-account"><span class="settings-account-copy"><strong>Sunday money check-in</strong><small id="sunday-reminder-status">${localStorage.getItem('trix_sunday_reminder')==='true'?'On · Sunday at 9:00 AM':'Get a Sunday cash out and money tracking reminder'}</small></span><button type="button" class="btn secondary small" id="sunday-reminder-button" onclick="toggleSundayReminder()">${localStorage.getItem('trix_sunday_reminder')==='true'?'Turn off':'Enable'}</button></div>
+    </div>
+    <div class="settings-section">
       <div class="settings-label">Accessibility</div>
       <label class="settings-toggle"><input type="checkbox" ${reduceMotion?'checked':''} onchange="setReducedMotion(this.checked)"><span class="settings-toggle-copy"><strong>Reduce interface motion</strong><small>Limit animations and transitions</small></span></label>
     </div>
@@ -3609,6 +3619,56 @@ function openSettings(){
   [...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal')?.classList.add('settings-modal');
 }
 window.openSettings = openSettings;
+
+let sundayReminderRegistration=null;
+async function toggleSundayReminder(){
+  if(localStorage.getItem('trix_sunday_reminder')==='true'){
+    localStorage.removeItem('trix_sunday_reminder');
+    updateSundayReminderSettingsUI();
+    return;
+  }
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){
+    const status=document.getElementById('sunday-reminder-status');if(status)status.textContent='Notifications are not supported by this browser.';
+    return;
+  }
+  try{
+    const permission=Notification.permission==='granted'?Notification.permission:await Notification.requestPermission();
+    if(permission!=='granted'){
+      const status=document.getElementById('sunday-reminder-status');if(status)status.textContent='Allow notifications in your browser settings to enable the reminder.';
+      return;
+    }
+    localStorage.setItem('trix_sunday_reminder','true');
+    await registerSundayReminderWorker();
+    updateSundayReminderSettingsUI();
+  }catch(error){
+    const status=document.getElementById('sunday-reminder-status');if(status)status.textContent='Could not enable notifications in this browser.';
+  }
+}
+function updateSundayReminderSettingsUI(){
+  const enabled=localStorage.getItem('trix_sunday_reminder')==='true';
+  const status=document.getElementById('sunday-reminder-status'),button=document.getElementById('sunday-reminder-button');
+  if(status)status.textContent=enabled?'On · Sunday at 9:00 AM · works while the app is open':'Get a Sunday cash out and money tracking reminder';
+  if(button)button.textContent=enabled?'Turn off':'Enable';
+}
+async function registerSundayReminderWorker(){
+  if(!('serviceWorker' in navigator))return null;
+  sundayReminderRegistration=await navigator.serviceWorker.register('/service-worker.js');
+  return sundayReminderRegistration;
+}
+function checkSundayReminder(){
+  if(!state.user||localStorage.getItem('trix_sunday_reminder')!=='true'||!('Notification' in window)||Notification.permission!=='granted')return;
+  const now=new Date();
+  if(now.getDay()!==0||now.getHours()<9)return;
+  const weekKey=`trix_sunday_reminder_sent_${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  if(localStorage.getItem(weekKey))return;
+  localStorage.setItem(weekKey,'true');
+  const options={body:'It’s Sunday! Cash out and track your money!',icon:'/assets/trix-track-icon-192.png',badge:'/assets/trix-track-icon-192.png',tag:'trix-sunday-money-checkin'};
+  if(sundayReminderRegistration?.showNotification)sundayReminderRegistration.showNotification('Sunday money check-in',options).catch(()=>{});
+  else new Notification('Sunday money check-in',options);
+}
+setInterval(checkSundayReminder,60000);
+registerSundayReminderWorker().catch(()=>{});
+window.toggleSundayReminder=toggleSundayReminder;
 
 /* --- Transfer Modal --- */
 function openTransferModal(){
