@@ -1911,7 +1911,7 @@ function walletAvailableBalance(walletId){
     if(t.walletId!==walletId) return;
     // Saved-balance cash-outs are spent from the saved portion, so they reduce
     // the total wallet balance without changing the available portion again.
-    if(t.walletSavedCashout) return;
+    if(t.walletSavedCashout||t.walletSavedTransferIn) return;
     bal += t.type==='income' ? t.amount : t.type==='transfer' ? (t.transferDirection==='in'?t.amount:-t.amount) : -t.amount;
   });
   bal-=Number(w.savedBalanceAdjustment)||0;
@@ -1922,6 +1922,7 @@ function walletSavedTransactionsBalance(walletId){
     if(tx.walletId!==walletId) return sum;
     if(tx.type==='expense'&&tx.note?.match(/\[goal:[^\]]+\]/)) return sum+(Number(tx.amount)||0);
     if(tx.walletSavedCashout) return sum-(Number(tx.amount)||0);
+    if(tx.walletSavedTransferIn) return sum+(Number(tx.amount)||0);
     return sum;
   },0)*100)/100;
 }
@@ -1932,7 +1933,10 @@ function walletSavedBalance(walletId){
 function walletGoalSavedBalances(walletId){
   const balances=new Map();
   state.transactions.forEach(tx=>{
-    if(tx.walletId!==walletId||tx.walletSavedCashout||tx.type!=='expense') return;
+    if(tx.walletId!==walletId) return;
+    if(tx.walletSavedCashout){const goalId=tx.note?.match(/\[goal-cashout:([^\]]+)\]/)?.[1];if(goalId&&goalId!=='unallocated')balances.set(goalId,(balances.get(goalId)||0)-(Number(tx.amount)||0));return;}
+    if(tx.walletSavedTransferIn){const goalId=tx.note?.match(/\[goal:([^\]]+)\]/)?.[1];if(goalId)balances.set(goalId,(balances.get(goalId)||0)+(Number(tx.amount)||0));return;}
+    if(tx.type!=='expense') return;
     const goalId=tx.note?.match(/\[goal:([^\]]+)\]/)?.[1];
     if(goalId) balances.set(goalId,(balances.get(goalId)||0)+(Number(tx.amount)||0));
   });
@@ -2398,7 +2402,7 @@ function receiptRowHTML(t){
   const provider=loan?creditWalletName(walletById(loan.walletId)):'Credit';
   const lentTransaction=isLentTransaction(t);
   const goalContributionId=t.note?.match(/\[goal:([^\]]+)\]/)?.[1];
-  const categoryName=t.walletSavedCashout?'Savings cash out':lentTransaction?'Lent':t.lentRepayment?'Loan repayment':t.atomeLoanDraw?`${provider} cash loan`:t.type==='transfer'?`${provider} repayment`:(c?c.name:'Uncategorized');
+  const categoryName=t.walletSavedTransfer?'Saved funds transfer':t.walletSavedCashout?'Savings cash out':lentTransaction?'Lent':t.lentRepayment?'Loan repayment':t.atomeLoanDraw?`${provider} cash loan`:t.type==='transfer'?`${provider} repayment`:(c?c.name:'Uncategorized');
   const positive=t.type==='income'||(t.type==='transfer'&&t.transferDirection==='in');
   if(lentTransaction){
     return `<div class="receipt-row lent-record-row ${t.lentPaid?'is-paid':''}"><span class="receipt-icon category-icon" aria-hidden="true">${categoryIconSvg(categoryIconKey(c))}</span><div class="receipt-mid"><div class="receipt-cat">Lent to ${esc(t.lentTo||'Unknown')} <span class="lent-record-status">${t.lentPaid?'Paid':'Unpaid'}</span></div><div class="receipt-meta">${w?esc(w.name)+' · ':''}${esc(t.date)}${note?' · '+esc(note):''}</div>${t.lentPaid?'':`<div class="lent-record-controls"><button type="button" class="btn ghost lent-paid-action" onclick="markLentPaid('${t.id}')">Mark as paid</button></div>`}</div><div class="lent-record-side"><div class="receipt-amt expense">−${fmt(t.amount)}</div><div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent record" title="Edit" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete lent record" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div></div></div>`;
@@ -2408,7 +2412,7 @@ function receiptRowHTML(t){
     <div class="receipt-mid"><div class="receipt-cat">${esc(categoryName)}</div><div class="receipt-meta">${w?esc(w.name):''} · ${t.date}${note?' · '+esc(note):''}</div></div>
     <div class="receipt-leader"></div>
     <div class="receipt-amt ${positive?'income':'expense'}">${positive?'+':'-'}${fmt(t.amount)}</div>
-    ${t.walletSavedCashout?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit saved cash out" title="Edit" onclick="openSavedCashoutEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete saved cash out" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.atomeRepayment||t.atomeInstallmentFee?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit loan payment" title="Edit payment" onclick="openAtomePaymentEditModal('${t.atomeLoanId}','${t.paymentId}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete loan payment" title="Delete payment" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.lentRepayment?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent repayment" title="Edit repayment" onclick="openLentRepaymentEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete repayment" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:goalContributionId?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit saved goal contribution" title="Edit saved funds" onclick="openFreeGoalContributionModal('${goalContributionId}','${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete saved goal contribution" title="Delete saved funds" onclick="undoFreeGoalContribution('${goalContributionId}','${t.id}')">${ICONS.trash}</button></div>`:transferCounterpart?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit wallet transfer" title="Edit transfer" onclick="openWalletTransferEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete wallet transfer" title="Delete transfer" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${loan.transactionId}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit transaction" title="Edit" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete transaction" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
+    ${t.walletSavedTransfer?`<div class="receipt-actions"><button class="btn ghost" aria-label="Delete saved transfer" title="Delete transfer" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.walletSavedCashout?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit saved cash out" title="Edit" onclick="openSavedCashoutEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete saved cash out" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.atomeRepayment||t.atomeInstallmentFee?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit loan payment" title="Edit payment" onclick="openAtomePaymentEditModal('${t.atomeLoanId}','${t.paymentId}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete loan payment" title="Delete payment" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:t.lentRepayment?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit lent repayment" title="Edit repayment" onclick="openLentRepaymentEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete repayment" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:goalContributionId?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit saved goal contribution" title="Edit saved funds" onclick="openFreeGoalContributionModal('${goalContributionId}','${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete saved goal contribution" title="Delete saved funds" onclick="undoFreeGoalContribution('${goalContributionId}','${t.id}')">${ICONS.trash}</button></div>`:transferCounterpart?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit wallet transfer" title="Edit transfer" onclick="openWalletTransferEditModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete wallet transfer" title="Delete transfer" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:editableCreditDraw?`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit credit purchase" title="Edit" onclick="openAtomeLoanEditModal('${loan.transactionId}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete credit purchase" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`:atomePurchase||t.type==='transfer'?'<div class="receipt-actions"></div>':`<div class="receipt-actions"><button class="btn ghost" aria-label="Edit transaction" title="Edit" onclick="openTxModal('${t.id}')">${ICONS.edit}</button><button class="btn ghost" aria-label="Delete transaction" title="Delete" onclick="deleteTx('${t.id}')">${ICONS.trash}</button></div>`}
   </div>`;
 }
 
@@ -2800,6 +2804,11 @@ function deleteTx(id){
   const transferCounterpart=findWalletTransferCounterpart(transaction);
   const confirmation=transaction?.atomeRepayment||transaction?.atomeInstallmentFee?'Delete this loan payment and its linked fee record?':transferCounterpart?'Delete both sides of this wallet transfer?':'Delete this transaction?';
   if(!confirm(confirmation)) return;
+  if(transaction?.walletSavedCashout&&!transaction.walletSavedTransfer){
+    const goalId=transaction.note?.match(/\[goal-cashout:([^\]]+)\]/)?.[1];
+    const goal=goalId&&state.goals.find(item=>item.id===goalId);
+    if(goal){goal.current=Math.round(((Number(goal.current)||0)+(Number(transaction.amount)||0))*100)/100;saveKey('goals',state.goals);}
+  }
   if(isLentTransaction(transaction)&&transaction.lentPaid){
     state.transactions=state.transactions.filter(item=>item.lentRepaymentFor!==id);
   }
@@ -2831,27 +2840,30 @@ window.deleteTx = deleteTx;
 function markLentPaid(id){
   const lent=state.transactions.find(item=>item.id===id&&isLentTransaction(item));
   if(!lent||lent.lentPaid) return;
-  const wallet=walletById(lent.walletId);
-  openModal(`<div class="lent-paid-confirm" role="alertdialog" aria-labelledby="lent-paid-confirm-title" aria-describedby="lent-paid-confirm-description"><div class="lent-paid-confirm-mark" aria-hidden="true">✓</div><h3 id="lent-paid-confirm-title">Mark as paid?</h3><p id="lent-paid-confirm-description">Confirm that ${esc(lent.lentTo||'the borrower')} repaid ${fmt(Number(lent.amount)||0)}${wallet?` to ${esc(wallet.name)}`:''}.</p><div class="lent-paid-confirm-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="button" class="btn confirm" onclick="completeLentPaid('${esc(id)}')">Confirm payment</button></div></div>`);
+  const wallets=state.wallets.filter(wallet=>!isAtomeWallet(wallet));
+  const selectedWallet=walletById(lent.walletId)&&!isAtomeWallet(walletById(lent.walletId))?lent.walletId:wallets[0]?.id;
+  openModal(`<div class="lent-paid-confirm" role="alertdialog" aria-labelledby="lent-paid-confirm-title" aria-describedby="lent-paid-confirm-description"><div class="lent-paid-confirm-mark" aria-hidden="true">✓</div><h3 id="lent-paid-confirm-title">Mark as paid?</h3><p id="lent-paid-confirm-description">Confirm that ${esc(lent.lentTo||'the borrower')} repaid ${fmt(Number(lent.amount)||0)}.</p><div class="field"><label for="lent-paid-wallet">Received in wallet</label>${transactionWalletPickerHTML(wallets,selectedWallet,'lent-paid-wallet',!wallets.length)}</div><div class="lent-paid-confirm-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="button" class="btn confirm" onclick="completeLentPaid('${esc(id)}')" ${wallets.length?'':'disabled'}>Confirm payment</button></div></div>`);
   [...document.querySelectorAll('.overlay')].at(-1)?.querySelector('.modal')?.classList.add('lent-paid-confirm-modal');
 }
 function completeLentPaid(id){
-  closeModal();
   const lent=state.transactions.find(item=>item.id===id&&isLentTransaction(item));
   if(!lent||lent.lentPaid) return;
+  const walletId=document.getElementById('lent-paid-wallet')?.value;
+  if(!walletId||isAtomeWallet(walletById(walletId))){alert('Choose a wallet to receive the repayment.');return;}
+  closeModal();
   const existing=state.transactions.find(item=>item.lentRepaymentFor===id);
-  if(existing){lent.lentPaid=true;lent.lentPaidDate=existing.date||todayStr();saveKey('transactions',state.transactions);render();return;}
+  if(existing){existing.walletId=walletId;lent.lentPaid=true;lent.lentPaidDate=existing.date||todayStr();saveKey('transactions',state.transactions);render();return;}
   const category=state.categories.find(item=>item.type==='income'&&item.id==='c-other-inc')||state.categories.find(item=>item.type==='income');
   const repaymentDate=todayStr();
   pushTransaction({
-    id:uid(),amount:Number(lent.amount)||0,walletId:lent.walletId,categoryId:category?.id||null,date:repaymentDate,createdAt:new Date().toISOString(),
+    id:uid(),amount:Number(lent.amount)||0,walletId,categoryId:category?.id||null,date:repaymentDate,createdAt:new Date().toISOString(),
     note:`Repayment from ${lent.lentTo||'borrower'}`,type:'income',lentRepayment:true,lentRepaymentFor:id
   });
   lent.lentPaid=true;
   lent.lentPaidDate=repaymentDate;
   saveKey('transactions',state.transactions);
   render();
-  refreshWalletDetailsIfOpen(lent.walletId);
+  refreshWalletDetailsIfOpen(walletId);
 }
 function openLentRepaymentEditModal(transactionId){
   const repayment=state.transactions.find(item=>item.id===transactionId&&item.lentRepaymentFor);
@@ -3144,36 +3156,62 @@ function openWalletCashoutModal(walletId){
   if(!wallet||isAtomeWallet(wallet)) return;
   const saved=walletSavedBalance(walletId);
   if(saved<=0){alert('This wallet has no saved balance to cash out.');return;}
-  openModal(`<div class="modal-head"><h3>Cash out saved balance</h3><button type="button" class="modal-close" aria-label="Close cash out form" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>${esc(wallet.name)} · Saved balance</span><small>Cash out moves the amount back to available balance and reduces goal savings.</small></div><strong>${fmt(saved)}</strong></div><form id="wallet-cashout-form" onsubmit="submitWalletCashout(event,'${esc(walletId)}')"><div class="field transaction-amount-field"><label for="wallet-cashout-amount">Amount to cash out (₱)</label><input id="wallet-cashout-amount" type="number" min="0.01" max="${saved.toFixed(2)}" step="0.01" required placeholder="Up to ${saved.toFixed(2)}"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Cash out</button></div></form>`);
+  const goalBalances=walletGoalSavedBalances(walletId);
+  const allocated=[...goalBalances].filter(([,amount])=>amount>0.005);
+  const allocatedTotal=allocated.reduce((sum,[,amount])=>sum+amount,0);
+  const unallocated=Math.max(0,Math.round((saved-allocatedTotal)*100)/100);
+  const goalOptions=allocated.map(([goalId,amount])=>`<option value="${esc(goalId)}">${esc(state.goals.find(goal=>goal.id===goalId)?.name||'Deleted goal')} · ${fmt(amount)}</option>`).join('');
+  openModal(`<div class="modal-head"><h3>Saved balance</h3><button type="button" class="modal-close" aria-label="Close saved balance form" onclick="closeModal()">&times;</button></div><div class="atome-form-intro"><div class="atome-form-intro-copy"><span>${esc(wallet.name)} · Saved balance</span><small>Cash out saved funds or transfer them to another wallet.</small></div><strong>${fmt(saved)}</strong></div><form id="wallet-cashout-form" onsubmit="submitWalletCashout(event,'${esc(walletId)}')"><div class="field"><label for="wallet-saved-action">Action</label><select id="wallet-saved-action" onchange="toggleSavedTransferFields()"><option value="cashout">Cash out</option><option value="transfer">Transfer saved funds</option></select></div><div class="field"><label for="wallet-cashout-goal">Saved in</label><select id="wallet-cashout-goal">${goalOptions}${unallocated>0.005?`<option value="unallocated">Unallocated savings · ${fmt(unallocated)}</option>`:''}</select></div><div class="field" id="wallet-saved-destination-field" style="display:none"><label for="wallet-saved-destination">Transfer to wallet</label>${transactionWalletPickerHTML(state.wallets.filter(item=>item.id!==walletId&&!isAtomeWallet(item)),state.wallets.find(item=>item.id!==walletId&&!isAtomeWallet(item))?.id,'wallet-saved-destination')}</div><div class="field transaction-amount-field"><label for="wallet-cashout-amount">Amount (₱)</label><input id="wallet-cashout-amount" type="number" min="0.01" max="${saved.toFixed(2)}" step="0.01" required placeholder="Up to ${saved.toFixed(2)}"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button id="wallet-saved-submit" type="submit" class="btn">Cash out</button></div></form>`);
   document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal')?.classList.add('transaction-modal','atome-form-modal');
+}
+function toggleSavedTransferFields(){
+  const transfer=document.getElementById('wallet-saved-action')?.value==='transfer';
+  const field=document.getElementById('wallet-saved-destination-field');
+  const button=document.getElementById('wallet-saved-submit');
+  if(field)field.style.display=transfer?'':'none';
+  if(button)button.textContent=transfer?'Transfer saved funds':'Cash out';
 }
 function submitWalletCashout(event,walletId){
   event.preventDefault();
   const wallet=walletById(walletId),input=document.getElementById('wallet-cashout-amount');
   if(!wallet||!input) return;
-  const amount=Math.round(Number(input.value)*100)/100,saved=walletSavedBalance(walletId);
-  if(!Number.isFinite(amount)||amount<=0||amount>saved){alert(`Enter an amount from ₱0.01 to ${fmt(saved)}.`);return;}
-  pushTransaction({id:uid(),amount,walletId,categoryId:null,date:todayStr(),note:'Cash out from saved balance',type:'expense',walletSavedCashout:true,walletCashoutDetached:true});
+  const amount=Math.round(Number(input.value)*100)/100,saved=walletSavedBalance(walletId),goalId=document.getElementById('wallet-cashout-goal')?.value||'unallocated',action=document.getElementById('wallet-saved-action')?.value||'cashout';
+  const goalAvailable=goalId==='unallocated'?Math.max(0,saved-[...walletGoalSavedBalances(walletId).values()].reduce((sum,value)=>sum+value,0)):walletGoalSavedBalances(walletId).get(goalId)||0;
+  if(!Number.isFinite(amount)||amount<=0||amount>saved||amount>goalAvailable){alert(`That selection has ${fmt(Math.min(saved,goalAvailable))} available.`);return;}
+  if(action==='transfer'){
+    const destinationId=document.getElementById('wallet-saved-destination')?.value,destination=walletById(destinationId);
+    if(!destination||destination.id===walletId||isAtomeWallet(destination)){alert('Choose another cash or bank wallet.');return;}
+    const transferId=uid(),date=todayStr();
+    pushTransaction({id:uid(),transferPairId:transferId,amount,walletId,categoryId:null,date,note:`Transfer saved funds to ${destination.name} [goal-cashout:${goalId}]`,type:'expense',walletSavedCashout:true,walletCashoutDetached:true,walletSavedTransfer:true});
+    pushTransaction({id:uid(),transferPairId:transferId,amount,walletId:destinationId,categoryId:'c-transfer',date,note:`Saved funds from ${wallet.name}${goalId!=='unallocated'?` [goal:${goalId}]`:''}`,type:'income',walletSavedTransferIn:true,walletSavedTransfer:true});
+  }else{
+    pushTransaction({id:uid(),amount,walletId,categoryId:null,date:todayStr(),note:`Cash out from saved balance [goal-cashout:${goalId}]`,type:'expense',walletSavedCashout:true,walletCashoutDetached:true});
+    if(goalId!=='unallocated'){const goal=state.goals.find(item=>item.id===goalId);if(goal)goal.current=Math.max(0,Math.round(((Number(goal.current)||0)-amount)*100)/100);}
+  }
+  if(action==='cashout')saveKey('goals',state.goals);
   saveKey('transactions',state.transactions);
   closeModal();
-  refreshWalletDetailsIfOpen(walletId);
+  render();refreshWalletDetailsIfOpen(walletId);
 }
 function openSavedCashoutEditModal(transactionId){
   const transaction=state.transactions.find(item=>item.id===transactionId&&item.walletSavedCashout);
   if(!transaction)return;
   const amount=Number(transaction.amount)||0;
-  const wallets=state.wallets.filter(wallet=>!isAtomeWallet(wallet));
-  openModal(`<div class="modal-head"><h3>Edit saved cash out</h3><button type="button" class="modal-close" aria-label="Close saved cash out editor" onclick="closeModal()">&times;</button></div><form id="saved-cashout-edit-form"><div class="field"><label for="saved-cashout-wallet">Wallet</label>${transactionWalletPickerHTML(wallets,transaction.walletId,'saved-cashout-wallet')}</div><div class="field"><label for="saved-cashout-amount">Amount (₱)</label><input id="saved-cashout-amount" type="number" min="0.01" step="0.01" value="${amount.toFixed(2)}" required></div><div class="field"><label for="saved-cashout-date">Date</label><input id="saved-cashout-date" type="date" value="${esc(transaction.date||todayStr())}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
+  const goalId=transaction.note?.match(/\[goal-cashout:([^\]]+)\]/)?.[1]||'unallocated';
+  const goal=state.goals.find(item=>item.id===goalId);
+  const wallet=walletById(transaction.walletId);
+  openModal(`<div class="modal-head"><h3>Edit saved cash out</h3><button type="button" class="modal-close" aria-label="Close saved cash out editor" onclick="closeModal()">&times;</button></div><p class="sub">${esc(wallet?.name||'Wallet')} · ${esc(goal?.name||'Unallocated savings')}</p><form id="saved-cashout-edit-form"><div class="field"><label for="saved-cashout-amount">Amount (₱)</label><input id="saved-cashout-amount" type="number" min="0.01" step="0.01" value="${amount.toFixed(2)}" required></div><div class="field"><label for="saved-cashout-date">Date</label><input id="saved-cashout-date" type="date" value="${esc(transaction.date||todayStr())}" required></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">Save changes</button></div></form>`);
   document.getElementById('saved-cashout-edit-form').onsubmit=event=>{
     event.preventDefault();
-    const walletId=document.getElementById('saved-cashout-wallet').value;
     const nextAmount=Number(document.getElementById('saved-cashout-amount').value);
     const date=document.getElementById('saved-cashout-date').value||todayStr();
-    if(!Number.isFinite(nextAmount)||nextAmount<=0||!walletId)return;
-    const availableSaved=walletSavedBalance(walletId)+(walletId===transaction.walletId?amount:0);
-    if(nextAmount>availableSaved){alert(`Only ${fmt(availableSaved)} is saved in that wallet.`);return;}
-    transaction.walletId=walletId;transaction.amount=nextAmount;transaction.date=date;
-    saveKey('transactions',state.transactions);closeModal();render();refreshWalletDetailsIfOpen(walletId);
+    if(!Number.isFinite(nextAmount)||nextAmount<=0)return;
+    const availableSaved=walletSavedBalance(transaction.walletId)+amount;
+    const goalAvailable=goalId==='unallocated'?Math.max(0,availableSaved-[...walletGoalSavedBalances(transaction.walletId).values()].reduce((sum,value)=>sum+value,0)):((walletGoalSavedBalances(transaction.walletId).get(goalId)||0)+amount);
+    if(nextAmount>availableSaved||nextAmount>goalAvailable){alert(`Only ${fmt(Math.min(availableSaved,goalAvailable))} is available for this saved balance.`);return;}
+    transaction.amount=nextAmount;transaction.date=date;
+    if(goal){goal.current=Math.max(0,Math.round(((Number(goal.current)||0)+amount-nextAmount)*100)/100);saveKey('goals',state.goals);}
+    saveKey('transactions',state.transactions);closeModal();render();refreshWalletDetailsIfOpen(transaction.walletId);
   };
 }
 window.openSavedCashoutEditModal=openSavedCashoutEditModal;
