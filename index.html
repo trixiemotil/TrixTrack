@@ -171,6 +171,8 @@ a{color:inherit;}
 .thing-row:last-child{border-bottom:0;}
 .thing-check{width:19px;height:19px;margin:0;accent-color:var(--primary);cursor:pointer;}
 .thing-name{overflow-wrap:anywhere;font-size:13px;font-weight:500;}
+.thing-name-link{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-faint);text-underline-offset:3px;}
+.thing-name-link:hover{color:var(--primary);text-decoration-color:currentColor;}
 .thing-row.is-done .thing-name{color:var(--ink-faint);text-decoration:line-through;}
 .thing-priority{padding:4px 8px;border-radius:999px;background:var(--primary-tint);color:var(--primary);font-size:10px;font-weight:600;text-transform:capitalize;}
 .thing-row[data-priority="high"] .thing-priority{background:var(--expense-tint);color:var(--expense);}
@@ -2212,13 +2214,13 @@ function renderThingsTrack(){
   const groups=[['high','Most important'],['medium','Important'],['low','Whenever']];
   const editIcon=ICONS.edit||'';
   const deleteIcon=ICONS.delete||ICONS.trash||'';
-  const rows=items=>`<div class="thing-list">${items.map(item=>`<div class="thing-row ${item.done?'is-done':''}" data-priority="${esc(item.importance||'medium')}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)"><span class="thing-name">${esc(item.name)}</span><span class="thing-priority">${esc(item.importance||'medium')}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span></div>`).join('')}</div>`;
+  const rows=items=>`<div class="thing-list">${items.map(item=>`<div class="thing-row ${item.done?'is-done':''}" data-priority="${esc(item.importance||'medium')}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)">${item.link?`<a class="thing-name thing-name-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.name)}</a>`:`<span class="thing-name">${esc(item.name)}</span>`}<span class="thing-priority">${esc(item.importance||'medium')}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span></div>`).join('')}</div>`;
   const groupsHTML=groups.map(([priority,title])=>{const items=open.filter(item=>(item.importance||'medium')===priority);return items.length?`<section class="things-group" data-priority="${priority}"><h2>${title}<span>· ${items.length}</span></h2>${rows(items)}</section>`:''}).join('');
   return `<div class="things-heading"><div><h1>Things to buy</h1><p>Keep your next purchases in order of importance.</p></div><button type="button" class="btn" onclick="openThingModal()">${ICONS.plus}<span>Add item</span></button></div><div class="things-summary"><span>${open.length} to buy</span><span>${done.length} bought</span></div>${groupsHTML||(!done.length?'<div class="things-empty">Your list is empty. Add something you want to buy.</div>':'')}${done.length?`<section class="things-group things-done"><h2>Bought <span>· ${done.length}</span></h2>${rows(done)}</section>`:''}`;
 }
 function openThingModal(id=''){
   const item=state.things.find(row=>row.id===id);
-  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-importance">Importance</label><select id="thing-importance"><option value="high" ${item?.importance==='high'?'selected':''}>Most important</option><option value="medium" ${!item||item.importance==='medium'?'selected':''}>Important</option><option value="low" ${item?.importance==='low'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
+  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-link">Product link <span>(optional)</span></label><input id="thing-link" type="url" maxlength="2000" value="${esc(item?.link||'')}" placeholder="https://…"></div><div class="field"><label for="thing-importance">Importance</label><select id="thing-importance"><option value="high" ${item?.importance==='high'?'selected':''}>Most important</option><option value="medium" ${!item||item.importance==='medium'?'selected':''}>Important</option><option value="low" ${item?.importance==='low'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
   setTimeout(()=>document.getElementById('thing-name')?.focus(),30);
 }
 function saveThing(event,id){
@@ -2226,9 +2228,13 @@ function saveThing(event,id){
   const name=document.getElementById('thing-name')?.value.trim();
   if(!name)return;
   const importance=document.getElementById('thing-importance')?.value||'medium';
+  const rawLink=document.getElementById('thing-link')?.value.trim()||'';
+  let link='';
+  if(rawLink){try{const parsed=new URL(rawLink);if(parsed.protocol==='http:'||parsed.protocol==='https:')link=parsed.href;}catch{}}
+  if(rawLink&&!link){document.getElementById('thing-link')?.setCustomValidity('Enter a valid http or https link.');document.getElementById('thing-link')?.reportValidity();return;}
   const existing=state.things.find(item=>item.id===id);
-  if(existing)Object.assign(existing,{name,importance});
-  else state.things.push({id:uid(),name,importance,done:false,createdAt:new Date().toISOString()});
+  if(existing)Object.assign(existing,{name,importance,link});
+  else state.things.push({id:uid(),name,importance,link,done:false,createdAt:new Date().toISOString()});
   saveKey('things',state.things);closeModal();render();
 }
 function toggleThing(id,done){
