@@ -159,6 +159,8 @@ a{color:inherit;}
 .things-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:25px;}
 .things-heading h1{font-size:36px;}
 .things-heading p{margin:5px 0 0;color:var(--ink-soft);font-size:13px;}
+.things-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none;}
+.things-heading-actions .btn{min-height:40px;white-space:nowrap;}
 .things-summary{display:flex;gap:8px;margin-bottom:22px;color:var(--ink-soft);font-size:12px;}
 .things-summary span{padding:7px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);}
 .things-group{margin:0 0 23px;}
@@ -179,6 +181,10 @@ a{color:inherit;}
 .thing-name{overflow-wrap:anywhere;font-size:13px;font-weight:500;}
 .thing-name-link{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-faint);text-underline-offset:3px;}
 .thing-name-link:hover{color:var(--primary);text-decoration-color:currentColor;}
+.thing-links{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin-top:-3px;}
+.thing-product-link{max-width:100%;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--primary) 16%,var(--border));border-radius:999px;background:var(--bg);color:var(--primary);font-size:10px;font-weight:600;text-decoration:none;overflow-wrap:anywhere;}
+.thing-product-link:hover{border-color:var(--primary);background:var(--primary-tint);}
+.thing-product-link svg{width:11px;height:11px;flex:none;}
 .thing-row.is-done .thing-name{color:var(--ink-faint);text-decoration:line-through;}
 .thing-priority{padding:4px 8px;border-radius:999px;background:var(--primary-tint);color:var(--primary);font-size:10px;font-weight:600;text-transform:capitalize;}
 .thing-row[data-priority="important"] .thing-priority{background:var(--expense-tint);color:var(--expense);}
@@ -189,6 +195,23 @@ a{color:inherit;}
 .thing-actions svg{width:15px;height:15px;}
 .things-empty{padding:25px;text-align:center;color:var(--ink-faint);font-size:13px;}
 .things-done{opacity:.83;}
+.thing-links-editor{display:grid;gap:9px;}
+.thing-link-editor-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 36px;align-items:end;gap:8px;padding:10px;border:1px solid var(--border);border-radius:13px;background:var(--bg);}
+.thing-link-editor-row .field{min-width:0;margin:0;}
+.thing-link-editor-row .field label{font-size:10px;}
+.thing-link-remove{width:36px;height:42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--ink-faint);}
+.thing-link-remove:hover{border-color:var(--expense);color:var(--expense);}
+.thing-link-add{width:100%;justify-content:center;margin-top:8px;}
+.thing-categories-modal{width:min(100%,480px);padding:21px;border-radius:22px;}
+.thing-categories-intro{margin:-7px 0 15px;color:var(--ink-soft);font-size:12px;line-height:1.5;}
+.thing-category-manage-list{display:grid;gap:7px;max-height:min(48dvh,390px);overflow:auto;padding:1px 3px 2px 1px;}
+.thing-category-manage-row{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--bg);}
+.thing-category-manage-row input{flex:1;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);}
+.thing-category-manage-row button{min-height:36px;padding:6px 10px;border:0;border-radius:9px;background:var(--surface);color:var(--primary);font-size:11px;font-weight:650;}
+.thing-category-manage-row button.delete{color:var(--expense);}
+.thing-category-add{display:flex;gap:8px;margin-top:13px;}
+.thing-category-add input{min-width:0;flex:1;}
+.thing-category-add .btn{flex:none;}
 .budget-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-bottom:20px;padding:20px;border-radius:18px;background:var(--primary);color:#fff;}
 .budget-overview-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.76;}
 .budget-overview-amount{margin-top:6px;font:600 27px 'Fraunces',serif;}
@@ -228,7 +251,7 @@ a{color:inherit;}
 .budget-detail-transactions-heading{margin:0 0 6px;font:600 12px Inter,sans-serif;color:var(--ink-soft);}
 .budget-details-modal .modal-actions{margin-top:18px;}
 .field-hint{display:block;margin-top:6px;color:var(--ink-faint);font-size:11px;line-height:1.4;}
-@media(max-width:600px){.things-app-header{height:60px;padding:0 16px;}.things-main{width:calc(100% - 28px);padding:28px 0 48px;}.things-heading{align-items:flex-start;}.things-heading h1{font-size:31px;}.things-heading .btn{padding:9px 11px;font-size:12px;}.things-category{padding:12px;border-radius:15px;}.things-category-head h2{font-size:16px;}.thing-row{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:12px 10px;}.thing-actions{grid-column:2 / 4;justify-self:end;margin-top:-4px;}.thing-priority{grid-column:3;grid-row:1;}.thing-name{grid-column:2;grid-row:1;}}
+@media(max-width:600px){.things-app-header{height:60px;padding:0 16px;}.things-main{width:calc(100% - 28px);padding:28px 0 48px;}.things-heading{align-items:flex-start;}.things-heading h1{font-size:31px;}.things-heading-actions{display:grid;gap:6px;}.things-heading-actions .btn{min-height:36px;padding:8px 10px;font-size:11px;}.things-category{padding:12px;border-radius:15px;}.things-category-head h2{font-size:16px;}.thing-row{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:12px 10px;}.thing-actions{grid-column:2 / 4;justify-self:end;margin-top:-4px;}.thing-links{grid-column:2/4;}.thing-priority{grid-column:3;grid-row:1;}.thing-name{grid-column:2;grid-row:1;}.thing-link-editor-row{grid-template-columns:minmax(0,1fr) 36px;}.thing-link-editor-row .field:nth-child(2){grid-column:1;}.thing-link-remove{grid-column:2;grid-row:1/3;}.thing-category-manage-row{flex-wrap:wrap;}.thing-category-manage-row input{flex-basis:100%;}.thing-category-add{flex-wrap:wrap;}.thing-category-add .btn{width:100%;justify-content:center;}}
 
 .nav-item{
   display:flex; align-items:center; gap:11px;
@@ -1632,9 +1655,10 @@ function categoryIconMarkup(key, className='category-icon'){
   return `<span class="${className}" aria-hidden="true">${categoryIconSvg(key)}</span>`;
 }
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DEFAULT_THING_CATEGORIES=['Skincare','Bodycare','Makeup','Clothes','Shoes','Accessories','Electronics','Home','Other'];
 
 let state = {
-  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [], budgets: [],
+  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [], thingCategories:[...DEFAULT_THING_CATEGORIES], budgets: [],
   tab: 'dashboard', activeWallet: 'all', loaded: false,
   appPage: localStorage.getItem('ledger_app_page') === 'things' ? 'things' : 'money',
   filters: { wallet:'all', category:'all', type:'all', q:'' },
@@ -1687,6 +1711,11 @@ async function loadUserData(){
   state.transactions = data.transactions ?? [];
   state.atomeLoans = Array.isArray(data.atomeLoans) ? data.atomeLoans : [];
   state.things = Array.isArray(data.things) ? data.things : [];
+  const hadThingCategories=Array.isArray(data.thingCategories);
+  state.thingCategories=hadThingCategories?data.thingCategories.filter(category=>typeof category==='string'&&category.trim()):[...DEFAULT_THING_CATEGORIES];
+  if(!state.thingCategories.some(category=>category.toLowerCase()==='other'))state.thingCategories.push('Other');
+  state.things.forEach(item=>{const category=item.category||'Other';if(!state.thingCategories.includes(category))state.thingCategories.push(category);});
+  if(!hadThingCategories)saveKey('thingCategories',state.thingCategories);
   state.budgets = Array.isArray(data.budgets) ? data.budgets : [];
   let cashoutsMigrated=false,goalsMigrated=false,categoriesMigrated=false,timestampsMigrated=false;
   state.transactions.forEach((tx,index)=>{
@@ -2227,38 +2256,75 @@ function renderThingsApp(){
 function renderThingsTrack(){
   const open=state.things.filter(item=>!item.done).sort((a,b)=>(thingPriority(a)==='important'?0:1)-(thingPriority(b)==='important'?0:1)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
   const done=state.things.filter(item=>item.done);
-  const categories=['Skincare','Bodycare','Makeup','Clothes','Shoes','Accessories','Electronics','Home','Other'];
+  const categories=[...state.thingCategories];
   const editIcon=ICONS.edit||'';
   const deleteIcon=ICONS.delete||ICONS.trash||'';
-  const rows=items=>`<div class="thing-list">${items.map(item=>{const priority=thingPriority(item);return `<div class="thing-row ${item.done?'is-done':''}" data-priority="${priority}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)">${item.link?`<a class="thing-name thing-name-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.name)}</a>`:`<span class="thing-name">${esc(item.name)}</span>`}<span class="thing-priority">${priority==='important'?'Important':'Whenever'}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span></div>`}).join('')}</div>`;
+  const rows=items=>`<div class="thing-list">${items.map(item=>{const priority=thingPriority(item),links=thingLinks(item);return `<div class="thing-row ${item.done?'is-done':''}" data-priority="${priority}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)"><span class="thing-name">${esc(item.name)}</span><span class="thing-priority">${priority==='important'?'Important':'Whenever'}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span>${links.length?`<div class="thing-links">${links.map((link,index)=>`<a class="thing-product-link" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(link.name||`Product link ${index+1}`)} for ${esc(item.name)}">↗ ${esc(link.name||`Link ${index+1}`)}</a>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
   const groupsFor=items=>[['important','Important'],['whenever','Whenever']].map(([priority,title])=>{const group=items.filter(item=>thingPriority(item)===priority);return group.length?`<section class="things-group" data-priority="${priority}"><h2>${title}<span>· ${group.length}</span></h2>${rows(group)}</section>`:''}).join('');
   const categoryOrder=[...categories,...new Set(state.things.map(item=>item.category||'Other').filter(category=>!categories.includes(category)))];
   const categoryHTML=(items,includeEmpty=false)=>categoryOrder.map(category=>{const matches=items.filter(item=>(item.category||'Other')===category);if(!matches.length&&!includeEmpty)return '';return `<section class="things-category"><div class="things-category-head"><h2>${esc(category)}</h2><span class="things-category-count">${matches.length} ${matches.length===1?'item':'items'}</span></div>${groupsFor(matches)||'<div class="things-empty">Nothing here yet.</div>'}</section>`}).join('');
-  return `<div class="things-heading"><div><h1>Things to buy</h1><p>Organize your shopping list by category and priority.</p></div><button type="button" class="btn" onclick="openThingModal()">${ICONS.plus}<span>Add item</span></button></div><div class="things-summary"><span>${open.length} to buy</span><span>${done.length} bought</span></div>${open.length?categoryHTML(open):'<div class="things-empty">Your list is empty. Add something you want to buy.</div>'}${done.length?`<section class="things-group things-done"><h2>Bought <span>· ${done.length}</span></h2>${categoryHTML(done)}</section>`:''}`;
+  return `<div class="things-heading"><div><h1>Things to buy</h1><p>Organize your shopping list by category and priority.</p></div><div class="things-heading-actions"><button type="button" class="btn secondary" onclick="openThingCategoriesModal()">Manage categories</button><button type="button" class="btn" onclick="openThingModal()">${ICONS.plus}<span>Add item</span></button></div></div><div class="things-summary"><span>${open.length} to buy</span><span>${done.length} bought</span></div>${open.length?categoryHTML(open):'<div class="things-empty">Your list is empty. Add something you want to buy.</div>'}${done.length?`<section class="things-group things-done"><h2>Bought <span>· ${done.length}</span></h2>${categoryHTML(done)}</section>`:''}`;
 }
 function thingPriority(item){return item.importance==='low'||item.importance==='whenever'?'whenever':'important';}
+function thingLinks(item){const source=Array.isArray(item?.links)?item.links:item?.link?[{name:item.linkName||'',url:item.link}]:[];return source.flatMap(link=>{if(!link||typeof link.url!=='string')return [];try{const parsed=new URL(link.url);return parsed.protocol==='http:'||parsed.protocol==='https:'?[{name:String(link.name||''),url:parsed.href}]:[];}catch{return [];}});}
 function openThingModal(id=''){
   const item=state.things.find(row=>row.id===id);
-  const categories=['Skincare','Bodycare','Makeup','Clothes','Shoes','Accessories','Electronics','Home','Other'];
+  const categories=[...state.thingCategories];
   const category=item?.category||'Other';
   if(!categories.includes(category))categories.splice(-1,0,category);
-  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-category">Category</label><select id="thing-category">${categories.map(value=>`<option value="${esc(value)}" ${category===value?'selected':''}>${esc(value)}</option>`).join('')}</select></div><div class="field"><label for="thing-link">Product link <span>(optional)</span></label><input id="thing-link" type="url" maxlength="2000" value="${esc(item?.link||'')}" placeholder="https://…"></div><div class="field"><label for="thing-importance">Priority</label><select id="thing-importance"><option value="important" ${thingPriority(item||{})==='important'?'selected':''}>Important</option><option value="whenever" ${item&&thingPriority(item)==='whenever'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
+  const existingLinks=thingLinks(item||{}),linkRows=existingLinks.length?existingLinks:[{name:'',url:''}];
+  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-category">Category</label><select id="thing-category">${categories.map(value=>`<option value="${esc(value)}" ${category===value?'selected':''}>${esc(value)}</option>`).join('')}</select></div><div class="field"><label>Product links <span>(optional)</span></label><div id="thing-links-editor" class="thing-links-editor">${linkRows.map(link=>thingLinkEditorRow(link)).join('')}</div><button type="button" class="btn secondary thing-link-add" onclick="addThingLinkInput()">${ICONS.plus}<span>Add another link</span></button></div><div class="field"><label for="thing-importance">Priority</label><select id="thing-importance"><option value="important" ${thingPriority(item||{})==='important'?'selected':''}>Important</option><option value="whenever" ${item&&thingPriority(item)==='whenever'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
   setTimeout(()=>document.getElementById('thing-name')?.focus(),30);
 }
+function thingLinkEditorRow(link={}){return `<div class="thing-link-editor-row"><div class="field"><label>Link name <span>(optional)</span></label><input class="thing-link-name-input" type="text" maxlength="50" value="${esc(link.name||'')}" placeholder="e.g. Official store"></div><div class="field"><label>URL</label><input class="thing-link-url-input" type="url" maxlength="2000" value="${esc(link.url||'')}" placeholder="https://…"></div><button class="thing-link-remove" type="button" aria-label="Remove link" title="Remove link" onclick="this.closest('.thing-link-editor-row').remove()">${ICONS.trash}</button></div>`;}
+function addThingLinkInput(){document.getElementById('thing-links-editor')?.insertAdjacentHTML('beforeend',thingLinkEditorRow());}
 function saveThing(event,id){
   event.preventDefault();
   const name=document.getElementById('thing-name')?.value.trim();
   if(!name)return;
   const importance=document.getElementById('thing-importance')?.value||'important';
   const category=document.getElementById('thing-category')?.value||'Other';
-  const rawLink=document.getElementById('thing-link')?.value.trim()||'';
-  let link='';
-  if(rawLink){try{const parsed=new URL(rawLink);if(parsed.protocol==='http:'||parsed.protocol==='https:')link=parsed.href;}catch{}}
-  if(rawLink&&!link){document.getElementById('thing-link')?.setCustomValidity('Enter a valid http or https link.');document.getElementById('thing-link')?.reportValidity();return;}
+  const links=[];
+  for(const row of document.querySelectorAll('#thing-links-editor .thing-link-editor-row')){
+    const linkName=row.querySelector('.thing-link-name-input')?.value.trim()||'',rawUrl=row.querySelector('.thing-link-url-input')?.value.trim()||'';
+    if(!rawUrl&&!linkName)continue;
+    if(!rawUrl){alert('Add a URL or remove the empty link row.');return;}
+    try{const parsed=new URL(rawUrl);if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')throw new Error('protocol');links.push({name:linkName,url:parsed.href});}catch{const urlInput=row.querySelector('.thing-link-url-input');urlInput?.setCustomValidity('Enter a valid http or https link.');urlInput?.reportValidity();urlInput?.addEventListener('input',()=>urlInput.setCustomValidity(''),{once:true});return;}
+  }
   const existing=state.things.find(item=>item.id===id);
-  if(existing)Object.assign(existing,{name,category,importance,link});
-  else state.things.push({id:uid(),name,category,importance,link,done:false,createdAt:new Date().toISOString()});
+  if(existing){Object.assign(existing,{name,category,importance,links});delete existing.link;delete existing.linkName;}
+  else state.things.push({id:uid(),name,category,importance,links,done:false,createdAt:new Date().toISOString()});
   saveKey('things',state.things);closeModal();render();
+}
+function openThingCategoriesModal(){
+  const rows=state.thingCategories.map((category,index)=>`<div class="thing-category-manage-row"><input id="thing-category-name-${index}" type="text" maxlength="30" value="${esc(category)}" aria-label="Category name" ${category.toLowerCase()==='other'?'readonly':''}><button type="button" onclick="renameThingCategory(${index})" ${category.toLowerCase()==='other'?'disabled':''}>Save</button>${category.toLowerCase()==='other'?'':`<button type="button" class="delete" onclick="deleteThingCategory(${index})">Delete</button>`}</div>`).join('');
+  openModal(`<div class="modal-head"><h3>Manage categories</h3><button type="button" class="modal-close" aria-label="Close category manager" onclick="closeModal()">&times;</button></div><p class="thing-categories-intro">Rename or remove categories, or create one that fits your list. Items in a removed category move to Other.</p><div class="thing-category-manage-list">${rows}</div><form class="thing-category-add" onsubmit="addThingCategory(event)"><input id="thing-category-new" type="text" maxlength="30" placeholder="New category name" aria-label="New category name" required><button type="submit" class="btn">${ICONS.plus}<span>Add category</span></button></form>`);
+  document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal')?.classList.add('thing-categories-modal');
+}
+function saveThingCategoriesAndReturn(){saveKey('thingCategories',state.thingCategories);saveKey('things',state.things);closeModal();render();openThingCategoriesModal();}
+function renameThingCategory(index){
+  const oldName=state.thingCategories[index],input=document.getElementById(`thing-category-name-${index}`),nextName=input?.value.trim();
+  if(!oldName||!nextName){alert('Enter a category name.');return;}
+  if(state.thingCategories.some((category,i)=>i!==index&&category.toLowerCase()===nextName.toLowerCase())){alert('That category already exists.');return;}
+  state.thingCategories[index]=nextName;
+  state.things.forEach(item=>{if((item.category||'Other')===oldName)item.category=nextName;});
+  saveThingCategoriesAndReturn();
+}
+function addThingCategory(event){
+  event.preventDefault();
+  const input=document.getElementById('thing-category-new'),name=input?.value.trim();
+  if(!name)return;
+  if(state.thingCategories.some(category=>category.toLowerCase()===name.toLowerCase())){alert('That category already exists.');return;}
+  state.thingCategories.splice(Math.max(0,state.thingCategories.findIndex(category=>category.toLowerCase()==='other')),0,name);
+  saveThingCategoriesAndReturn();
+}
+function deleteThingCategory(index){
+  const category=state.thingCategories[index];
+  if(!category||category.toLowerCase()==='other')return;
+  if(!confirm(`Delete “${category}”? Its items will move to Other.`))return;
+  state.thingCategories.splice(index,1);
+  state.things.forEach(item=>{if((item.category||'Other')===category)item.category='Other';});
+  saveThingCategoriesAndReturn();
 }
 function toggleThing(id,done){
   const item=state.things.find(row=>row.id===id);if(!item)return;
