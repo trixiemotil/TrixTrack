@@ -162,10 +162,16 @@ a{color:inherit;}
 .things-summary{display:flex;gap:8px;margin-bottom:22px;color:var(--ink-soft);font-size:12px;}
 .things-summary span{padding:7px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);}
 .things-group{margin:0 0 23px;}
+.things-category{margin:0 0 25px;padding:15px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--surface) 75%,var(--bg));}
+.things-category-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;}
+.things-category-head h2{margin:0;font:600 17px 'Fraunces',serif;color:var(--ink);}
+.things-category-count{padding:4px 8px;border-radius:999px;background:var(--primary-tint);color:var(--primary);font-size:10px;font-weight:650;white-space:nowrap;}
+.things-category .things-group{margin:0 0 14px;}
+.things-category .things-group:last-child{margin-bottom:0;}
 .things-group h2{display:flex;align-items:center;gap:8px;margin:0 0 9px;font:600 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);}
 .things-group h2:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);}
-.things-group[data-priority="high"] h2:before{background:var(--expense);}
-.things-group[data-priority="low"] h2:before{background:var(--income);}
+.things-group[data-priority="important"] h2:before{background:var(--expense);}
+.things-group[data-priority="whenever"] h2:before{background:var(--income);}
 .thing-list{overflow:hidden;border:1px solid var(--border);border-radius:15px;background:var(--surface);}
 .thing-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--border);}
 .thing-row:last-child{border-bottom:0;}
@@ -175,8 +181,8 @@ a{color:inherit;}
 .thing-name-link:hover{color:var(--primary);text-decoration-color:currentColor;}
 .thing-row.is-done .thing-name{color:var(--ink-faint);text-decoration:line-through;}
 .thing-priority{padding:4px 8px;border-radius:999px;background:var(--primary-tint);color:var(--primary);font-size:10px;font-weight:600;text-transform:capitalize;}
-.thing-row[data-priority="high"] .thing-priority{background:var(--expense-tint);color:var(--expense);}
-.thing-row[data-priority="low"] .thing-priority{background:var(--income-tint);color:var(--income);}
+.thing-row[data-priority="important"] .thing-priority{background:var(--expense-tint);color:var(--expense);}
+.thing-row[data-priority="whenever"] .thing-priority{background:var(--income-tint);color:var(--income);}
 .thing-actions{display:flex;gap:3px;}
 .thing-actions button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink-faint);}
 .thing-actions button:hover{background:var(--primary-tint);color:var(--primary);}
@@ -222,7 +228,7 @@ a{color:inherit;}
 .budget-detail-transactions-heading{margin:0 0 6px;font:600 12px Inter,sans-serif;color:var(--ink-soft);}
 .budget-details-modal .modal-actions{margin-top:18px;}
 .field-hint{display:block;margin-top:6px;color:var(--ink-faint);font-size:11px;line-height:1.4;}
-@media(max-width:600px){.things-app-header{height:60px;padding:0 16px;}.things-main{width:calc(100% - 28px);padding:28px 0 48px;}.things-heading{align-items:flex-start;}.things-heading h1{font-size:31px;}.things-heading .btn{padding:9px 11px;font-size:12px;}.thing-row{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:12px 10px;}.thing-actions{grid-column:2 / 4;justify-self:end;margin-top:-4px;}.thing-priority{grid-column:3;grid-row:1;}.thing-name{grid-column:2;grid-row:1;}}
+@media(max-width:600px){.things-app-header{height:60px;padding:0 16px;}.things-main{width:calc(100% - 28px);padding:28px 0 48px;}.things-heading{align-items:flex-start;}.things-heading h1{font-size:31px;}.things-heading .btn{padding:9px 11px;font-size:12px;}.things-category{padding:12px;border-radius:15px;}.things-category-head h2{font-size:16px;}.thing-row{grid-template-columns:20px minmax(0,1fr) auto;gap:9px;padding:12px 10px;}.thing-actions{grid-column:2 / 4;justify-self:end;margin-top:-4px;}.thing-priority{grid-column:3;grid-row:1;}.thing-name{grid-column:2;grid-row:1;}}
 
 .nav-item{
   display:flex; align-items:center; gap:11px;
@@ -2219,32 +2225,39 @@ function renderThingsApp(){
   return `<div class="things-app"><header class="things-app-header"><div class="things-brand">${appSwitcherHTML()}<span class="brand-name">Things Track</span></div><button type="button" class="things-settings" aria-label="Open settings" title="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.72l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.43-1.15 1.7 1.7 0 0 0-1.22.36l-.07.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.72-1.76l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.43 1.7 1.7 0 0 0-.36-1.22l-.06-.07 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76-.72l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.43 1.15 1.7 1.7 0 0 0 1.22-.36l.07-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .72 1.76l.07.05v3.4l-.08.03a1.7 1.7 0 0 0-1.15 1.43z"/></svg></button></header><main class="things-main">${renderThingsTrack()}</main></div>`;
 }
 function renderThingsTrack(){
-  const open=state.things.filter(item=>!item.done).sort((a,b)=>({high:0,medium:1,low:2}[a.importance]??1)-({high:0,medium:1,low:2}[b.importance]??1)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+  const open=state.things.filter(item=>!item.done).sort((a,b)=>(thingPriority(a)==='important'?0:1)-(thingPriority(b)==='important'?0:1)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
   const done=state.things.filter(item=>item.done);
-  const groups=[['high','Most important'],['medium','Important'],['low','Whenever']];
+  const categories=['Skincare','Bodycare','Makeup','Clothes','Shoes','Accessories','Electronics','Home','Other'];
   const editIcon=ICONS.edit||'';
   const deleteIcon=ICONS.delete||ICONS.trash||'';
-  const rows=items=>`<div class="thing-list">${items.map(item=>`<div class="thing-row ${item.done?'is-done':''}" data-priority="${esc(item.importance||'medium')}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)">${item.link?`<a class="thing-name thing-name-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.name)}</a>`:`<span class="thing-name">${esc(item.name)}</span>`}<span class="thing-priority">${esc(item.importance||'medium')}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span></div>`).join('')}</div>`;
-  const groupsHTML=groups.map(([priority,title])=>{const items=open.filter(item=>(item.importance||'medium')===priority);return items.length?`<section class="things-group" data-priority="${priority}"><h2>${title}<span>· ${items.length}</span></h2>${rows(items)}</section>`:''}).join('');
-  return `<div class="things-heading"><div><h1>Things to buy</h1><p>Keep your next purchases in order of importance.</p></div><button type="button" class="btn" onclick="openThingModal()">${ICONS.plus}<span>Add item</span></button></div><div class="things-summary"><span>${open.length} to buy</span><span>${done.length} bought</span></div>${groupsHTML||(!done.length?'<div class="things-empty">Your list is empty. Add something you want to buy.</div>':'')}${done.length?`<section class="things-group things-done"><h2>Bought <span>· ${done.length}</span></h2>${rows(done)}</section>`:''}`;
+  const rows=items=>`<div class="thing-list">${items.map(item=>{const priority=thingPriority(item);return `<div class="thing-row ${item.done?'is-done':''}" data-priority="${priority}"><input class="thing-check" type="checkbox" aria-label="Mark ${esc(item.name)} as ${item.done?'not bought':'bought'}" ${item.done?'checked':''} onchange="toggleThing('${esc(item.id)}',this.checked)">${item.link?`<a class="thing-name thing-name-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.name)}</a>`:`<span class="thing-name">${esc(item.name)}</span>`}<span class="thing-priority">${priority==='important'?'Important':'Whenever'}</span><span class="thing-actions"><button type="button" aria-label="Edit ${esc(item.name)}" title="Edit" onclick="openThingModal('${esc(item.id)}')">${editIcon}</button><button type="button" aria-label="Delete ${esc(item.name)}" title="Delete" onclick="deleteThing('${esc(item.id)}')">${deleteIcon}</button></span></div>`}).join('')}</div>`;
+  const groupsFor=items=>[['important','Important'],['whenever','Whenever']].map(([priority,title])=>{const group=items.filter(item=>thingPriority(item)===priority);return group.length?`<section class="things-group" data-priority="${priority}"><h2>${title}<span>· ${group.length}</span></h2>${rows(group)}</section>`:''}).join('');
+  const categoryOrder=[...categories,...new Set(state.things.map(item=>item.category||'Other').filter(category=>!categories.includes(category)))];
+  const categoryHTML=(items,includeEmpty=false)=>categoryOrder.map(category=>{const matches=items.filter(item=>(item.category||'Other')===category);if(!matches.length&&!includeEmpty)return '';return `<section class="things-category"><div class="things-category-head"><h2>${esc(category)}</h2><span class="things-category-count">${matches.length} ${matches.length===1?'item':'items'}</span></div>${groupsFor(matches)||'<div class="things-empty">Nothing here yet.</div>'}</section>`}).join('');
+  return `<div class="things-heading"><div><h1>Things to buy</h1><p>Organize your shopping list by category and priority.</p></div><button type="button" class="btn" onclick="openThingModal()">${ICONS.plus}<span>Add item</span></button></div><div class="things-summary"><span>${open.length} to buy</span><span>${done.length} bought</span></div>${open.length?categoryHTML(open):'<div class="things-empty">Your list is empty. Add something you want to buy.</div>'}${done.length?`<section class="things-group things-done"><h2>Bought <span>· ${done.length}</span></h2>${categoryHTML(done)}</section>`:''}`;
 }
+function thingPriority(item){return item.importance==='low'||item.importance==='whenever'?'whenever':'important';}
 function openThingModal(id=''){
   const item=state.things.find(row=>row.id===id);
-  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-link">Product link <span>(optional)</span></label><input id="thing-link" type="url" maxlength="2000" value="${esc(item?.link||'')}" placeholder="https://…"></div><div class="field"><label for="thing-importance">Importance</label><select id="thing-importance"><option value="high" ${item?.importance==='high'?'selected':''}>Most important</option><option value="medium" ${!item||item.importance==='medium'?'selected':''}>Important</option><option value="low" ${item?.importance==='low'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
+  const categories=['Skincare','Bodycare','Makeup','Clothes','Shoes','Accessories','Electronics','Home','Other'];
+  const category=item?.category||'Other';
+  if(!categories.includes(category))categories.splice(-1,0,category);
+  openModal(`<div class="modal-head"><h3>${item?'Edit item':'Add to Things Track'}</h3><button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button></div><form onsubmit="saveThing(event,'${esc(id)}')"><div class="field"><label for="thing-name">What do you want to buy?</label><input id="thing-name" type="text" maxlength="100" value="${esc(item?.name||'')}" placeholder="e.g. New headphones" required autofocus></div><div class="field"><label for="thing-category">Category</label><select id="thing-category">${categories.map(value=>`<option value="${esc(value)}" ${category===value?'selected':''}>${esc(value)}</option>`).join('')}</select></div><div class="field"><label for="thing-link">Product link <span>(optional)</span></label><input id="thing-link" type="url" maxlength="2000" value="${esc(item?.link||'')}" placeholder="https://…"></div><div class="field"><label for="thing-importance">Priority</label><select id="thing-importance"><option value="important" ${thingPriority(item||{})==='important'?'selected':''}>Important</option><option value="whenever" ${item&&thingPriority(item)==='whenever'?'selected':''}>Whenever</option></select></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save changes':'Add item'}</button></div></form>`);
   setTimeout(()=>document.getElementById('thing-name')?.focus(),30);
 }
 function saveThing(event,id){
   event.preventDefault();
   const name=document.getElementById('thing-name')?.value.trim();
   if(!name)return;
-  const importance=document.getElementById('thing-importance')?.value||'medium';
+  const importance=document.getElementById('thing-importance')?.value||'important';
+  const category=document.getElementById('thing-category')?.value||'Other';
   const rawLink=document.getElementById('thing-link')?.value.trim()||'';
   let link='';
   if(rawLink){try{const parsed=new URL(rawLink);if(parsed.protocol==='http:'||parsed.protocol==='https:')link=parsed.href;}catch{}}
   if(rawLink&&!link){document.getElementById('thing-link')?.setCustomValidity('Enter a valid http or https link.');document.getElementById('thing-link')?.reportValidity();return;}
   const existing=state.things.find(item=>item.id===id);
-  if(existing)Object.assign(existing,{name,importance,link});
-  else state.things.push({id:uid(),name,importance,link,done:false,createdAt:new Date().toISOString()});
+  if(existing)Object.assign(existing,{name,category,importance,link});
+  else state.things.push({id:uid(),name,category,importance,link,done:false,createdAt:new Date().toISOString()});
   saveKey('things',state.things);closeModal();render();
 }
 function toggleThing(id,done){
