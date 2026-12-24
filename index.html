@@ -219,6 +219,88 @@ a{color:inherit;}
 .thing-category-add{display:flex;gap:8px;margin-top:13px;}
 .thing-category-add input{min-width:0;flex:1;}
 .thing-category-add .btn{flex:none;}
+.collab-app{min-height:100dvh;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 34rem),var(--bg);color:var(--ink);}
+.collab-app .things-app-header{position:sticky;top:0;z-index:30;}
+.collab-main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:38px 0 68px;}
+.collab-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;}
+.collab-heading h1{font-size:clamp(30px,5vw,38px);letter-spacing:-.03em;}
+.collab-heading p{margin:6px 0 0;color:var(--ink-soft);font-size:13px;line-height:1.5;}
+.collab-heading .btn{min-height:42px;white-space:nowrap;}
+.collab-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 11px;}
+.collab-section-head h2{font:600 17px 'Fraunces',serif;}
+.collab-section-head small{color:var(--ink-faint);font-size:10px;}
+.collab-account-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.collab-account-card{min-width:0;padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:0 3px 11px rgba(61,31,18,.035);cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;}
+button.collab-account-card{text-align:left;color:var(--ink);font:inherit;}
+.collab-account-card:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--primary) 35%,var(--border));box-shadow:0 7px 17px rgba(61,31,18,.07);}
+.collab-account-card.active{border-color:var(--primary);background:color-mix(in srgb,var(--primary-tint) 38%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 9%,transparent);}
+.collab-account-top{display:flex;align-items:center;gap:9px;min-width:0;}
+.collab-account-avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--primary-tint);color:var(--primary);font-weight:750;}
+.collab-account-copy{flex:1;min-width:0;}
+.collab-account-copy strong,.collab-account-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.collab-account-copy strong{font-size:12px;}
+.collab-account-copy small{margin-top:3px;color:var(--ink-faint);font-size:10px;}
+.collab-account-actions{display:flex;gap:3px;}
+.collab-account-actions button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink-faint);}
+.collab-account-actions button:hover{background:var(--surface);color:var(--primary);}
+.collab-account-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;padding-top:9px;border-top:1px solid var(--border);color:var(--ink-faint);font-size:10px;}
+.collab-account-foot strong{color:var(--primary);font-size:10px;}
+.collab-filter-all{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 11px;padding:11px 13px;border:1px solid var(--border);border-radius:13px;background:var(--surface);}
+.collab-filter-all strong{font-size:12px;}
+.collab-filter-all small{color:var(--ink-faint);font-size:10px;}
+.collab-list{display:grid;gap:11px;}
+.collab-card{padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:0 5px 16px rgba(61,31,18,.035);}
+.collab-card-head{display:flex;align-items:flex-start;gap:10px;}
+.collab-card-title{flex:1;min-width:0;}
+.collab-card-title h3{font:600 19px 'Fraunces',serif;overflow-wrap:anywhere;}
+.collab-card-title p{margin:4px 0 0;color:var(--ink-faint);font-size:10.5px;}
+.collab-payment-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 9px;border-radius:999px;background:var(--expense-tint);color:var(--expense);font-size:9px;font-weight:700;}
+.collab-payment-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+.collab-payment-badge.is-paid{background:var(--income-tint);color:var(--income);}
+.collab-card.is-complete{border-color:color-mix(in srgb,var(--income) 33%,var(--border));background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--income-tint) 24%,var(--surface)));}
+.collab-mark-paid{min-height:35px;justify-content:center;padding:7px 11px;border-radius:10px;background:var(--income);color:#fff;font-size:10px;font-weight:700;}
+.collab-mark-paid:hover{background:color-mix(in srgb,var(--income) 82%,black);}
+.collab-card-actions{display:flex;gap:3px;}
+.collab-card-actions button{width:30px;height:30px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink-faint);}
+.collab-card-actions button:hover{background:var(--primary-tint);color:var(--primary);}
+.collab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px;}
+.collab-stat{min-width:0;padding:9px 10px;border-radius:11px;background:var(--bg);}
+.collab-stat small{display:block;color:var(--ink-faint);font-size:9px;}
+.collab-stat strong{display:block;margin-top:3px;font:600 12px system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.collab-progress-head{display:flex;justify-content:space-between;gap:10px;margin:13px 0 6px;color:var(--ink-soft);font-size:10px;}
+.collab-progress-head strong{color:var(--primary);}
+.collab-progress{height:7px;overflow:hidden;border-radius:99px;background:var(--primary-tint);}
+.collab-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),var(--gold));transition:width .2s ease;}
+.collab-video-list{display:grid;gap:6px;margin-top:11px;}
+.collab-video-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px 9px;border:1px solid var(--border);border-radius:10px;background:var(--bg);}
+.collab-video-row span{color:var(--ink-soft);font-size:10px;font-weight:600;}
+.collab-video-row select{width:auto;min-width:116px;min-height:32px;padding:5px 25px 5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:10px;}
+.collab-platforms,.collab-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px;}
+.collab-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink-soft);font-size:9px;font-weight:600;text-decoration:none;}
+a.collab-chip:hover{border-color:var(--primary);color:var(--primary);}
+.collab-card-foot{display:grid;gap:7px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border);}
+.collab-contact-line{display:flex;flex-wrap:wrap;gap:8px 13px;color:var(--ink-soft);font-size:10px;}
+.collab-contact-line a{color:var(--primary);text-decoration:none;overflow-wrap:anywhere;}
+.collab-contact-line a:hover{text-decoration:underline;}
+.collab-empty{padding:27px 16px;border:1px dashed var(--border);border-radius:15px;background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink-soft);font-size:12px;text-align:center;}
+.collab-modal{width:min(100%,560px);padding:21px;border-radius:21px;max-height:min(90dvh,850px);}
+.collab-modal .collab-form-scroll{max-height:calc(90dvh - 125px);overflow:auto;padding:1px 3px 5px 1px;}
+.collab-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 11px;}
+.collab-form-grid .field{min-width:0;}
+.collab-form-full{grid-column:1/-1;}
+.collab-form-section{margin:4px 0 12px;padding:11px;border:1px solid var(--border);border-radius:13px;background:var(--bg);}
+.collab-form-section>strong{display:block;margin-bottom:8px;font-size:11px;}
+.collab-form-hint{display:block;margin-top:5px;color:var(--ink-faint);font-size:9.5px;line-height:1.4;}
+.collab-crosspost-options{display:flex;flex-wrap:wrap;gap:6px;}
+.collab-crosspost-option{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink-soft);font-size:10px;}
+.collab-crosspost-option input{width:14px;height:14px;margin:0;accent-color:var(--primary);}
+.collab-modal-link-list{display:grid;gap:7px;}
+.collab-modal-link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 34px;align-items:end;gap:7px;padding:8px;border:1px solid var(--border);border-radius:11px;background:var(--surface);}
+.collab-modal-link-row .field{min-width:0;margin:0;}
+.collab-modal-link-row .field label{font-size:9px;}
+.collab-link-remove{width:34px;height:40px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink-faint);}
+.collab-link-add{margin-top:8px;}
+@media(max-width:600px){.collab-main{width:calc(100% - 28px);padding:27px 0 48px;}.collab-heading{align-items:flex-start;gap:9px;}.collab-heading h1{font-size:29px;}.collab-heading p{font-size:11px;}.collab-heading>.btn{min-height:37px;padding:8px 10px;font-size:10px;white-space:normal;}.collab-account-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}.collab-account-card{padding:10px;border-radius:13px;}.collab-account-actions button{width:25px;height:25px;}.collab-stats{gap:5px;}.collab-stat{padding:8px;}.collab-stat small{font-size:8px;}.collab-stat strong{font-size:10px;}.collab-card{padding:12px;border-radius:15px;}.collab-card-title h3{font-size:17px;}.collab-form-grid{grid-template-columns:minmax(0,1fr);}.collab-form-full{grid-column:auto;}.collab-modal{padding:17px;border-radius:18px;}.collab-modal .collab-form-scroll{max-height:calc(88dvh - 115px);}.collab-modal-link-row{grid-template-columns:minmax(0,1fr) 34px;}.collab-modal-link-row .field:nth-child(2){grid-column:1;}.collab-link-remove{grid-column:2;grid-row:1/3;}}
 .budget-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-bottom:20px;padding:20px;border-radius:18px;background:var(--primary);color:#fff;}
 .budget-overview-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.76;}
 .budget-overview-amount{margin-top:6px;font:600 27px 'Fraunces',serif;}
@@ -1668,9 +1750,9 @@ const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Satur
 const DEFAULT_THING_CATEGORIES=['Skincare','Bodycare','Makeup','Clothes','Shoes','Accessories','Electronics','Home','Other'];
 
 let state = {
-  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [], thingCategories:[...DEFAULT_THING_CATEGORIES], budgets: [],
+  wallets: [], categories: [], transactions: [], goals: [], atomeLoans: [], things: [], thingCategories:[...DEFAULT_THING_CATEGORIES], creatorAccounts:[], collaborations:[], budgets: [],
   tab: 'dashboard', activeWallet: 'all', loaded: false,
-  appPage: localStorage.getItem('ledger_app_page') === 'things' ? 'things' : 'money',
+  appPage: ['money','things','collabs'].includes(localStorage.getItem('ledger_app_page')) ? localStorage.getItem('ledger_app_page') : 'money',
   filters: { wallet:'all', category:'all', type:'all', q:'' },
   theme: ['maroon-cream','pink','yellowbrown'].includes(localStorage.getItem('ledger_theme')) ? localStorage.getItem('ledger_theme') : 'maroon-cream',
   darkMode: localStorage.getItem('ledger_dark_mode') === 'true',
@@ -1721,6 +1803,8 @@ async function loadUserData(){
   state.transactions = data.transactions ?? [];
   state.atomeLoans = Array.isArray(data.atomeLoans) ? data.atomeLoans : [];
   state.things = Array.isArray(data.things) ? data.things : [];
+  state.creatorAccounts=Array.isArray(data.creatorAccounts)?data.creatorAccounts:[];
+  state.collaborations=Array.isArray(data.collaborations)?data.collaborations:[];
   const hadThingCategories=Array.isArray(data.thingCategories);
   state.thingCategories=hadThingCategories?data.thingCategories.filter(category=>typeof category==='string'&&category.trim()):[...DEFAULT_THING_CATEGORIES];
   if(!state.thingCategories.some(category=>category.toLowerCase()==='other'))state.thingCategories.push('Other');
@@ -2092,7 +2176,7 @@ function appLogoMarkup(){
   return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 10.5c4-2 7.5-1.6 10.5.6v14c-3-2.2-6.5-2.6-10.5-.6zM16 11.1c3-2.2 6.5-2.6 10.5-.6v14c-4-2-7.5-1.6-10.5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14v6m3-5v6m8-6v6m3-7v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="23.5" cy="8" r="5.2" fill="#F5D79B" stroke="var(--primary)" stroke-width="1.4"/><path d="M24.7 6.4c-.4-.5-.9-.7-1.5-.7-1.3 0-2.1.9-2.1 2.2s.8 2.2 2.1 2.2c.6 0 1.1-.2 1.5-.7m-3.9-1.5h3.4m-3.4 1h3.4" fill="none" stroke="#5B0A0A" stroke-width=".8" stroke-linecap="round"/></svg>`;
 }
 function appSwitcherHTML(){
-  return `<div class="app-switcher"><button type="button" class="brand-mark app-switcher-trigger" aria-label="Switch app" aria-haspopup="menu" aria-expanded="false" onclick="toggleAppSwitcher(this)">${appLogoMarkup()}</button><div class="app-switcher-menu" role="menu" hidden><button type="button" role="menuitem" aria-current="${state.appPage==='money'?'page':'false'}" onclick="setAppPage('money')"><strong>Money Tracker</strong><small>Trix Track</small></button><button type="button" role="menuitem" aria-current="${state.appPage==='things'?'page':'false'}" onclick="setAppPage('things')"><strong>Things to buy</strong><small>Things Track</small></button></div></div>`;
+  return `<div class="app-switcher"><button type="button" class="brand-mark app-switcher-trigger" aria-label="Switch app" aria-haspopup="menu" aria-expanded="false" onclick="toggleAppSwitcher(this)">${appLogoMarkup()}</button><div class="app-switcher-menu" role="menu" hidden><button type="button" role="menuitem" aria-current="${state.appPage==='money'?'page':'false'}" onclick="setAppPage('money')"><strong>Money Tracker</strong><small>Trix Track</small></button><button type="button" role="menuitem" aria-current="${state.appPage==='things'?'page':'false'}" onclick="setAppPage('things')"><strong>Things to buy</strong><small>Things Track</small></button><button type="button" role="menuitem" aria-current="${state.appPage==='collabs'?'page':'false'}" onclick="setAppPage('collabs')"><strong>Creator collaborations</strong><small>Collab Track</small></button></div></div>`;
 }
 function toggleAppSwitcher(trigger){
   const menu=trigger?.closest('.app-switcher')?.querySelector('.app-switcher-menu');
@@ -2102,7 +2186,7 @@ function toggleAppSwitcher(trigger){
   if(menu){menu.hidden=!shouldOpen;trigger.setAttribute('aria-expanded',String(shouldOpen));}
 }
 function setAppPage(page){
-  if(!['money','things'].includes(page))return;
+  if(!['money','things','collabs'].includes(page))return;
   state.appPage=page;
   localStorage.setItem('ledger_app_page',page);
   render();
@@ -2183,6 +2267,11 @@ function render(){
   }
   if(state.appPage==='things'){
     appEl.innerHTML=renderThingsApp();
+    categoriesEntering=false;
+    return;
+  }
+  if(state.appPage==='collabs'){
+    appEl.innerHTML=renderCollabApp();
     categoriesEntering=false;
     return;
   }
@@ -2344,6 +2433,87 @@ function deleteThing(id){
   state.things=state.things.filter(item=>item.id!==id);saveKey('things',state.things);render();
 }
 window.openThingModal=openThingModal;window.saveThing=saveThing;window.toggleThing=toggleThing;window.deleteThing=deleteThing;
+
+let activeCollabAccountFilter='all';
+const COLLAB_VIDEO_STATUSES=[['to_edit','To edit'],['editing','Editing'],['edited','Edited'],['to_post','To post'],['posted','Posted / uploaded']];
+function collabStatusLabel(status){return COLLAB_VIDEO_STATUSES.find(([value])=>value===status)?.[1]||'To edit';}
+function collabLinks(item){return (Array.isArray(item.links)?item.links:[]).flatMap(link=>{if(!link||typeof link.url!=='string')return [];try{const url=new URL(link.url);return url.protocol==='http:'||url.protocol==='https:'?[{name:String(link.name||''),url:url.href}]:[];}catch{return [];}});}
+function renderCollabApp(){
+  const accounts=state.creatorAccounts||[],collaborations=state.collaborations||[];
+  const filtered=activeCollabAccountFilter==='all'?collaborations:collaborations.filter(item=>item.accountId===activeCollabAccountFilter);
+  const selected=accounts.find(account=>account.id===activeCollabAccountFilter);
+  const accountCards=accounts.map(account=>{
+    const count=collaborations.filter(item=>item.accountId===account.id).length;
+    return `<article class="collab-account-card ${activeCollabAccountFilter===account.id?'active':''}" onclick="filterCollabs('${esc(account.id)}')"><div class="collab-account-top"><span class="collab-account-avatar">${esc((account.name||account.handle||'T').trim().slice(0,1).toUpperCase())}</span><span class="collab-account-copy"><strong>${esc(account.name)}</strong><small>${account.url?`<a href="${esc(account.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open profile ↗</a>`:account.handle?`@${esc(account.handle.replace(/^@/,''))}`:'TikTok account'}</small></span><span class="collab-account-actions"><button type="button" aria-label="Edit ${esc(account.name)}" title="Edit account" onclick="event.stopPropagation();openCreatorAccountModal('${esc(account.id)}')">${ICONS.edit}</button></span></div><div class="collab-account-foot"><span>${count} ${count===1?'collaboration':'collaborations'}</span><button type="button" class="link" onclick="event.stopPropagation();openCollaborationModal('', '${esc(account.id)}')">＋ Add collab</button></div></article>`;
+  }).join('');
+  const active=filtered.filter(item=>item.paymentStatus!=='paid'&&!item.done),completed=filtered.filter(item=>item.paymentStatus==='paid'||item.done);
+  const collabCards=active.map(renderCollaborationCard).join(''),completedCards=completed.map(renderCollaborationCard).join('');
+  return `<div class="collab-app"><header class="things-app-header"><div class="things-brand">${appSwitcherHTML()}<span class="brand-name">Collab Track</span></div><button type="button" class="things-settings" aria-label="Open settings" title="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.72l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.43-1.15 1.7 1.7 0 0 0-1.22.36l-.07.06-.07-.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.72-1.76l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.43 1.7 1.7 0 0 0-.36-1.22l-.06-.07 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76-.72l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.43 1.15l.05-.07 2.94 1.7-.02.08a1.7 1.7 0 0 0 .72 1.76l.07.05v3.4l-.08.03a1.7 1.7 0 0 0-1.15 1.43z"/></svg></button></header><main class="collab-main"><div class="collab-heading"><div><h1>Creator collaborations</h1><p>Keep track of brand deals, content deadlines, and deliverables.</p></div><button type="button" class="btn" onclick="${accounts.length?`openCollaborationModal('', '${esc(selected?.id||accounts[0].id)}')`:'openCreatorAccountModal()'}">${ICONS.plus}<span>${accounts.length?'Add collaboration':'Add account'}</span></button></div><div class="collab-section-head"><h2>Your TikTok accounts</h2><button type="button" class="link" onclick="openCreatorAccountModal()">＋ Add account</button></div>${accounts.length?`<div class="collab-account-list"><button type="button" class="collab-account-card ${activeCollabAccountFilter==='all'?'active':''}" onclick="filterCollabs('all')"><div class="collab-account-top"><span class="collab-account-avatar">✦</span><span class="collab-account-copy"><strong>All accounts</strong><small>View every collaboration</small></span></div><div class="collab-account-foot"><span>${collaborations.length} total collaborations</span></div></button>${accountCards}</div>`:'<div class="collab-empty">Add your TikTok accounts to start organizing brand collaborations.</div>'}<div class="collab-section-head"><h2>${selected?esc(selected.name):'Active collaborations'}</h2><small>${active.length} awaiting payment</small></div>${collabCards?`<div class="collab-list">${collabCards}</div>`:`<div class="collab-empty">${accounts.length?'No active collaborations. Add a brand deal or review the completed list below.':'Add an account, then record your first brand collaboration.'}</div>`}${completedCards?`<div class="collab-section-head"><h2>Completed · Paid</h2><small>${completed.length} ${completed.length===1?'collaboration':'collaborations'}</small></div><div class="collab-list">${completedCards}</div>`:''}</main></div>`;
+}
+function filterCollabs(accountId){activeCollabAccountFilter=accountId;render();}
+function renderCollaborationCard(item){
+  const account=state.creatorAccounts.find(row=>row.id===item.accountId),videos=Array.isArray(item.videos)?item.videos:[],posted=videos.filter(video=>video.status==='posted').length;
+  const links=collabLinks(item),contact=item.contact||{};
+  const platforms=Array.isArray(item.crossposts)?item.crossposts:[];
+  const phone=String(contact.viberNumber||'').trim(),phoneLink=phone.replace(/[^+\d]/g,'');
+  const contactHTML=[contact.viberName?`<span>Viber: ${esc(contact.viberName)}</span>`:'',phone?`<a href="viber://chat?number=${encodeURIComponent(phoneLink)}">Viber ${esc(phone)}</a>`:'',contact.email?`<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`:''].filter(Boolean).join('');
+  const paid=item.paymentStatus==='paid'||item.done;
+  return `<article class="collab-card ${paid?'is-complete':''}"><div class="collab-card-head"><div class="collab-card-title"><h3>${esc(item.brand)}</h3><p>${esc(item.campaign||'Brand collaboration')}${account?` · ${esc(account.name)}`:' · Unassigned account'}${item.deadline?` · Due ${esc(item.deadline)}`:''}</p><span class="collab-payment-badge ${paid?'is-paid':''}">${paid?'Paid · Done':'Awaiting payment'}</span></div><div class="collab-card-actions"><button type="button" aria-label="Edit ${esc(item.brand)} collaboration" title="Edit collaboration" onclick="openCollaborationModal('${esc(item.id)}')">${ICONS.edit}</button><button type="button" aria-label="Delete ${esc(item.brand)} collaboration" title="Delete collaboration" onclick="deleteCollaboration('${esc(item.id)}')">${ICONS.trash}</button></div></div><div class="collab-stats"><div class="collab-stat"><small>Talent fee</small><strong>${fmt(Number(item.talentFee)||0)}</strong></div><div class="collab-stat"><small>Videos</small><strong>${videos.length} to provide</strong></div><div class="collab-stat"><small>Posted / uploaded</small><strong>${posted} of ${videos.length}</strong></div></div><div class="collab-progress-head"><span>Posted / uploaded</span><strong>${videos.length?Math.round(posted/videos.length*100):0}%</strong></div><div class="collab-progress"><span style="width:${videos.length?Math.round(posted/videos.length*100):0}%"></span></div><div class="collab-video-list">${videos.map((video,index)=>`<div class="collab-video-row"><span>Video ${index+1}</span><select aria-label="Status for video ${index+1}" onchange="updateCollabVideoStatus('${esc(item.id)}',${index},this.value)">${COLLAB_VIDEO_STATUSES.map(([value,label])=>`<option value="${value}" ${video.status===value?'selected':''}>${label}</option>`).join('')}</select></div>`).join('')}</div>${platforms.length?`<div class="collab-platforms">${platforms.map(platform=>`<span class="collab-chip">Cross-post · ${esc(platform)}</span>`).join('')}</div>`:''}${links.length?`<div class="collab-links">${links.map((link,index)=>`<a class="collab-chip" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(link.name||`Reference ${index+1}`)}</a>`).join('')}</div>`:''}${contactHTML||!paid?`<div class="collab-card-foot">${contactHTML?`<div class="collab-contact-line">${contactHTML}</div>`:''}${!paid?`<button type="button" class="btn collab-mark-paid" onclick="markCollaborationPaid('${esc(item.id)}')">Mark as paid · Complete</button>`:''}</div>`:''}</article>`;
+}
+function openCreatorAccountModal(id=''){
+  const account=state.creatorAccounts.find(item=>item.id===id);
+  openModal(`<div class="modal-head"><h3>${account?'Edit TikTok account':'Add TikTok account'}</h3><button type="button" class="modal-close" aria-label="Close account form" onclick="closeModal()">&times;</button></div><form id="creator-account-form"><div class="field"><label for="creator-account-name">Account name</label><input id="creator-account-name" type="text" maxlength="50" value="${esc(account?.name||'')}" placeholder="e.g. Main creator account" required></div><div class="field"><label for="creator-account-handle">TikTok username <span>(optional)</span></label><input id="creator-account-handle" type="text" maxlength="40" value="${esc(account?.handle||'')}" placeholder="@yourusername"></div><div class="field"><label for="creator-account-url">Profile link <span>(optional)</span></label><input id="creator-account-url" type="url" maxlength="2000" value="${esc(account?.url||'')}" placeholder="https://www.tiktok.com/@…"></div><div class="modal-actions">${account?`<button type="button" class="btn secondary" onclick="deleteCreatorAccount('${esc(id)}')">Remove account</button>`:''}<button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${account?'Save account':'Add account'}</button></div></form>`);
+  const modal=document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal');modal?.classList.add('collab-modal');
+  document.getElementById('creator-account-form').onsubmit=event=>saveCreatorAccount(event,id);
+}
+function saveCreatorAccount(event,id){
+  event.preventDefault();const name=document.getElementById('creator-account-name').value.trim(),handle=document.getElementById('creator-account-handle').value.trim().replace(/^@/,''),url=document.getElementById('creator-account-url').value.trim();
+  if(!name)return;let safeUrl='';if(url){try{const parsed=new URL(url);if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')throw new Error();safeUrl=parsed.href;}catch{alert('Enter a valid TikTok profile link.');return;}}
+  const account=state.creatorAccounts.find(item=>item.id===id);if(account)Object.assign(account,{name,handle,url:safeUrl});else{const created={id:uid(),name,handle,url:safeUrl};state.creatorAccounts.push(created);activeCollabAccountFilter=created.id;}
+  saveKey('creatorAccounts',state.creatorAccounts);closeModal();render();
+}
+function deleteCreatorAccount(id){
+  const account=state.creatorAccounts.find(item=>item.id===id);if(!account)return;
+  if(!confirm(`Remove ${account.name}? Its collaborations will stay saved as unassigned.`))return;
+  state.collaborations.forEach(item=>{if(item.accountId===id)item.accountId='';});state.creatorAccounts=state.creatorAccounts.filter(item=>item.id!==id);if(activeCollabAccountFilter===id)activeCollabAccountFilter='all';
+  saveKey('creatorAccounts',state.creatorAccounts);saveKey('collaborations',state.collaborations);closeModal();render();
+}
+function collaborationLinkRow(link={}){return `<div class="collab-modal-link-row"><div class="field"><label>Link name <span>(optional)</span></label><input class="collab-link-name" maxlength="60" value="${esc(link.name||'')}" placeholder="Brand brief"></div><div class="field"><label>URL</label><input class="collab-link-url" type="url" maxlength="2000" value="${esc(link.url||'')}" placeholder="https://…"></div><button class="collab-link-remove" type="button" aria-label="Remove link" onclick="this.closest('.collab-modal-link-row').remove()">${ICONS.trash}</button></div>`;}
+function addCollabLinkRow(){document.getElementById('collab-links-editor')?.insertAdjacentHTML('beforeend',collaborationLinkRow());}
+function openCollaborationModal(id='',accountId=''){
+  if(!state.creatorAccounts.length){openCreatorAccountModal();return;}
+  const item=state.collaborations.find(row=>row.id===id),contact=item?.contact||{},videos=Array.isArray(item?.videos)?item.videos:[],links=collabLinks(item||{});
+  const selectedAccount=item?.accountId||accountId||activeCollabAccountFilter!=='all'&&activeCollabAccountFilter||state.creatorAccounts[0].id;
+  const accountOptions=state.creatorAccounts.map(account=>`<option value="${esc(account.id)}" ${account.id===selectedAccount?'selected':''}>${esc(account.name)}${account.handle?` · @${esc(account.handle)}`:''}</option>`).join('');
+  const crossposts=['Instagram Reels','YouTube Shorts','Facebook Reels'];
+  openModal(`<div class="modal-head"><h3>${item?'Edit collaboration':'New collaboration'}</h3><button type="button" class="modal-close" aria-label="Close collaboration form" onclick="closeModal()">&times;</button></div><form id="collaboration-form"><div class="collab-form-scroll"><div class="collab-form-grid"><div class="field"><label for="collab-account">Creator account</label><select id="collab-account">${accountOptions}</select></div><div class="field"><label for="collab-brand">Brand</label><input id="collab-brand" maxlength="80" value="${esc(item?.brand||'')}" placeholder="Brand name" required></div><div class="field"><label for="collab-campaign">Campaign / product <span>(optional)</span></label><input id="collab-campaign" maxlength="100" value="${esc(item?.campaign||'')}" placeholder="Product or campaign name"></div><div class="field"><label for="collab-deadline">Deadline <span>(optional)</span></label><input id="collab-deadline" type="date" value="${esc(item?.deadline||'')}"></div><div class="field"><label for="collab-video-count">Videos to provide</label><input id="collab-video-count" type="number" min="1" max="100" step="1" value="${videos.length||1}" required></div><div class="field"><label for="collab-talent-fee">Talent fee (₱)</label><input id="collab-talent-fee" type="number" min="0" step="0.01" value="${Number(item?.talentFee||0).toFixed(2)}" required></div><div class="field"><label for="collab-payment-status">Payment status</label><select id="collab-payment-status"><option value="awaiting_payment" ${item?.paymentStatus==='paid'?'':'selected'}>Awaiting payment</option><option value="paid" ${item?.paymentStatus==='paid'?'selected':''}>Paid · mark done</option></select></div><div class="collab-form-section collab-form-full"><strong>Cross-post to</strong><div class="collab-crosspost-options">${crossposts.map(platform=>`<label class="collab-crosspost-option"><input type="checkbox" name="collab-crosspost" value="${platform}" ${item?.crossposts?.includes(platform)?'checked':''}>${platform}</label>`).join('')}</div><div class="field" style="margin:9px 0 0"><label for="collab-other-platforms">Other platforms <span>(optional, comma separated)</span></label><input id="collab-other-platforms" type="text" value="${esc((item?.crossposts||[]).filter(platform=>!crossposts.includes(platform)).join(', '))}" placeholder="e.g. Lemon8, Pinterest"></div></div><div class="collab-form-section collab-form-full"><strong>Brand contact</strong><div class="collab-form-grid"><div class="field"><label for="collab-viber-name">Viber name <span>(optional)</span></label><input id="collab-viber-name" maxlength="80" value="${esc(contact.viberName||'')}" placeholder="Contact name"></div><div class="field"><label for="collab-viber-number">Viber number <span>(optional)</span></label><input id="collab-viber-number" type="tel" maxlength="30" value="${esc(contact.viberNumber||'')}" placeholder="+63…"></div><div class="field collab-form-full"><label for="collab-email">Email <span>(optional)</span></label><input id="collab-email" type="email" maxlength="160" value="${esc(contact.email||'')}" placeholder="brand@example.com"></div></div><small class="collab-form-hint">Viber numbers open in Viber when it is installed. Email opens your mail app.</small></div><div class="collab-form-section collab-form-full"><strong>Reference and briefing links</strong><div id="collab-links-editor" class="collab-modal-link-list">${(links.length?links:[{name:'',url:''}]).map(link=>collaborationLinkRow(link)).join('')}</div><button type="button" class="btn secondary collab-link-add" onclick="addCollabLinkRow()">${ICONS.plus}<span>Add another link</span></button></div></div></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn">${item?'Save collaboration':'Add collaboration'}</button></div></form>`);
+  const modal=document.querySelectorAll('.overlay').item(document.querySelectorAll('.overlay').length-1)?.querySelector('.modal');modal?.classList.add('collab-modal');
+  document.getElementById('collaboration-form').onsubmit=event=>saveCollaboration(event,id,videos);
+}
+function saveCollaboration(event,id,previousVideos=[]){
+  event.preventDefault();const accountId=document.getElementById('collab-account').value,brand=document.getElementById('collab-brand').value.trim(),campaign=document.getElementById('collab-campaign').value.trim(),deadline=document.getElementById('collab-deadline').value,videoCount=Number(document.getElementById('collab-video-count').value),talentFee=Number(document.getElementById('collab-talent-fee').value);
+  if(!brand||!accountId||!Number.isInteger(videoCount)||videoCount<1||videoCount>100||!Number.isFinite(talentFee)||talentFee<0){alert('Enter a brand, account, valid video count, and talent fee.');return;}
+  const paymentStatus=document.getElementById('collab-payment-status').value;
+  const links=[];for(const row of document.querySelectorAll('#collab-links-editor .collab-modal-link-row')){const name=row.querySelector('.collab-link-name')?.value.trim()||'',raw=row.querySelector('.collab-link-url')?.value.trim()||'';if(!raw&&!name)continue;if(!raw){alert('Add a URL or remove the empty link row.');return;}try{const parsed=new URL(raw);if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')throw new Error();links.push({name,url:parsed.href});}catch{row.querySelector('.collab-link-url')?.reportValidity();return;}}
+  const platforms=[...document.querySelectorAll('input[name="collab-crosspost"]:checked')].map(input=>input.value),other=document.getElementById('collab-other-platforms').value.split(',').map(value=>value.trim()).filter(Boolean);other.forEach(platform=>{if(!platforms.some(current=>current.toLowerCase()===platform.toLowerCase()))platforms.push(platform);});
+  const videos=Array.from({length:videoCount},(_,index)=>previousVideos[index]||{status:'to_edit'});
+  const existing=state.collaborations.find(row=>row.id===id),paidAt=paymentStatus==='paid'?(existing?.paidAt||new Date().toISOString()):null;
+  const item={accountId,brand,campaign,deadline,talentFee,videoCount,videos,crossposts:platforms,links,contact:{viberName:document.getElementById('collab-viber-name').value.trim(),viberNumber:document.getElementById('collab-viber-number').value.trim(),email:document.getElementById('collab-email').value.trim()},paymentStatus,done:paymentStatus==='paid',paidAt};
+  if(existing)Object.assign(existing,item);else state.collaborations.unshift({id:uid(),createdAt:new Date().toISOString(),...item});
+  activeCollabAccountFilter=accountId;saveKey('collaborations',state.collaborations);closeModal();render();
+}
+function updateCollabVideoStatus(id,index,status){
+  const item=state.collaborations.find(row=>row.id===id);if(!item||!COLLAB_VIDEO_STATUSES.some(([value])=>value===status))return;
+  if(!Array.isArray(item.videos))item.videos=[];if(!item.videos[index])item.videos[index]={status};else item.videos[index].status=status;
+  item.videoCount=item.videos.length;saveKey('collaborations',state.collaborations);render();
+}
+function markCollaborationPaid(id){
+  const item=state.collaborations.find(row=>row.id===id);if(!item||item.paymentStatus==='paid')return;
+  if(!confirm(`Mark ${item.brand} as paid and move it to Completed?`))return;
+  item.paymentStatus='paid';item.done=true;item.paidAt=new Date().toISOString();saveKey('collaborations',state.collaborations);render();
+}
+function deleteCollaboration(id){const item=state.collaborations.find(row=>row.id===id);if(!item||!confirm(`Delete the ${item.brand} collaboration?`))return;state.collaborations=state.collaborations.filter(row=>row.id!==id);saveKey('collaborations',state.collaborations);render();}
+window.filterCollabs=filterCollabs;window.openCreatorAccountModal=openCreatorAccountModal;window.openCollaborationModal=openCollaborationModal;window.updateCollabVideoStatus=updateCollabVideoStatus;window.markCollaborationPaid=markCollaborationPaid;window.deleteCollaboration=deleteCollaboration;window.deleteCreatorAccount=deleteCreatorAccount;
 
 function pageContent(){
   switch(state.tab){
