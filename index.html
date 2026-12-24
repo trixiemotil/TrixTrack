@@ -222,23 +222,32 @@ a{color:inherit;}
 .collab-app{min-height:100dvh;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 34rem),var(--bg);color:var(--ink);}
 .collab-app .things-app-header{position:sticky;top:0;z-index:30;}
 .collab-main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:38px 0 68px;}
-.collab-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;}
+.collab-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;padding:20px 22px;border:1px solid color-mix(in srgb,var(--primary) 12%,var(--border));border-radius:21px;background:linear-gradient(125deg,color-mix(in srgb,var(--primary-tint) 42%,var(--surface)),var(--surface) 72%);box-shadow:0 6px 20px rgba(61,31,18,.035);}
 .collab-heading h1{font-size:clamp(30px,5vw,38px);letter-spacing:-.03em;}
 .collab-heading p{margin:6px 0 0;color:var(--ink-soft);font-size:13px;line-height:1.5;}
 .collab-heading .btn{display:none;}
+.collab-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 25px;}
+.collab-summary-card{min-width:0;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:0 3px 10px rgba(61,31,18,.025);}
+.collab-summary-card small{display:block;color:var(--ink-faint);font-size:9px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;}
+.collab-summary-card strong{display:block;margin-top:5px;font:600 17px system-ui,sans-serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.collab-summary-card.awaiting strong{color:var(--expense);}
+.collab-summary-card.paid strong{color:var(--income);}
 .collab-fab{position:fixed;right:max(22px,calc((100vw - 900px)/2));bottom:calc(24px + env(safe-area-inset-bottom));z-index:65;width:60px;height:60px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(145deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 9px 24px color-mix(in srgb,var(--primary) 31%,transparent);transition:transform .17s ease,box-shadow .17s ease;}
 .collab-fab:hover{transform:translateY(-3px);box-shadow:0 13px 28px color-mix(in srgb,var(--primary) 38%,transparent);}
 .collab-fab svg{width:24px;height:24px;stroke-width:2.5;}
 .collab-fab-label{position:absolute;right:70px;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:0 4px 12px rgba(61,31,18,.08);font-size:11px;font-weight:650;white-space:nowrap;opacity:0;transform:translateX(4px);pointer-events:none;transition:opacity .15s ease,transform .15s ease;}
 .collab-fab:hover .collab-fab-label,.collab-fab:focus-visible .collab-fab-label{opacity:1;transform:none;}
-.collab-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 11px;}
-.collab-section-head h2{font:600 17px 'Fraunces',serif;}
+.collab-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:27px 1px 12px;padding:0 2px 9px;border-bottom:1px solid color-mix(in srgb,var(--border) 72%,transparent);}
+.collab-section-head h2{font:600 18px 'Fraunces',serif;}
 .collab-section-head small{color:var(--ink-faint);font-size:10px;}
+.collab-section-head .link{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--primary);font-size:10px;font-weight:700;}
+.collab-section-head .link:hover{border-color:color-mix(in srgb,var(--primary) 38%,var(--border));background:var(--primary-tint);}
 .collab-account-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
 .collab-account-card{min-width:0;padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:0 3px 11px rgba(61,31,18,.035);cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;}
 button.collab-account-card{text-align:left;color:var(--ink);font:inherit;}
 .collab-account-card:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--primary) 35%,var(--border));box-shadow:0 7px 17px rgba(61,31,18,.07);}
 .collab-account-card.active{border-color:var(--primary);background:color-mix(in srgb,var(--primary-tint) 38%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 9%,transparent);}
+.collab-account-card:focus-visible,.collab-card-actions button:focus-visible,.collab-section-head .link:focus-visible,.collab-mark-paid:focus-visible,.collab-fab:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 32%,transparent);outline-offset:2px;}
 .collab-account-top{display:flex;align-items:center;gap:9px;min-width:0;}
 .collab-account-avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--primary-tint);color:var(--primary);font-weight:750;}
 .collab-account-copy{flex:1;min-width:0;}
@@ -254,7 +263,8 @@ button.collab-account-card{text-align:left;color:var(--ink);font:inherit;}
 .collab-filter-all strong{font-size:12px;}
 .collab-filter-all small{color:var(--ink-faint);font-size:10px;}
 .collab-list{display:grid;gap:11px;}
-.collab-card{padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:0 5px 16px rgba(61,31,18,.035);}
+.collab-card{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 5px 16px rgba(61,31,18,.035);transition:border-color .16s ease,box-shadow .16s ease;}
+.collab-card:hover{border-color:color-mix(in srgb,var(--primary) 25%,var(--border));box-shadow:0 8px 22px rgba(61,31,18,.06);}
 .collab-card-head{display:flex;align-items:flex-start;gap:10px;}
 .collab-card-title{flex:1;min-width:0;}
 .collab-card-title h3{font:600 19px 'Fraunces',serif;overflow-wrap:anywhere;}
@@ -266,7 +276,7 @@ button.collab-account-card{text-align:left;color:var(--ink);font:inherit;}
 .collab-mark-paid{min-height:35px;justify-content:center;padding:7px 11px;border-radius:10px;background:var(--income);color:#fff;font-size:10px;font-weight:700;}
 .collab-mark-paid:hover{background:color-mix(in srgb,var(--income) 82%,black);}
 .collab-card-actions{display:flex;gap:3px;}
-.collab-card-actions button{width:30px;height:30px;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink-faint);}
+.collab-card-actions button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink-faint);transition:background .14s ease,color .14s ease,border-color .14s ease;}
 .collab-card-actions button:hover{background:var(--primary-tint);color:var(--primary);}
 .collab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px;}
 .collab-stat{min-width:0;padding:9px 10px;border-radius:11px;background:var(--bg);}
@@ -283,7 +293,9 @@ button.collab-account-card{text-align:left;color:var(--ink);font:inherit;}
 .collab-platforms,.collab-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px;}
 .collab-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink-soft);font-size:9px;font-weight:600;text-decoration:none;}
 a.collab-chip:hover{border-color:var(--primary);color:var(--primary);}
-.collab-card-foot{display:grid;gap:7px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border);}
+.collab-card-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;margin-top:12px;padding-top:11px;border-top:1px solid var(--border);}
+.collab-card-foot .collab-contact-line{grid-column:1;}
+.collab-card-foot .collab-mark-paid{grid-column:2;grid-row:1;}
 .collab-contact-line{display:flex;flex-wrap:wrap;gap:8px 13px;color:var(--ink-soft);font-size:10px;}
 .collab-contact-line a{color:var(--primary);text-decoration:none;overflow-wrap:anywhere;}
 .collab-contact-line a:hover{text-decoration:underline;}
@@ -305,7 +317,7 @@ a.collab-chip:hover{border-color:var(--primary);color:var(--primary);}
 .collab-modal-link-row .field label{font-size:9px;}
 .collab-link-remove{width:34px;height:40px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink-faint);}
 .collab-link-add{margin-top:8px;}
-@media(max-width:600px){.collab-main{width:calc(100% - 28px);padding:27px 0 90px;}.collab-heading{align-items:flex-start;gap:9px;}.collab-heading h1{font-size:29px;}.collab-heading p{font-size:11px;}.collab-account-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}.collab-account-card{padding:10px;border-radius:13px;}.collab-account-actions button{width:25px;height:25px;}.collab-stats{gap:5px;}.collab-stat{padding:8px;}.collab-stat small{font-size:8px;}.collab-stat strong{font-size:10px;}.collab-card{padding:12px;border-radius:15px;}.collab-card-title h3{font-size:17px;}.collab-form-grid{grid-template-columns:minmax(0,1fr);}.collab-form-full{grid-column:auto;}.collab-modal{padding:17px;border-radius:18px;}.collab-modal .collab-form-scroll{max-height:calc(88dvh - 115px);}.collab-modal-link-row{grid-template-columns:minmax(0,1fr) 34px;}.collab-modal-link-row .field:nth-child(2){grid-column:1;}.collab-link-remove{grid-column:2;grid-row:1/3;}.collab-fab{right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;}}
+@media(max-width:600px){.collab-main{width:calc(100% - 28px);padding:21px 0 96px;}.collab-heading{align-items:flex-start;gap:9px;margin-bottom:13px;padding:16px;border-radius:17px;}.collab-heading h1{font-size:27px;line-height:1.08;}.collab-heading p{font-size:11px;}.collab-summary{gap:6px;margin-bottom:21px;}.collab-summary-card{padding:10px 9px;border-radius:12px;}.collab-summary-card small{font-size:8px;letter-spacing:.035em;}.collab-summary-card strong{font-size:13px;}.collab-section-head{margin-top:23px;padding-bottom:8px;}.collab-section-head h2{font-size:16px;}.collab-section-head .link{min-height:32px;padding:5px 8px;font-size:9px;}.collab-account-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}.collab-account-card{padding:10px;border-radius:13px;}.collab-account-actions button{width:28px;height:28px;}.collab-account-foot{align-items:flex-start;flex-direction:column;}.collab-account-foot .link{align-self:flex-end;}.collab-stats{gap:5px;}.collab-stat{padding:8px;}.collab-stat small{font-size:8px;}.collab-stat strong{font-size:10px;}.collab-card{padding:12px;border-radius:15px;}.collab-card-title h3{font-size:17px;}.collab-card-actions{gap:5px;}.collab-card-actions button{width:32px;height:32px;}.collab-card-foot{grid-template-columns:minmax(0,1fr);}.collab-card-foot .collab-mark-paid{grid-column:1;grid-row:auto;width:100%;}.collab-form-grid{grid-template-columns:minmax(0,1fr);}.collab-form-full{grid-column:auto;}.collab-modal{padding:17px;border-radius:18px;}.collab-modal .collab-form-scroll{max-height:calc(88dvh - 115px);}.collab-modal-link-row{grid-template-columns:minmax(0,1fr) 34px;}.collab-modal-link-row .field:nth-child(2){grid-column:1;}.collab-link-remove{grid-column:2;grid-row:1/3;}.collab-fab{right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;}}
 .budget-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-bottom:20px;padding:20px;border-radius:18px;background:var(--primary);color:#fff;}
 .budget-overview-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.76;}
 .budget-overview-amount{margin-top:6px;font:600 27px 'Fraunces',serif;}
@@ -1810,6 +1822,16 @@ async function loadUserData(){
   state.things = Array.isArray(data.things) ? data.things : [];
   state.creatorAccounts=Array.isArray(data.creatorAccounts)?data.creatorAccounts:[];
   state.collaborations=Array.isArray(data.collaborations)?data.collaborations:[];
+  let collabVideosMigrated=false;
+  state.collaborations.forEach(collaboration=>{
+    const videos=Array.isArray(collaboration.videos)?collaboration.videos:[];
+    const count=Math.max(1,Number(collaboration.videoCount)||videos.length||1);
+    while(videos.length<count){videos.push({status:'to_shoot'});collabVideosMigrated=true;}
+    videos.forEach(video=>{if(!video.status){video.status='to_shoot';collabVideosMigrated=true;}});
+    if(!Array.isArray(collaboration.videos)){collaboration.videos=videos;collabVideosMigrated=true;}
+    if(collaboration.videoCount!==videos.length){collaboration.videoCount=videos.length;collabVideosMigrated=true;}
+  });
+  if(collabVideosMigrated)saveKey('collaborations',state.collaborations);
   const hadThingCategories=Array.isArray(data.thingCategories);
   state.thingCategories=hadThingCategories?data.thingCategories.filter(category=>typeof category==='string'&&category.trim()):[...DEFAULT_THING_CATEGORIES];
   if(!state.thingCategories.some(category=>category.toLowerCase()==='other'))state.thingCategories.push('Other');
@@ -2277,6 +2299,8 @@ function render(){
   }
   if(state.appPage==='collabs'){
     appEl.innerHTML=renderCollabApp();
+    const summary=document.createElement('div');summary.className='collab-summary';summary.innerHTML=collabSummaryHTML();
+    appEl.querySelector('.collab-heading')?.insertAdjacentElement('afterend',summary);
     const fab=document.createElement('button');
     fab.type='button';fab.className='collab-fab';fab.setAttribute('aria-label',state.creatorAccounts.length?'Add collaboration':'Add TikTok account');
     fab.title=state.creatorAccounts.length?'Add collaboration':'Add TikTok account';
@@ -2448,6 +2472,13 @@ window.openThingModal=openThingModal;window.saveThing=saveThing;window.toggleThi
 let activeCollabAccountFilter='all';
 const COLLAB_VIDEO_STATUSES=[['to_shoot','To shoot'],['to_edit','To edit'],['editing','Editing'],['edited','Edited'],['to_post','To post'],['posted','Posted / uploaded']];
 function collabStatusLabel(status){return COLLAB_VIDEO_STATUSES.find(([value])=>value===status)?.[1]||'To shoot';}
+function collabSummaryHTML(){
+  const items=activeCollabAccountFilter==='all'?state.collaborations:state.collaborations.filter(item=>item.accountId===activeCollabAccountFilter);
+  const awaiting=items.filter(item=>item.paymentStatus!=='paid'&&!item.done).reduce((sum,item)=>sum+(Number(item.talentFee)||0),0);
+  const paid=items.filter(item=>item.paymentStatus==='paid'||item.done).reduce((sum,item)=>sum+(Number(item.talentFee)||0),0);
+  const activeCount=items.filter(item=>item.paymentStatus!=='paid'&&!item.done).length;
+  return `<div class="collab-summary-card"><small>Active deals</small><strong>${activeCount}</strong></div><div class="collab-summary-card awaiting"><small>Awaiting payment</small><strong>${fmt(awaiting)}</strong></div><div class="collab-summary-card paid"><small>Paid fees</small><strong>${fmt(paid)}</strong></div>`;
+}
 function collabLinks(item){return (Array.isArray(item.links)?item.links:[]).flatMap(link=>{if(!link||typeof link.url!=='string')return [];try{const url=new URL(link.url);return url.protocol==='http:'||url.protocol==='https:'?[{name:String(link.name||''),url:url.href}]:[];}catch{return [];}});}
 function renderCollabApp(){
   const accounts=state.creatorAccounts||[],collaborations=state.collaborations||[];
