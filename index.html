@@ -225,7 +225,12 @@ a{color:inherit;}
 .collab-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;}
 .collab-heading h1{font-size:clamp(30px,5vw,38px);letter-spacing:-.03em;}
 .collab-heading p{margin:6px 0 0;color:var(--ink-soft);font-size:13px;line-height:1.5;}
-.collab-heading .btn{min-height:42px;white-space:nowrap;}
+.collab-heading .btn{display:none;}
+.collab-fab{position:fixed;right:max(22px,calc((100vw - 900px)/2));bottom:calc(24px + env(safe-area-inset-bottom));z-index:65;width:60px;height:60px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(145deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 9px 24px color-mix(in srgb,var(--primary) 31%,transparent);transition:transform .17s ease,box-shadow .17s ease;}
+.collab-fab:hover{transform:translateY(-3px);box-shadow:0 13px 28px color-mix(in srgb,var(--primary) 38%,transparent);}
+.collab-fab svg{width:24px;height:24px;stroke-width:2.5;}
+.collab-fab-label{position:absolute;right:70px;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:0 4px 12px rgba(61,31,18,.08);font-size:11px;font-weight:650;white-space:nowrap;opacity:0;transform:translateX(4px);pointer-events:none;transition:opacity .15s ease,transform .15s ease;}
+.collab-fab:hover .collab-fab-label,.collab-fab:focus-visible .collab-fab-label{opacity:1;transform:none;}
 .collab-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 11px;}
 .collab-section-head h2{font:600 17px 'Fraunces',serif;}
 .collab-section-head small{color:var(--ink-faint);font-size:10px;}
@@ -300,7 +305,7 @@ a.collab-chip:hover{border-color:var(--primary);color:var(--primary);}
 .collab-modal-link-row .field label{font-size:9px;}
 .collab-link-remove{width:34px;height:40px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink-faint);}
 .collab-link-add{margin-top:8px;}
-@media(max-width:600px){.collab-main{width:calc(100% - 28px);padding:27px 0 48px;}.collab-heading{align-items:flex-start;gap:9px;}.collab-heading h1{font-size:29px;}.collab-heading p{font-size:11px;}.collab-heading>.btn{min-height:37px;padding:8px 10px;font-size:10px;white-space:normal;}.collab-account-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}.collab-account-card{padding:10px;border-radius:13px;}.collab-account-actions button{width:25px;height:25px;}.collab-stats{gap:5px;}.collab-stat{padding:8px;}.collab-stat small{font-size:8px;}.collab-stat strong{font-size:10px;}.collab-card{padding:12px;border-radius:15px;}.collab-card-title h3{font-size:17px;}.collab-form-grid{grid-template-columns:minmax(0,1fr);}.collab-form-full{grid-column:auto;}.collab-modal{padding:17px;border-radius:18px;}.collab-modal .collab-form-scroll{max-height:calc(88dvh - 115px);}.collab-modal-link-row{grid-template-columns:minmax(0,1fr) 34px;}.collab-modal-link-row .field:nth-child(2){grid-column:1;}.collab-link-remove{grid-column:2;grid-row:1/3;}}
+@media(max-width:600px){.collab-main{width:calc(100% - 28px);padding:27px 0 90px;}.collab-heading{align-items:flex-start;gap:9px;}.collab-heading h1{font-size:29px;}.collab-heading p{font-size:11px;}.collab-account-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}.collab-account-card{padding:10px;border-radius:13px;}.collab-account-actions button{width:25px;height:25px;}.collab-stats{gap:5px;}.collab-stat{padding:8px;}.collab-stat small{font-size:8px;}.collab-stat strong{font-size:10px;}.collab-card{padding:12px;border-radius:15px;}.collab-card-title h3{font-size:17px;}.collab-form-grid{grid-template-columns:minmax(0,1fr);}.collab-form-full{grid-column:auto;}.collab-modal{padding:17px;border-radius:18px;}.collab-modal .collab-form-scroll{max-height:calc(88dvh - 115px);}.collab-modal-link-row{grid-template-columns:minmax(0,1fr) 34px;}.collab-modal-link-row .field:nth-child(2){grid-column:1;}.collab-link-remove{grid-column:2;grid-row:1/3;}.collab-fab{right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;}}
 .budget-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-bottom:20px;padding:20px;border-radius:18px;background:var(--primary);color:#fff;}
 .budget-overview-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.76;}
 .budget-overview-amount{margin-top:6px;font:600 27px 'Fraunces',serif;}
@@ -2272,6 +2277,12 @@ function render(){
   }
   if(state.appPage==='collabs'){
     appEl.innerHTML=renderCollabApp();
+    const fab=document.createElement('button');
+    fab.type='button';fab.className='collab-fab';fab.setAttribute('aria-label',state.creatorAccounts.length?'Add collaboration':'Add TikTok account');
+    fab.title=state.creatorAccounts.length?'Add collaboration':'Add TikTok account';
+    fab.innerHTML=`${ICONS.plus}<span class="collab-fab-label">${state.creatorAccounts.length?'Add collaboration':'Add TikTok account'}</span>`;
+    fab.onclick=()=>{const account=state.creatorAccounts.find(item=>item.id===activeCollabAccountFilter)||state.creatorAccounts[0];if(account)openCollaborationModal('',account.id);else openCreatorAccountModal();};
+    appEl.querySelector('.collab-app')?.appendChild(fab);
     categoriesEntering=false;
     return;
   }
@@ -2435,8 +2446,8 @@ function deleteThing(id){
 window.openThingModal=openThingModal;window.saveThing=saveThing;window.toggleThing=toggleThing;window.deleteThing=deleteThing;
 
 let activeCollabAccountFilter='all';
-const COLLAB_VIDEO_STATUSES=[['to_edit','To edit'],['editing','Editing'],['edited','Edited'],['to_post','To post'],['posted','Posted / uploaded']];
-function collabStatusLabel(status){return COLLAB_VIDEO_STATUSES.find(([value])=>value===status)?.[1]||'To edit';}
+const COLLAB_VIDEO_STATUSES=[['to_shoot','To shoot'],['to_edit','To edit'],['editing','Editing'],['edited','Edited'],['to_post','To post'],['posted','Posted / uploaded']];
+function collabStatusLabel(status){return COLLAB_VIDEO_STATUSES.find(([value])=>value===status)?.[1]||'To shoot';}
 function collabLinks(item){return (Array.isArray(item.links)?item.links:[]).flatMap(link=>{if(!link||typeof link.url!=='string')return [];try{const url=new URL(link.url);return url.protocol==='http:'||url.protocol==='https:'?[{name:String(link.name||''),url:url.href}]:[];}catch{return [];}});}
 function renderCollabApp(){
   const accounts=state.creatorAccounts||[],collaborations=state.collaborations||[];
@@ -2496,7 +2507,7 @@ function saveCollaboration(event,id,previousVideos=[]){
   const paymentStatus=document.getElementById('collab-payment-status').value;
   const links=[];for(const row of document.querySelectorAll('#collab-links-editor .collab-modal-link-row')){const name=row.querySelector('.collab-link-name')?.value.trim()||'',raw=row.querySelector('.collab-link-url')?.value.trim()||'';if(!raw&&!name)continue;if(!raw){alert('Add a URL or remove the empty link row.');return;}try{const parsed=new URL(raw);if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')throw new Error();links.push({name,url:parsed.href});}catch{row.querySelector('.collab-link-url')?.reportValidity();return;}}
   const platforms=[...document.querySelectorAll('input[name="collab-crosspost"]:checked')].map(input=>input.value),other=document.getElementById('collab-other-platforms').value.split(',').map(value=>value.trim()).filter(Boolean);other.forEach(platform=>{if(!platforms.some(current=>current.toLowerCase()===platform.toLowerCase()))platforms.push(platform);});
-  const videos=Array.from({length:videoCount},(_,index)=>previousVideos[index]||{status:'to_edit'});
+  const videos=Array.from({length:videoCount},(_,index)=>previousVideos[index]||{status:'to_shoot'});
   const existing=state.collaborations.find(row=>row.id===id),paidAt=paymentStatus==='paid'?(existing?.paidAt||new Date().toISOString()):null;
   const item={accountId,brand,campaign,deadline,talentFee,videoCount,videos,crossposts:platforms,links,contact:{viberName:document.getElementById('collab-viber-name').value.trim(),viberNumber:document.getElementById('collab-viber-number').value.trim(),email:document.getElementById('collab-email').value.trim()},paymentStatus,done:paymentStatus==='paid',paidAt};
   if(existing)Object.assign(existing,item);else state.collaborations.unshift({id:uid(),createdAt:new Date().toISOString(),...item});
